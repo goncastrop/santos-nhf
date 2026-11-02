@@ -300,7 +300,7 @@ Flutter: el `flutter-version` de los cuatro workflows y la imagen `dart:` del
 `saints_nhf_server/Dockerfile` siguen a la versión de fvm.
 
 **Toolchain**: App Studio ya no trae un SDK propio y usa el del sistema. Flutter y Dart son los de
-fvm: la versión global (`~/fvm/default`, hoy 3.47.6 con Dart 3.13.5) está en el PATH, así que
+fvm: la versión global (`~/fvm/default`, hoy 3.47.9 con Dart 3.13.7) está en el PATH, así que
 `dart` y `flutter` sirven directo para `analyze`, `format` y `test`. App Studio pide Flutter 3.47.0
 o más nuevo del canal stable. Para cambiar de versión, usar `fvm install <versión> --setup` y
 `fvm global <versión>`, nunca `flutter upgrade` dentro de una carpeta de `~/fvm/versions`, porque
