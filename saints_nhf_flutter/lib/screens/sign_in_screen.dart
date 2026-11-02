@@ -112,6 +112,7 @@ class SignInScreen extends StatelessWidget {
                             email: _emailTexts,
                             google: _googleTexts,
                             passwordRequirementTexts: _passwordTexts,
+                            verificationCodeTexts: _verificationCodeTexts,
                             child: SignInWidget(
                               client: client,
                               onAuthenticated: () => _close(context),
@@ -189,6 +190,12 @@ const _emailTexts = EmailSignInTexts(
   termsAndConditions: 'Términos y Condiciones',
   andText: ' y la ',
   privacyPolicy: 'Política de Privacidad',
+);
+
+/// The resend button under the code field. The widget appends the countdown
+/// in parentheses, so the text stays about as long as the English one.
+const _verificationCodeTexts = VerificationCodeTexts(
+  resendCode: '¿No te llegó? Pedí otro código',
 );
 
 /// Password rules shown and checked in the app. Keep in sync with the

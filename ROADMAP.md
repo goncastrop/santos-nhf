@@ -95,11 +95,12 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
 - [ ] Recorrer en `santos.nhf.com.ar` el flujo completo: crear cuenta, mazo inicial, carta
   del día, pregunta del día, Letanía, duelo contra el Sacristán, duelo entre amigos.
 - [ ] Vencimiento de duelos abandonados y mail del santo del día (con opt-in).
-- No se puede traducir desde la app lo que quedó en inglés en el ingreso: en
-  `serverpod_auth_idp_flutter` 4.0.4 (igual que en 4.0.3) el formulario de ingreso arma el
-  campo de contraseña sin pasarle `EmailSignInTexts.passwordLabel` (sale "Password") y "Didn't
-  receive? Send a new code" es una constante del botón de reenviar. Está anotado en
-  `docs/serverpod-feedback.md`, junto con el resto de lo que encontramos de Serverpod.
+- No se puede traducir desde la app lo único que quedó en inglés en el ingreso: en
+  `serverpod_auth_idp_flutter` 4.1.0 (igual que en 4.0.3 y 4.0.4) el formulario de ingreso
+  arma el campo de contraseña sin pasarle `EmailSignInTexts.passwordLabel`, así que sale
+  "Password". El botón de reenviar el código, que también estaba fijo en inglés, se traduce
+  desde 4.1.0 con `VerificationCodeTexts`. Está anotado en `docs/serverpod-feedback.md`, junto
+  con el resto de lo que encontramos de Serverpod.
 
 ## Fase 1 — Catálogo, colección y administración
 
@@ -196,8 +197,8 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
   Jugar y Amigos muestran una invitación a crear cuenta o ingresar. Los visitantes entran
   directo al catálogo; al ingresar se carga todo lo demás.
 - [x] Pantalla de ingreso traducida (títulos cortos para que el formulario de Serverpod, de
-  alto fijo, no desborde). El botón "Didn't receive? Send a new code" está fijo en la
-  librería y no se puede traducir sin un formulario propio.
+  alto fijo, no desborde). El botón de reenviar el código se traduce desde Serverpod 4.1.0;
+  la etiqueta "Password" del ingreso sigue fija en la librería.
 - [x] **Ingreso con Google**, en la web. `auth/google_idp_endpoint.dart` une la cuenta de Google
   con la cuenta por email que ya tenga ese mismo email verificado (`GoogleAccountLinking`): sin
   eso, Serverpod crea un usuario nuevo y vacío. El servidor activa el proveedor si

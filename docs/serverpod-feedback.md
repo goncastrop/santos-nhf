@@ -65,15 +65,15 @@ run up to 5 seconds late. We fixed it with `scanInterval: 1000`, after which our
 landed within a second. One line in the scheduling docs about precision would save the
 detour.
 
-## 7. `serverpod_auth_idp_flutter` 4.0.3 and 4.0.4: two strings cannot be translated
+## 7. `serverpod_auth_idp_flutter`: one string still cannot be translated
 
 - The email login form builds its `PasswordField` without passing
   `EmailSignInTexts.passwordLabel`, so it always says "Password". The registration form does
-  use it.
-- The resend button has `"Didn't receive? Send a new code"` as a constant, with no text in
-  `EmailSignInTexts`.
+  use it. Still true in 4.1.0.
+- Fixed in 4.1.0: the resend button's `"Didn't receive? Send a new code"` used to be a
+  constant; it now comes from `VerificationCodeTexts` in `SignInLocalizationProvider`.
 
-Our app is fully in Spanish, and these are the only two English strings left.
+Our app is fully in Spanish, and "Password" is the only English string left.
 
 ## 8. Moving off Serverpod Cloud
 
