@@ -14,7 +14,7 @@ dependencies:
   serverpod_auth_idp_server: 4.1.0
   serverpod_cloud_storage: 4.1.0
   # SMTP client for the verification and password reset emails.
-  mailer: ^7.2.0
+  mailer: ^7.2.2
 
 dev_dependencies:
   lints: '>=3.0.0 <7.0.0'
