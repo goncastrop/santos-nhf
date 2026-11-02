@@ -103,8 +103,8 @@ abstract class DailyQuiz
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
   DailyQuiz copyWith({
-    _i2z4qq3v.QuizQuestion? question,
-    _i38p9z6b.SaintInfo? saint,
+    _i2z4qq3v.QuizQuestion? question = const _UndefinedDailyQuiz$question(),
+    _i38p9z6b.SaintInfo? saint = const _UndefinedDailyQuiz$saint(),
     bool? answeredToday,
     bool? wasCorrect,
     int? correctIndex,
@@ -159,6 +159,16 @@ abstract class DailyQuiz
 
 class _Undefined {}
 
+class _UndefinedDailyQuiz$question extends _isc.UndefinedSentinel
+    implements _i2z4qq3v.QuizQuestion {
+  const _UndefinedDailyQuiz$question();
+}
+
+class _UndefinedDailyQuiz$saint extends _isc.UndefinedSentinel
+    implements _i38p9z6b.SaintInfo {
+  const _UndefinedDailyQuiz$saint();
+}
+
 class _DailyQuizImpl extends DailyQuiz {
   _DailyQuizImpl({
     _i2z4qq3v.QuizQuestion? question,
@@ -191,8 +201,8 @@ class _DailyQuizImpl extends DailyQuiz {
   @_isc.useResult
   @override
   DailyQuiz copyWith({
-    Object? question = _Undefined,
-    Object? saint = _Undefined,
+    _i2z4qq3v.QuizQuestion? question = const _UndefinedDailyQuiz$question(),
+    _i38p9z6b.SaintInfo? saint = const _UndefinedDailyQuiz$saint(),
     bool? answeredToday,
     Object? wasCorrect = _Undefined,
     Object? correctIndex = _Undefined,
@@ -204,10 +214,10 @@ class _DailyQuizImpl extends DailyQuiz {
     Object? unavailableReason = _Undefined,
   }) {
     return DailyQuiz(
-      question: question is _i2z4qq3v.QuizQuestion?
-          ? question
-          : this.question?.copyWith(),
-      saint: saint is _i38p9z6b.SaintInfo? ? saint : this.saint?.copyWith(),
+      question: question is _isc.UndefinedSentinel
+          ? this.question?.copyWith()
+          : question,
+      saint: saint is _isc.UndefinedSentinel ? this.saint?.copyWith() : saint,
       answeredToday: answeredToday ?? this.answeredToday,
       wasCorrect: wasCorrect is bool? ? wasCorrect : this.wasCorrect,
       correctIndex: correctIndex is int? ? correctIndex : this.correctIndex,

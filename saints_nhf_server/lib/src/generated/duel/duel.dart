@@ -10,6 +10,7 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:async' as _ida;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../duel/duel_status.dart' as _i6u3xm2k;
 
@@ -147,14 +148,14 @@ abstract class Duel implements _is.TableRow<int?>, _is.ProtocolSerialization {
     bool? isVsMachine,
     _i6u3xm2k.DuelStatus? status,
     int? roundNumber,
-    _is.UuidValue? attackerId,
-    _is.UuidValue? turnOf,
+    _is.UuidValue? attackerId = const _is.$UndefinedUuidValue(),
+    _is.UuidValue? turnOf = const _is.$UndefinedUuidValue(),
     int? challengerScore,
     int? opponentScore,
-    _is.UuidValue? winnerId,
+    _is.UuidValue? winnerId = const _is.$UndefinedUuidValue(),
     DateTime? createdAt,
     DateTime? updatedAt,
-    DateTime? finishedAt,
+    DateTime? finishedAt = const _is.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -272,14 +273,14 @@ class _DuelImpl extends Duel {
     bool? isVsMachine,
     _i6u3xm2k.DuelStatus? status,
     int? roundNumber,
-    Object? attackerId = _Undefined,
-    Object? turnOf = _Undefined,
+    _is.UuidValue? attackerId = const _is.$UndefinedUuidValue(),
+    _is.UuidValue? turnOf = const _is.$UndefinedUuidValue(),
     int? challengerScore,
     int? opponentScore,
-    Object? winnerId = _Undefined,
+    _is.UuidValue? winnerId = const _is.$UndefinedUuidValue(),
     DateTime? createdAt,
     DateTime? updatedAt,
-    Object? finishedAt = _Undefined,
+    DateTime? finishedAt = const _is.$UndefinedDateTime(),
   }) {
     return Duel(
       id: id is int? ? id : this.id,
@@ -288,14 +289,18 @@ class _DuelImpl extends Duel {
       isVsMachine: isVsMachine ?? this.isVsMachine,
       status: status ?? this.status,
       roundNumber: roundNumber ?? this.roundNumber,
-      attackerId: attackerId is _is.UuidValue? ? attackerId : this.attackerId,
-      turnOf: turnOf is _is.UuidValue? ? turnOf : this.turnOf,
+      attackerId: attackerId is _is.UndefinedSentinel
+          ? this.attackerId
+          : attackerId,
+      turnOf: turnOf is _is.UndefinedSentinel ? this.turnOf : turnOf,
       challengerScore: challengerScore ?? this.challengerScore,
       opponentScore: opponentScore ?? this.opponentScore,
-      winnerId: winnerId is _is.UuidValue? ? winnerId : this.winnerId,
+      winnerId: winnerId is _is.UndefinedSentinel ? this.winnerId : winnerId,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      finishedAt: finishedAt is DateTime? ? finishedAt : this.finishedAt,
+      finishedAt: finishedAt is _is.UndefinedSentinel
+          ? this.finishedAt
+          : finishedAt,
     );
   }
 }
@@ -572,6 +577,69 @@ class DuelRepository {
       transaction: transaction,
       lockMode: lockMode,
       lockBehavior: lockBehavior,
+    );
+  }
+
+  /// Emits [Duel]s matching the given query parameters every time the
+  /// source tables are modified.
+  ///
+  /// Use [where] to specify which items to include in the return value.
+  /// If none is specified, all items will be returned.
+  ///
+  /// To specify the order of the items use [orderBy] or [orderByList]
+  /// when sorting by multiple columns.
+  ///
+  /// The maximum number of items can be set by [limit]. If no limit is set,
+  /// all items matching the query will be returned.
+  ///
+  /// [offset] defines how many items to skip, after which [limit] (or all)
+  /// items are read from the database.
+  ///
+  /// Use [throttle] to specify the minimum interval between queries. It can
+  /// also be set to `null`, in which case the stream will only be throttled
+  /// when its subscription is paused.
+  ///
+  /// Source tables are collected from the queried table, [where], [orderBy],
+  /// [orderByList], and the [include] graph. [alsoTriggerOnTables] is added
+  /// to that set. Pass [Table] instances such as `Duel.t`.
+  ///
+  /// Raw [Expression] SQL is not inspected. Tables referenced only in raw
+  /// SQL must be passed via [alsoTriggerOnTables].
+  ///
+  /// The stream always reads committed state and never joins an ambient
+  /// [Transaction]. Emissions for a write fire after that write commits.
+  ///
+  /// Currently only supported on SQLite. Calling this method on PostgreSQL
+  /// throws an [UnsupportedError].
+  ///
+  /// ```dart
+  /// var subscription = Persons.db.watch(
+  ///   session,
+  ///   where: (t) => t.lastName.equals('Jones'),
+  ///   orderBy: (t) => t.firstName,
+  ///   limit: 100,
+  /// ).listen((persons) {
+  ///   // Handle the latest matching rows.
+  /// });
+  /// ```
+  _ida.Stream<List<Duel>> watch(
+    _is.DatabaseSession session, {
+    _is.WhereExpressionBuilder<DuelTable>? where,
+    int? limit,
+    int? offset,
+    _is.OrderByBuilder<DuelTable>? orderBy,
+    _is.OrderByListBuilder<DuelTable>? orderByList,
+    Duration? throttle = const Duration(milliseconds: 30),
+    Iterable<_is.Table>? alsoTriggerOnTables,
+  }) {
+    return session.db.watch<Duel>(
+      where: where?.call(Duel.t),
+      orderBy: orderBy?.call(Duel.t),
+      orderByList: orderByList?.call(Duel.t),
+      limit: limit,
+      offset: offset,
+      throttle: throttle,
+      alsoTriggerOnTables: alsoTriggerOnTables,
     );
   }
 

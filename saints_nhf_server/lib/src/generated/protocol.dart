@@ -173,12 +173,263 @@ export 'social/leaderboard_entry.dart';
 export 'social/my_profile.dart';
 export 'social/social_exception.dart';
 
-class Protocol extends _is.DatabaseSerializationManager {
+class Protocol extends _is.DatabaseSerializationManager
+    implements _is.DatabaseProtocolDeserializationProvider {
   Protocol._();
 
   factory Protocol() => _instance;
 
   static final Protocol _instance = Protocol._().._registerHostProtocols();
+
+  @override
+  _is.ProtocolDeserialization get deserializationMetadata =>
+      _is.ProtocolDeserialization.cached(
+        this,
+        types: const [
+          _is.getType<_iq1w2r6r.AccountException>,
+          _is.getType<_ihuj30ec.AdminAccess>,
+          _is.getType<_i6y36sdk.AdminException>,
+          _is.getType<_iq8787bd.AdminUser>,
+          _is.getType<_i1xhp4yx.ImportReport>,
+          _is.getType<_i87hhyqb.BookKind>,
+          _is.getType<_ivh8ny1n.SaintBook>,
+          _is.getType<_iyyfi4i1.UnlockCode>,
+          _is.getType<_i4uksn3k.UnlockRedemption>,
+          _is.getType<_iu9ms52k.CardSource>,
+          _is.getType<_i7vp20ao.CollectedCard>,
+          _is.getType<_iipqxuj0.CollectionException>,
+          _is.getType<_i1trhjm8.CollectionErrorCode>,
+          _is.getType<_ifcmdtux.CollectionOverview>,
+          _is.getType<_ingdabn4.DailyClaimResult>,
+          _is.getType<_iuis7zid.LocalSnapshot>,
+          _is.getType<_i2w8nphz.PlayerProfile>,
+          _is.getType<_igvftuig.UserSaintCard>,
+          _is.getType<_ik1dbiur.Duel>,
+          _is.getType<_iu4yo7o5.DuelDeck>,
+          _is.getType<_iz847zbs.DuelException>,
+          _is.getType<_igih3ea9.DuelPhase>,
+          _is.getType<_ih8y80e4.DuelRound>,
+          _is.getType<_izgr1lt8.DuelRoundView>,
+          _is.getType<_it5t06fg.DuelSignal>,
+          _is.getType<_iawu1v59.DuelStatus>,
+          _is.getType<_iqx58u4g.DuelSummary>,
+          _is.getType<_inhuti79.DuelView>,
+          _is.getType<_iy1bmzm3.LiveFutureCallCloseQuestionModel>,
+          _is.getType<_ithggvt0.LiveFutureCallOpenQuestionModel>,
+          _is.getType<_ihfep1t2.LitanyException>,
+          _is.getType<_i0tq7vpz.LitanyRun>,
+          _is.getType<_iyteid9u.LitanyView>,
+          _is.getType<_is6i5ayg.LiveAnswer>,
+          _is.getType<_iv5amj9z.LiveException>,
+          _is.getType<_idyo08hd.LiveGame>,
+          _is.getType<_i0jiuvf7.LiveMe>,
+          _is.getType<_itq2os4y.LivePhase>,
+          _is.getType<_ij4wbs4b.LiveRankEntry>,
+          _is.getType<_i3ku2kox.LiveResults>,
+          _is.getType<_inzp8g3i.LiveSignal>,
+          _is.getType<_iiwgvz3h.LiveView>,
+          _is.getType<_ijb4qkzu.LiveWinner>,
+          _is.getType<_i0z8s1jl.LiveWinnerView>,
+          _is.getType<_idj7zim5.SaintMeeting>,
+          _is.getType<_i0w8jnl1.DailyQuiz>,
+          _is.getType<_ihstiddh.Question>,
+          _is.getType<_ii8rg02g.QuestionKind>,
+          _is.getType<_iqz00a3b.QuestionSeen>,
+          _is.getType<_ilkzvlf7.QuizException>,
+          _is.getType<_icdqdbld.QuizQuestion>,
+          _is.getType<_i3y4zho1.PatchNoteEntry>,
+          _is.getType<_iqo2xiq1.Saint>,
+          _is.getType<_it9dn8v7.SaintDetail>,
+          _is.getType<_iguva2up.SaintInfo>,
+          _is.getType<_igrhtj8i.SaintRevision>,
+          _is.getType<_i97g4q2x.SaintScores>,
+          _is.getType<_iaa1v1k9.SaintStatus>,
+          _is.getType<_i85g2sm6.SaintTitle>,
+          _is.getType<_i1jf30yd.ScoreCategory>,
+          _is.getType<_i1mhooeb.ScoreChange>,
+          _is.getType<_igj8vqqd.FriendCollection>,
+          _is.getType<_is15n45g.FriendSummary>,
+          _is.getType<_i76eh3vl.Friendship>,
+          _is.getType<_ijc0657k.Leaderboard>,
+          _is.getType<_i12nr32a.LeaderboardEntry>,
+          _is.getType<_i9fi806u.MyProfile>,
+          _is.getType<_ikp908ax.SocialException>,
+          _is.getType<_iq1w2r6r.AccountException?>,
+          _is.getType<_ihuj30ec.AdminAccess?>,
+          _is.getType<_i6y36sdk.AdminException?>,
+          _is.getType<_iq8787bd.AdminUser?>,
+          _is.getType<_i1xhp4yx.ImportReport?>,
+          _is.getType<_i87hhyqb.BookKind?>,
+          _is.getType<_ivh8ny1n.SaintBook?>,
+          _is.getType<_iyyfi4i1.UnlockCode?>,
+          _is.getType<_i4uksn3k.UnlockRedemption?>,
+          _is.getType<_iu9ms52k.CardSource?>,
+          _is.getType<_i7vp20ao.CollectedCard?>,
+          _is.getType<_iipqxuj0.CollectionException?>,
+          _is.getType<_i1trhjm8.CollectionErrorCode?>,
+          _is.getType<_ifcmdtux.CollectionOverview?>,
+          _is.getType<_ingdabn4.DailyClaimResult?>,
+          _is.getType<_iuis7zid.LocalSnapshot?>,
+          _is.getType<_i2w8nphz.PlayerProfile?>,
+          _is.getType<_igvftuig.UserSaintCard?>,
+          _is.getType<_ik1dbiur.Duel?>,
+          _is.getType<_iu4yo7o5.DuelDeck?>,
+          _is.getType<_iz847zbs.DuelException?>,
+          _is.getType<_igih3ea9.DuelPhase?>,
+          _is.getType<_ih8y80e4.DuelRound?>,
+          _is.getType<_izgr1lt8.DuelRoundView?>,
+          _is.getType<_it5t06fg.DuelSignal?>,
+          _is.getType<_iawu1v59.DuelStatus?>,
+          _is.getType<_iqx58u4g.DuelSummary?>,
+          _is.getType<_inhuti79.DuelView?>,
+          _is.getType<_iy1bmzm3.LiveFutureCallCloseQuestionModel?>,
+          _is.getType<_ithggvt0.LiveFutureCallOpenQuestionModel?>,
+          _is.getType<_ihfep1t2.LitanyException?>,
+          _is.getType<_i0tq7vpz.LitanyRun?>,
+          _is.getType<_iyteid9u.LitanyView?>,
+          _is.getType<_is6i5ayg.LiveAnswer?>,
+          _is.getType<_iv5amj9z.LiveException?>,
+          _is.getType<_idyo08hd.LiveGame?>,
+          _is.getType<_i0jiuvf7.LiveMe?>,
+          _is.getType<_itq2os4y.LivePhase?>,
+          _is.getType<_ij4wbs4b.LiveRankEntry?>,
+          _is.getType<_i3ku2kox.LiveResults?>,
+          _is.getType<_inzp8g3i.LiveSignal?>,
+          _is.getType<_iiwgvz3h.LiveView?>,
+          _is.getType<_ijb4qkzu.LiveWinner?>,
+          _is.getType<_i0z8s1jl.LiveWinnerView?>,
+          _is.getType<_idj7zim5.SaintMeeting?>,
+          _is.getType<_i0w8jnl1.DailyQuiz?>,
+          _is.getType<_ihstiddh.Question?>,
+          _is.getType<_ii8rg02g.QuestionKind?>,
+          _is.getType<_iqz00a3b.QuestionSeen?>,
+          _is.getType<_ilkzvlf7.QuizException?>,
+          _is.getType<_icdqdbld.QuizQuestion?>,
+          _is.getType<_i3y4zho1.PatchNoteEntry?>,
+          _is.getType<_iqo2xiq1.Saint?>,
+          _is.getType<_it9dn8v7.SaintDetail?>,
+          _is.getType<_iguva2up.SaintInfo?>,
+          _is.getType<_igrhtj8i.SaintRevision?>,
+          _is.getType<_i97g4q2x.SaintScores?>,
+          _is.getType<_iaa1v1k9.SaintStatus?>,
+          _is.getType<_i85g2sm6.SaintTitle?>,
+          _is.getType<_i1jf30yd.ScoreCategory?>,
+          _is.getType<_i1mhooeb.ScoreChange?>,
+          _is.getType<_igj8vqqd.FriendCollection?>,
+          _is.getType<_is15n45g.FriendSummary?>,
+          _is.getType<_i76eh3vl.Friendship?>,
+          _is.getType<_ijc0657k.Leaderboard?>,
+          _is.getType<_i12nr32a.LeaderboardEntry?>,
+          _is.getType<_i9fi806u.MyProfile?>,
+          _is.getType<_ikp908ax.SocialException?>,
+          _is.getType<List<String>>,
+          _is.getType<List<_i7vp20ao.CollectedCard>>,
+          _is.getType<List<_iguva2up.SaintInfo>>,
+          _is.getType<List<_i3y4zho1.PatchNoteEntry>>,
+          _is.getType<List<int>>,
+          _is.getType<List<int>?>,
+          _is.getType<List<_i1jf30yd.ScoreCategory>>,
+          _is.getType<List<_izgr1lt8.DuelRoundView>>,
+          _is.getType<List<_ijb4qkzu.LiveWinner>>,
+          _is.getType<List<_ij4wbs4b.LiveRankEntry>>,
+          _is.getType<List<_ij4wbs4b.LiveRankEntry>?>,
+          _is.getType<List<_i0z8s1jl.LiveWinnerView>>,
+          _is.getType<List<_i0z8s1jl.LiveWinnerView>?>,
+          _is.getType<List<_i1mhooeb.ScoreChange>>,
+          _is.getType<List<_i85g2sm6.SaintTitle>>,
+          _is.getType<List<_i85g2sm6.SaintTitle>?>,
+          _is.getType<List<_ivh8ny1n.SaintBook>>,
+          _is.getType<List<_i12nr32a.LeaderboardEntry>>,
+          _is.getType<List<_i3dacp34.SaintBook>>,
+          _is.getType<Map<int, int>>,
+          _is.getType<List<int>>,
+          _is.getType<List<_igemr9nl.UnlockCode>>,
+          _is.getType<List<_i6crwlsp.Saint>>,
+          _is.getType<List<_i00r6ooi.Question>>,
+          _is.getType<List<_i6idv2va.SaintRevision>>,
+          _is.getType<List<_ixvhhjbu.AdminUser>>,
+          _is.getType<List<_i55m6l7d.DuelSummary>>,
+          _is.getType<List<_ic7tcu9g.SaintInfo>>,
+          _is.getType<List<_io38hsvh.PatchNoteEntry>>,
+          _is.getType<List<_il0f7ire.FriendSummary>>,
+        ],
+        modules: const [
+          _iais.Protocol.new,
+          _iacs.Protocol.new,
+          _isp.Protocol.new,
+        ],
+        classNames: const [
+          'AccountException',
+          'AdminAccess',
+          'AdminException',
+          'AdminUser',
+          'ImportReport',
+          'BookKind',
+          'SaintBook',
+          'UnlockCode',
+          'UnlockRedemption',
+          'CardSource',
+          'CollectedCard',
+          'CollectionException',
+          'CollectionErrorCode',
+          'CollectionOverview',
+          'DailyClaimResult',
+          'LocalSnapshot',
+          'PlayerProfile',
+          'UserSaintCard',
+          'Duel',
+          'DuelDeck',
+          'DuelException',
+          'DuelPhase',
+          'DuelRound',
+          'DuelRoundView',
+          'DuelSignal',
+          'DuelStatus',
+          'DuelSummary',
+          'DuelView',
+          'LiveFutureCallCloseQuestionModel',
+          'LiveFutureCallOpenQuestionModel',
+          'LitanyException',
+          'LitanyRun',
+          'LitanyView',
+          'LiveAnswer',
+          'LiveException',
+          'LiveGame',
+          'LiveMe',
+          'LivePhase',
+          'LiveRankEntry',
+          'LiveResults',
+          'LiveSignal',
+          'LiveView',
+          'LiveWinner',
+          'LiveWinnerView',
+          'SaintMeeting',
+          'DailyQuiz',
+          'Question',
+          'QuestionKind',
+          'QuestionSeen',
+          'QuizException',
+          'QuizQuestion',
+          'PatchNoteEntry',
+          'Saint',
+          'SaintDetail',
+          'SaintInfo',
+          'SaintRevision',
+          'SaintScores',
+          'SaintStatus',
+          'SaintTitle',
+          'ScoreCategory',
+          'ScoreChange',
+          'FriendCollection',
+          'FriendSummary',
+          'Friendship',
+          'Leaderboard',
+          'LeaderboardEntry',
+          'MyProfile',
+          'SocialException',
+          'List<DuelSummary>',
+        ],
+      );
 
   static List<_isp.TableDefinition> get targetTableDefinitions => [
     _isp.TableDefinition(
@@ -2080,11 +2331,8 @@ class Protocol extends _is.DatabaseSerializationManager {
     ..._isp.Protocol.targetTableDefinitions,
   ];
 
-  static String? getClassNameFromObjectJson(dynamic data) {
-    if (data is! Map) return null;
-    final className = data['__className__'] as String?;
-    return className;
-  }
+  static String? getClassNameFromObjectJson(dynamic data) =>
+      _is.ProtocolDeserialization.readClassName(data);
 
   @override
   T deserialize<T>(
@@ -2092,8 +2340,8 @@ class Protocol extends _is.DatabaseSerializationManager {
     Type? t,
   ]) {
     t ??= T;
-
-    final dataClassName = getClassNameFromObjectJson(data);
+    final rawDataClassName = _is.ProtocolDeserialization.readClassName(data);
+    final dataClassName = rawDataClassName;
     if (dataClassName != null && dataClassName != getClassNameForType(t)) {
       try {
         return deserializeByClassName({
@@ -2728,15 +2976,16 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
-    try {
-      return _iais.Protocol().deserialize<T>(data, t);
-    } on _is.DeserializationTypeNotFoundException catch (_) {}
-    try {
-      return _iacs.Protocol().deserialize<T>(data, t);
-    } on _is.DeserializationTypeNotFoundException catch (_) {}
-    try {
-      return _isp.Protocol().deserialize<T>(data, t);
-    } on _is.DeserializationTypeNotFoundException catch (_) {}
+    final modules = deserializationMetadata.modulesForDeserialization(
+      t,
+      className: rawDataClassName,
+    );
+    for (final module in modules) {
+      try {
+        return module.deserialize<T>(data, t);
+      } on _is.DeserializationTypeNotFoundException catch (_) {}
+    }
+
     return super.deserialize<T>(data, t);
   }
 
@@ -3200,16 +3449,22 @@ class Protocol extends _is.DatabaseSerializationManager {
       return deserialize<_ikp908ax.SocialException>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
-      data['className'] = dataClassName.substring(19);
-      return _iais.Protocol().deserializeByClassName(data);
+      return _iais.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(19),
+      });
     }
     if (dataClassName.startsWith('serverpod_auth_core.')) {
-      data['className'] = dataClassName.substring(20);
-      return _iacs.Protocol().deserializeByClassName(data);
+      return _iacs.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(20),
+      });
     }
     if (dataClassName.startsWith('serverpod.')) {
-      data['className'] = dataClassName.substring(10);
-      return _isp.Protocol().deserializeByClassName(data);
+      return _isp.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(10),
+      });
     }
     if (dataClassName == 'List<DuelSummary>') {
       return deserialize<List<_i55m6l7d.DuelSummary>>(data['data']);

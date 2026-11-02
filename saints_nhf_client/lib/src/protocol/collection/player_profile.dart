@@ -178,7 +178,7 @@ abstract class PlayerProfile
   PlayerProfile copyWith({
     int? id,
     _isc.UuidValue? authUserId,
-    _iacc.AuthUser? authUser,
+    _iacc.AuthUser? authUser = const _UndefinedPlayerProfile$authUser(),
     String? lastDailyClaimDay,
     bool? starterGranted,
     String? displayName,
@@ -192,7 +192,7 @@ abstract class PlayerProfile
     int? bestStreak,
     int? totalAnswered,
     int? totalCorrect,
-    List<int>? pendingHand,
+    List<int>? pendingHand = const _isc.$UndefinedList<int>(),
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
@@ -262,6 +262,11 @@ abstract class PlayerProfile
 
 class _Undefined {}
 
+class _UndefinedPlayerProfile$authUser extends _isc.UndefinedSentinel
+    implements _iacc.AuthUser {
+  const _UndefinedPlayerProfile$authUser();
+}
+
 class _PlayerProfileImpl extends PlayerProfile {
   _PlayerProfileImpl({
     int? id,
@@ -316,7 +321,7 @@ class _PlayerProfileImpl extends PlayerProfile {
   PlayerProfile copyWith({
     Object? id = _Undefined,
     _isc.UuidValue? authUserId,
-    Object? authUser = _Undefined,
+    _iacc.AuthUser? authUser = const _UndefinedPlayerProfile$authUser(),
     Object? lastDailyClaimDay = _Undefined,
     bool? starterGranted,
     Object? displayName = _Undefined,
@@ -330,7 +335,7 @@ class _PlayerProfileImpl extends PlayerProfile {
     int? bestStreak,
     int? totalAnswered,
     int? totalCorrect,
-    Object? pendingHand = _Undefined,
+    List<int>? pendingHand = const _isc.$UndefinedList<int>(),
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
@@ -339,9 +344,9 @@ class _PlayerProfileImpl extends PlayerProfile {
     return PlayerProfile(
       id: id is int? ? id : this.id,
       authUserId: authUserId ?? this.authUserId,
-      authUser: authUser is _iacc.AuthUser?
-          ? authUser
-          : this.authUser?.copyWith(),
+      authUser: authUser is _isc.UndefinedSentinel
+          ? this.authUser?.copyWith()
+          : authUser,
       lastDailyClaimDay: lastDailyClaimDay is String?
           ? lastDailyClaimDay
           : this.lastDailyClaimDay,
@@ -363,9 +368,9 @@ class _PlayerProfileImpl extends PlayerProfile {
       bestStreak: bestStreak ?? this.bestStreak,
       totalAnswered: totalAnswered ?? this.totalAnswered,
       totalCorrect: totalCorrect ?? this.totalCorrect,
-      pendingHand: pendingHand is List<int>?
-          ? pendingHand
-          : this.pendingHand?.map((e0) => e0).toList(),
+      pendingHand: pendingHand is _isc.UndefinedSentinel
+          ? this.pendingHand?.map((e0) => e0).toList()
+          : pendingHand,
       duelsWon: duelsWon ?? this.duelsWon,
       duelsPlayed: duelsPlayed ?? this.duelsPlayed,
       litanyBest: litanyBest ?? this.litanyBest,

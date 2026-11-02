@@ -69,7 +69,7 @@ abstract class QuizQuestion
     int? saintId,
     String? prompt,
     List<String>? options,
-    List<int>? optionSaintIds,
+    List<int>? optionSaintIds = const _is.$UndefinedList<int>(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -101,8 +101,6 @@ abstract class QuizQuestion
   }
 }
 
-class _Undefined {}
-
 class _QuizQuestionImpl extends QuizQuestion {
   _QuizQuestionImpl({
     required int id,
@@ -127,16 +125,16 @@ class _QuizQuestionImpl extends QuizQuestion {
     int? saintId,
     String? prompt,
     List<String>? options,
-    Object? optionSaintIds = _Undefined,
+    List<int>? optionSaintIds = const _is.$UndefinedList<int>(),
   }) {
     return QuizQuestion(
       id: id ?? this.id,
       saintId: saintId ?? this.saintId,
       prompt: prompt ?? this.prompt,
       options: options ?? this.options.map((e0) => e0).toList(),
-      optionSaintIds: optionSaintIds is List<int>?
-          ? optionSaintIds
-          : this.optionSaintIds?.map((e0) => e0).toList(),
+      optionSaintIds: optionSaintIds is _is.UndefinedSentinel
+          ? this.optionSaintIds?.map((e0) => e0).toList()
+          : optionSaintIds,
     );
   }
 }

@@ -12,6 +12,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
+import 'dart:convert' as _idc;
 import 'dart:io' as _idi;
 import 'dart:typed_data' as _idt;
 import 'package:saints_nhf_server/src/generated/admin/admin_access.dart'
@@ -525,7 +526,11 @@ class _AdminBookEndpoint {
               _localCallContext.arguments,
             )
             .then(
-              (map) => _itw3ru38.Protocol().deserialize<Map<int, int>>(map),
+              (map) => _itw3ru38.Protocol().deserialize<Map<int, int>>(
+                _idc.jsonDecode(
+                  _is.SerializationManager.encodeForProtocol(map),
+                ),
+              ),
             );
         return _localReturnValue;
       } finally {
@@ -1227,7 +1232,11 @@ class _AdminQuestionEndpoint {
               _localCallContext.arguments,
             )
             .then(
-              (map) => _itw3ru38.Protocol().deserialize<Map<int, int>>(map),
+              (map) => _itw3ru38.Protocol().deserialize<Map<int, int>>(
+                _idc.jsonDecode(
+                  _is.SerializationManager.encodeForProtocol(map),
+                ),
+              ),
             );
         return _localReturnValue;
       } finally {

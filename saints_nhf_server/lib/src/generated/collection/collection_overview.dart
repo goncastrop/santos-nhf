@@ -77,7 +77,8 @@ abstract class CollectionOverview
     List<_izrixkci.CollectedCard>? cards,
     List<_izrixkci.CollectedCard>? newStarterCards,
     bool? canClaimToday,
-    _izrixkci.CollectedCard? todayCard,
+    _izrixkci.CollectedCard? todayCard =
+        const _UndefinedCollectionOverview$todayCard(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -111,7 +112,10 @@ abstract class CollectionOverview
   }
 }
 
-class _Undefined {}
+class _UndefinedCollectionOverview$todayCard extends _is.UndefinedSentinel
+    implements _izrixkci.CollectedCard {
+  const _UndefinedCollectionOverview$todayCard();
+}
 
 class _CollectionOverviewImpl extends CollectionOverview {
   _CollectionOverviewImpl({
@@ -137,7 +141,8 @@ class _CollectionOverviewImpl extends CollectionOverview {
     List<_izrixkci.CollectedCard>? cards,
     List<_izrixkci.CollectedCard>? newStarterCards,
     bool? canClaimToday,
-    Object? todayCard = _Undefined,
+    _izrixkci.CollectedCard? todayCard =
+        const _UndefinedCollectionOverview$todayCard(),
   }) {
     return CollectionOverview(
       totalPublished: totalPublished ?? this.totalPublished,
@@ -146,9 +151,9 @@ class _CollectionOverviewImpl extends CollectionOverview {
           newStarterCards ??
           this.newStarterCards.map((e0) => e0.copyWith()).toList(),
       canClaimToday: canClaimToday ?? this.canClaimToday,
-      todayCard: todayCard is _izrixkci.CollectedCard?
-          ? todayCard
-          : this.todayCard?.copyWith(),
+      todayCard: todayCard is _is.UndefinedSentinel
+          ? this.todayCard?.copyWith()
+          : todayCard,
     );
   }
 }

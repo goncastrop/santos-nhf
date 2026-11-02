@@ -131,10 +131,11 @@ abstract class DuelRoundView
     _ihft2aor.ScoreCategory? category,
     bool? attackerIsMe,
     bool? resolved,
-    _i38p9z6b.SaintInfo? mySaint,
+    _i38p9z6b.SaintInfo? mySaint = const _UndefinedDuelRoundView$mySaint(),
     int? myScore,
     bool? myCorrect,
-    _i38p9z6b.SaintInfo? opponentSaint,
+    _i38p9z6b.SaintInfo? opponentSaint =
+        const _UndefinedDuelRoundView$mySaint(),
     int? opponentScore,
     bool? opponentCorrect,
     bool? pointToMe,
@@ -193,6 +194,11 @@ abstract class DuelRoundView
 
 class _Undefined {}
 
+class _UndefinedDuelRoundView$mySaint extends _isc.UndefinedSentinel
+    implements _i38p9z6b.SaintInfo {
+  const _UndefinedDuelRoundView$mySaint();
+}
+
 class _DuelRoundViewImpl extends DuelRoundView {
   _DuelRoundViewImpl({
     required int roundNumber,
@@ -235,10 +241,11 @@ class _DuelRoundViewImpl extends DuelRoundView {
     _ihft2aor.ScoreCategory? category,
     bool? attackerIsMe,
     bool? resolved,
-    Object? mySaint = _Undefined,
+    _i38p9z6b.SaintInfo? mySaint = const _UndefinedDuelRoundView$mySaint(),
     Object? myScore = _Undefined,
     Object? myCorrect = _Undefined,
-    Object? opponentSaint = _Undefined,
+    _i38p9z6b.SaintInfo? opponentSaint =
+        const _UndefinedDuelRoundView$mySaint(),
     Object? opponentScore = _Undefined,
     Object? opponentCorrect = _Undefined,
     Object? pointToMe = _Undefined,
@@ -251,14 +258,14 @@ class _DuelRoundViewImpl extends DuelRoundView {
       category: category ?? this.category,
       attackerIsMe: attackerIsMe ?? this.attackerIsMe,
       resolved: resolved ?? this.resolved,
-      mySaint: mySaint is _i38p9z6b.SaintInfo?
-          ? mySaint
-          : this.mySaint?.copyWith(),
+      mySaint: mySaint is _isc.UndefinedSentinel
+          ? this.mySaint?.copyWith()
+          : mySaint,
       myScore: myScore is int? ? myScore : this.myScore,
       myCorrect: myCorrect is bool? ? myCorrect : this.myCorrect,
-      opponentSaint: opponentSaint is _i38p9z6b.SaintInfo?
-          ? opponentSaint
-          : this.opponentSaint?.copyWith(),
+      opponentSaint: opponentSaint is _isc.UndefinedSentinel
+          ? this.opponentSaint?.copyWith()
+          : opponentSaint,
       opponentScore: opponentScore is int? ? opponentScore : this.opponentScore,
       opponentCorrect: opponentCorrect is bool?
           ? opponentCorrect

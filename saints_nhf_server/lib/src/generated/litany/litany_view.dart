@@ -164,8 +164,8 @@ abstract class LitanyView
     int? multiplier,
     int? answered,
     int? correct,
-    _i2z4qq3v.QuizQuestion? question,
-    _i38p9z6b.SaintInfo? saint,
+    _i2z4qq3v.QuizQuestion? question = const _UndefinedLitanyView$question(),
+    _i38p9z6b.SaintInfo? saint = const _UndefinedLitanyView$saint(),
     bool? lastWasCorrect,
     int? lastGain,
     int? correctIndex,
@@ -239,6 +239,16 @@ abstract class LitanyView
 
 class _Undefined {}
 
+class _UndefinedLitanyView$question extends _is.UndefinedSentinel
+    implements _i2z4qq3v.QuizQuestion {
+  const _UndefinedLitanyView$question();
+}
+
+class _UndefinedLitanyView$saint extends _is.UndefinedSentinel
+    implements _i38p9z6b.SaintInfo {
+  const _UndefinedLitanyView$saint();
+}
+
 class _LitanyViewImpl extends LitanyView {
   _LitanyViewImpl({
     int? runId,
@@ -297,8 +307,8 @@ class _LitanyViewImpl extends LitanyView {
     int? multiplier,
     int? answered,
     int? correct,
-    Object? question = _Undefined,
-    Object? saint = _Undefined,
+    _i2z4qq3v.QuizQuestion? question = const _UndefinedLitanyView$question(),
+    _i38p9z6b.SaintInfo? saint = const _UndefinedLitanyView$saint(),
     Object? lastWasCorrect = _Undefined,
     Object? lastGain = _Undefined,
     Object? correctIndex = _Undefined,
@@ -319,10 +329,10 @@ class _LitanyViewImpl extends LitanyView {
       multiplier: multiplier ?? this.multiplier,
       answered: answered ?? this.answered,
       correct: correct ?? this.correct,
-      question: question is _i2z4qq3v.QuizQuestion?
-          ? question
-          : this.question?.copyWith(),
-      saint: saint is _i38p9z6b.SaintInfo? ? saint : this.saint?.copyWith(),
+      question: question is _is.UndefinedSentinel
+          ? this.question?.copyWith()
+          : question,
+      saint: saint is _is.UndefinedSentinel ? this.saint?.copyWith() : saint,
       lastWasCorrect: lastWasCorrect is bool?
           ? lastWasCorrect
           : this.lastWasCorrect,

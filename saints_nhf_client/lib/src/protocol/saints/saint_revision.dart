@@ -81,7 +81,7 @@ abstract class SaintRevision
     String? snapshotJson,
     String? note,
     String? changedByEmail,
-    _isc.UuidValue? changedByAuthUserId,
+    _isc.UuidValue? changedByAuthUserId = const _isc.$UndefinedUuidValue(),
     DateTime? createdAt,
   });
   @override
@@ -151,7 +151,7 @@ class _SaintRevisionImpl extends SaintRevision {
     String? snapshotJson,
     Object? note = _Undefined,
     Object? changedByEmail = _Undefined,
-    Object? changedByAuthUserId = _Undefined,
+    _isc.UuidValue? changedByAuthUserId = const _isc.$UndefinedUuidValue(),
     DateTime? createdAt,
   }) {
     return SaintRevision(
@@ -162,9 +162,9 @@ class _SaintRevisionImpl extends SaintRevision {
       changedByEmail: changedByEmail is String?
           ? changedByEmail
           : this.changedByEmail,
-      changedByAuthUserId: changedByAuthUserId is _isc.UuidValue?
-          ? changedByAuthUserId
-          : this.changedByAuthUserId,
+      changedByAuthUserId: changedByAuthUserId is _isc.UndefinedSentinel
+          ? this.changedByAuthUserId
+          : changedByAuthUserId,
       createdAt: createdAt ?? this.createdAt,
     );
   }

@@ -68,7 +68,7 @@ abstract class SaintDetail
   @_isc.useResult
   SaintDetail copyWith({
     _i38p9z6b.SaintInfo? saint,
-    _izrixkci.CollectedCard? card,
+    _izrixkci.CollectedCard? card = const _UndefinedSaintDetail$card(),
     List<_ir46iu8s.SaintBook>? books,
     List<_i38p9z6b.SaintInfo>? metSaints,
   });
@@ -100,7 +100,10 @@ abstract class SaintDetail
   }
 }
 
-class _Undefined {}
+class _UndefinedSaintDetail$card extends _isc.UndefinedSentinel
+    implements _izrixkci.CollectedCard {
+  const _UndefinedSaintDetail$card();
+}
 
 class _SaintDetailImpl extends SaintDetail {
   _SaintDetailImpl({
@@ -121,13 +124,13 @@ class _SaintDetailImpl extends SaintDetail {
   @override
   SaintDetail copyWith({
     _i38p9z6b.SaintInfo? saint,
-    Object? card = _Undefined,
+    _izrixkci.CollectedCard? card = const _UndefinedSaintDetail$card(),
     List<_ir46iu8s.SaintBook>? books,
     List<_i38p9z6b.SaintInfo>? metSaints,
   }) {
     return SaintDetail(
       saint: saint ?? this.saint.copyWith(),
-      card: card is _izrixkci.CollectedCard? ? card : this.card?.copyWith(),
+      card: card is _isc.UndefinedSentinel ? this.card?.copyWith() : card,
       books: books ?? this.books.map((e0) => e0.copyWith()).toList(),
       metSaints:
           metSaints ?? this.metSaints.map((e0) => e0.copyWith()).toList(),

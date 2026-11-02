@@ -97,7 +97,7 @@ abstract class Question
     List<String>? options,
     int? correctIndex,
     _isgn4499.QuestionKind? kind,
-    List<int>? optionSaintIds,
+    List<int>? optionSaintIds = const _isc.$UndefinedList<int>(),
     DateTime? createdAt,
   });
   @override
@@ -170,7 +170,7 @@ class _QuestionImpl extends Question {
     List<String>? options,
     int? correctIndex,
     _isgn4499.QuestionKind? kind,
-    Object? optionSaintIds = _Undefined,
+    List<int>? optionSaintIds = const _isc.$UndefinedList<int>(),
     DateTime? createdAt,
   }) {
     return Question(
@@ -180,9 +180,9 @@ class _QuestionImpl extends Question {
       options: options ?? this.options.map((e0) => e0).toList(),
       correctIndex: correctIndex ?? this.correctIndex,
       kind: kind ?? this.kind,
-      optionSaintIds: optionSaintIds is List<int>?
-          ? optionSaintIds
-          : this.optionSaintIds?.map((e0) => e0).toList(),
+      optionSaintIds: optionSaintIds is _isc.UndefinedSentinel
+          ? this.optionSaintIds?.map((e0) => e0).toList()
+          : optionSaintIds,
       createdAt: createdAt ?? this.createdAt,
     );
   }

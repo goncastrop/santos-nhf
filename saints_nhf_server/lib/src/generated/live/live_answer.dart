@@ -11,6 +11,7 @@
 // ignore_for_file: dead_code, unnecessary_null_comparison
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:async' as _ida;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../live/live_game.dart' as _i7zs88ky;
@@ -104,7 +105,7 @@ abstract class LiveAnswer
   LiveAnswer copyWith({
     int? id,
     int? gameId,
-    _i7zs88ky.LiveGame? game,
+    _i7zs88ky.LiveGame? game = const _UndefinedLiveAnswer$game(),
     int? questionIndex,
     _is.UuidValue? authUserId,
     int? chosenIndex,
@@ -165,6 +166,11 @@ abstract class LiveAnswer
 
 class _Undefined {}
 
+class _UndefinedLiveAnswer$game extends _is.UndefinedSentinel
+    implements _i7zs88ky.LiveGame {
+  const _UndefinedLiveAnswer$game();
+}
+
 class _LiveAnswerImpl extends LiveAnswer {
   _LiveAnswerImpl({
     int? id,
@@ -197,7 +203,7 @@ class _LiveAnswerImpl extends LiveAnswer {
   LiveAnswer copyWith({
     Object? id = _Undefined,
     int? gameId,
-    Object? game = _Undefined,
+    _i7zs88ky.LiveGame? game = const _UndefinedLiveAnswer$game(),
     int? questionIndex,
     _is.UuidValue? authUserId,
     int? chosenIndex,
@@ -209,7 +215,7 @@ class _LiveAnswerImpl extends LiveAnswer {
     return LiveAnswer(
       id: id is int? ? id : this.id,
       gameId: gameId ?? this.gameId,
-      game: game is _i7zs88ky.LiveGame? ? game : this.game?.copyWith(),
+      game: game is _is.UndefinedSentinel ? this.game?.copyWith() : game,
       questionIndex: questionIndex ?? this.questionIndex,
       authUserId: authUserId ?? this.authUserId,
       chosenIndex: chosenIndex ?? this.chosenIndex,
@@ -446,6 +452,71 @@ class LiveAnswerRepository {
       include: include,
       lockMode: lockMode,
       lockBehavior: lockBehavior,
+    );
+  }
+
+  /// Emits [LiveAnswer]s matching the given query parameters every time the
+  /// source tables are modified.
+  ///
+  /// Use [where] to specify which items to include in the return value.
+  /// If none is specified, all items will be returned.
+  ///
+  /// To specify the order of the items use [orderBy] or [orderByList]
+  /// when sorting by multiple columns.
+  ///
+  /// The maximum number of items can be set by [limit]. If no limit is set,
+  /// all items matching the query will be returned.
+  ///
+  /// [offset] defines how many items to skip, after which [limit] (or all)
+  /// items are read from the database.
+  ///
+  /// Use [throttle] to specify the minimum interval between queries. It can
+  /// also be set to `null`, in which case the stream will only be throttled
+  /// when its subscription is paused.
+  ///
+  /// Source tables are collected from the queried table, [where], [orderBy],
+  /// [orderByList], and the [include] graph. [alsoTriggerOnTables] is added
+  /// to that set. Pass [Table] instances such as `LiveAnswer.t`.
+  ///
+  /// Raw [Expression] SQL is not inspected. Tables referenced only in raw
+  /// SQL must be passed via [alsoTriggerOnTables].
+  ///
+  /// The stream always reads committed state and never joins an ambient
+  /// [Transaction]. Emissions for a write fire after that write commits.
+  ///
+  /// Currently only supported on SQLite. Calling this method on PostgreSQL
+  /// throws an [UnsupportedError].
+  ///
+  /// ```dart
+  /// var subscription = Persons.db.watch(
+  ///   session,
+  ///   where: (t) => t.lastName.equals('Jones'),
+  ///   orderBy: (t) => t.firstName,
+  ///   limit: 100,
+  /// ).listen((persons) {
+  ///   // Handle the latest matching rows.
+  /// });
+  /// ```
+  _ida.Stream<List<LiveAnswer>> watch(
+    _is.DatabaseSession session, {
+    _is.WhereExpressionBuilder<LiveAnswerTable>? where,
+    int? limit,
+    int? offset,
+    _is.OrderByBuilder<LiveAnswerTable>? orderBy,
+    _is.OrderByListBuilder<LiveAnswerTable>? orderByList,
+    LiveAnswerInclude? include,
+    Duration? throttle = const Duration(milliseconds: 30),
+    Iterable<_is.Table>? alsoTriggerOnTables,
+  }) {
+    return session.db.watch<LiveAnswer>(
+      where: where?.call(LiveAnswer.t),
+      orderBy: orderBy?.call(LiveAnswer.t),
+      orderByList: orderByList?.call(LiveAnswer.t),
+      limit: limit,
+      offset: offset,
+      include: include,
+      throttle: throttle,
+      alsoTriggerOnTables: alsoTriggerOnTables,
     );
   }
 

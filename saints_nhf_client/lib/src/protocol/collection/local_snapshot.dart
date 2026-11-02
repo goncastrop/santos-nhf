@@ -87,9 +87,10 @@ abstract class LocalSnapshot
   @_isc.useResult
   LocalSnapshot copyWith({
     List<_i38p9z6b.SaintInfo>? catalog,
-    _ihn5g4it.CollectionOverview? overview,
-    _icojo0ez.MyProfile? profile,
-    _i21uyarw.DailyQuiz? quiz,
+    _ihn5g4it.CollectionOverview? overview =
+        const _UndefinedLocalSnapshot$overview(),
+    _icojo0ez.MyProfile? profile = const _UndefinedLocalSnapshot$profile(),
+    _i21uyarw.DailyQuiz? quiz = const _UndefinedLocalSnapshot$quiz(),
     List<_imkvschn.PatchNoteEntry>? patchNotes,
     DateTime? savedAt,
   });
@@ -127,7 +128,20 @@ abstract class LocalSnapshot
   }
 }
 
-class _Undefined {}
+class _UndefinedLocalSnapshot$overview extends _isc.UndefinedSentinel
+    implements _ihn5g4it.CollectionOverview {
+  const _UndefinedLocalSnapshot$overview();
+}
+
+class _UndefinedLocalSnapshot$profile extends _isc.UndefinedSentinel
+    implements _icojo0ez.MyProfile {
+  const _UndefinedLocalSnapshot$profile();
+}
+
+class _UndefinedLocalSnapshot$quiz extends _isc.UndefinedSentinel
+    implements _i21uyarw.DailyQuiz {
+  const _UndefinedLocalSnapshot$quiz();
+}
 
 class _LocalSnapshotImpl extends LocalSnapshot {
   _LocalSnapshotImpl({
@@ -152,21 +166,22 @@ class _LocalSnapshotImpl extends LocalSnapshot {
   @override
   LocalSnapshot copyWith({
     List<_i38p9z6b.SaintInfo>? catalog,
-    Object? overview = _Undefined,
-    Object? profile = _Undefined,
-    Object? quiz = _Undefined,
+    _ihn5g4it.CollectionOverview? overview =
+        const _UndefinedLocalSnapshot$overview(),
+    _icojo0ez.MyProfile? profile = const _UndefinedLocalSnapshot$profile(),
+    _i21uyarw.DailyQuiz? quiz = const _UndefinedLocalSnapshot$quiz(),
     List<_imkvschn.PatchNoteEntry>? patchNotes,
     DateTime? savedAt,
   }) {
     return LocalSnapshot(
       catalog: catalog ?? this.catalog.map((e0) => e0.copyWith()).toList(),
-      overview: overview is _ihn5g4it.CollectionOverview?
-          ? overview
-          : this.overview?.copyWith(),
-      profile: profile is _icojo0ez.MyProfile?
-          ? profile
-          : this.profile?.copyWith(),
-      quiz: quiz is _i21uyarw.DailyQuiz? ? quiz : this.quiz?.copyWith(),
+      overview: overview is _isc.UndefinedSentinel
+          ? this.overview?.copyWith()
+          : overview,
+      profile: profile is _isc.UndefinedSentinel
+          ? this.profile?.copyWith()
+          : profile,
+      quiz: quiz is _isc.UndefinedSentinel ? this.quiz?.copyWith() : quiz,
       patchNotes:
           patchNotes ?? this.patchNotes.map((e0) => e0.copyWith()).toList(),
       savedAt: savedAt ?? this.savedAt,

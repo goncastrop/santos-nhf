@@ -190,8 +190,9 @@ abstract class DuelView
     List<_ihft2aor.ScoreCategory>? usedCategories,
     _ihft2aor.ScoreCategory? currentCategory,
     bool? attackerIsMe,
-    _i2z4qq3v.QuizQuestion? pendingQuestion,
-    _i38p9z6b.SaintInfo? pendingSaint,
+    _i2z4qq3v.QuizQuestion? pendingQuestion =
+        const _UndefinedDuelView$pendingQuestion(),
+    _i38p9z6b.SaintInfo? pendingSaint = const _UndefinedDuelView$pendingSaint(),
     List<_i76twh41.DuelRoundView>? rounds,
     bool? winnerIsMe,
     int? pointsToWin,
@@ -261,6 +262,16 @@ abstract class DuelView
 
 class _Undefined {}
 
+class _UndefinedDuelView$pendingQuestion extends _isc.UndefinedSentinel
+    implements _i2z4qq3v.QuizQuestion {
+  const _UndefinedDuelView$pendingQuestion();
+}
+
+class _UndefinedDuelView$pendingSaint extends _isc.UndefinedSentinel
+    implements _i38p9z6b.SaintInfo {
+  const _UndefinedDuelView$pendingSaint();
+}
+
 class _DuelViewImpl extends DuelView {
   _DuelViewImpl({
     required int duelId,
@@ -325,8 +336,9 @@ class _DuelViewImpl extends DuelView {
     List<_ihft2aor.ScoreCategory>? usedCategories,
     Object? currentCategory = _Undefined,
     bool? attackerIsMe,
-    Object? pendingQuestion = _Undefined,
-    Object? pendingSaint = _Undefined,
+    _i2z4qq3v.QuizQuestion? pendingQuestion =
+        const _UndefinedDuelView$pendingQuestion(),
+    _i38p9z6b.SaintInfo? pendingSaint = const _UndefinedDuelView$pendingSaint(),
     List<_i76twh41.DuelRoundView>? rounds,
     Object? winnerIsMe = _Undefined,
     int? pointsToWin,
@@ -350,12 +362,12 @@ class _DuelViewImpl extends DuelView {
           ? currentCategory
           : this.currentCategory,
       attackerIsMe: attackerIsMe ?? this.attackerIsMe,
-      pendingQuestion: pendingQuestion is _i2z4qq3v.QuizQuestion?
-          ? pendingQuestion
-          : this.pendingQuestion?.copyWith(),
-      pendingSaint: pendingSaint is _i38p9z6b.SaintInfo?
-          ? pendingSaint
-          : this.pendingSaint?.copyWith(),
+      pendingQuestion: pendingQuestion is _isc.UndefinedSentinel
+          ? this.pendingQuestion?.copyWith()
+          : pendingQuestion,
+      pendingSaint: pendingSaint is _isc.UndefinedSentinel
+          ? this.pendingSaint?.copyWith()
+          : pendingSaint,
       rounds: rounds ?? this.rounds.map((e0) => e0.copyWith()).toList(),
       winnerIsMe: winnerIsMe is bool? ? winnerIsMe : this.winnerIsMe,
       pointsToWin: pointsToWin ?? this.pointsToWin,

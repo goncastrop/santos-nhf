@@ -145,14 +145,14 @@ abstract class Duel
     bool? isVsMachine,
     _i6u3xm2k.DuelStatus? status,
     int? roundNumber,
-    _isc.UuidValue? attackerId,
-    _isc.UuidValue? turnOf,
+    _isc.UuidValue? attackerId = const _isc.$UndefinedUuidValue(),
+    _isc.UuidValue? turnOf = const _isc.$UndefinedUuidValue(),
     int? challengerScore,
     int? opponentScore,
-    _isc.UuidValue? winnerId,
+    _isc.UuidValue? winnerId = const _isc.$UndefinedUuidValue(),
     DateTime? createdAt,
     DateTime? updatedAt,
-    DateTime? finishedAt,
+    DateTime? finishedAt = const _isc.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -248,14 +248,14 @@ class _DuelImpl extends Duel {
     bool? isVsMachine,
     _i6u3xm2k.DuelStatus? status,
     int? roundNumber,
-    Object? attackerId = _Undefined,
-    Object? turnOf = _Undefined,
+    _isc.UuidValue? attackerId = const _isc.$UndefinedUuidValue(),
+    _isc.UuidValue? turnOf = const _isc.$UndefinedUuidValue(),
     int? challengerScore,
     int? opponentScore,
-    Object? winnerId = _Undefined,
+    _isc.UuidValue? winnerId = const _isc.$UndefinedUuidValue(),
     DateTime? createdAt,
     DateTime? updatedAt,
-    Object? finishedAt = _Undefined,
+    DateTime? finishedAt = const _isc.$UndefinedDateTime(),
   }) {
     return Duel(
       id: id is int? ? id : this.id,
@@ -264,14 +264,18 @@ class _DuelImpl extends Duel {
       isVsMachine: isVsMachine ?? this.isVsMachine,
       status: status ?? this.status,
       roundNumber: roundNumber ?? this.roundNumber,
-      attackerId: attackerId is _isc.UuidValue? ? attackerId : this.attackerId,
-      turnOf: turnOf is _isc.UuidValue? ? turnOf : this.turnOf,
+      attackerId: attackerId is _isc.UndefinedSentinel
+          ? this.attackerId
+          : attackerId,
+      turnOf: turnOf is _isc.UndefinedSentinel ? this.turnOf : turnOf,
       challengerScore: challengerScore ?? this.challengerScore,
       opponentScore: opponentScore ?? this.opponentScore,
-      winnerId: winnerId is _isc.UuidValue? ? winnerId : this.winnerId,
+      winnerId: winnerId is _isc.UndefinedSentinel ? this.winnerId : winnerId,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      finishedAt: finishedAt is DateTime? ? finishedAt : this.finishedAt,
+      finishedAt: finishedAt is _isc.UndefinedSentinel
+          ? this.finishedAt
+          : finishedAt,
     );
   }
 }

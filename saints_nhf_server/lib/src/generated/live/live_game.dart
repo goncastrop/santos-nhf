@@ -11,6 +11,7 @@
 // ignore_for_file: dead_code, unnecessary_null_comparison
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:async' as _ida;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../live/live_phase.dart' as _i5luu9zi;
@@ -169,20 +170,20 @@ abstract class LiveGame
   LiveGame copyWith({
     int? id,
     int? saintId,
-    _iz4se2fa.Saint? saint,
+    _iz4se2fa.Saint? saint = const _UndefinedLiveGame$saint(),
     List<int>? questionIds,
     _i5luu9zi.LivePhase? phase,
     int? currentIndex,
-    DateTime? countdownTo,
-    DateTime? openedAt,
-    DateTime? closesAt,
+    DateTime? countdownTo = const _is.$UndefinedDateTime(),
+    DateTime? openedAt = const _is.$UndefinedDateTime(),
+    DateTime? closesAt = const _is.$UndefinedDateTime(),
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
-    _ilkb7raf.LiveResults? results,
+    _ilkb7raf.LiveResults? results = const _UndefinedLiveGame$results(),
     _is.UuidValue? createdBy,
     DateTime? createdAt,
-    DateTime? finishedAt,
+    DateTime? finishedAt = const _is.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -242,6 +243,16 @@ abstract class LiveGame
 
 class _Undefined {}
 
+class _UndefinedLiveGame$saint extends _is.UndefinedSentinel
+    implements _iz4se2fa.Saint {
+  const _UndefinedLiveGame$saint();
+}
+
+class _UndefinedLiveGame$results extends _is.UndefinedSentinel
+    implements _ilkb7raf.LiveResults {
+  const _UndefinedLiveGame$results();
+}
+
 class _LiveGameImpl extends LiveGame {
   _LiveGameImpl({
     int? id,
@@ -286,40 +297,44 @@ class _LiveGameImpl extends LiveGame {
   LiveGame copyWith({
     Object? id = _Undefined,
     int? saintId,
-    Object? saint = _Undefined,
+    _iz4se2fa.Saint? saint = const _UndefinedLiveGame$saint(),
     List<int>? questionIds,
     _i5luu9zi.LivePhase? phase,
     int? currentIndex,
-    Object? countdownTo = _Undefined,
-    Object? openedAt = _Undefined,
-    Object? closesAt = _Undefined,
+    DateTime? countdownTo = const _is.$UndefinedDateTime(),
+    DateTime? openedAt = const _is.$UndefinedDateTime(),
+    DateTime? closesAt = const _is.$UndefinedDateTime(),
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
-    Object? results = _Undefined,
+    _ilkb7raf.LiveResults? results = const _UndefinedLiveGame$results(),
     _is.UuidValue? createdBy,
     DateTime? createdAt,
-    Object? finishedAt = _Undefined,
+    DateTime? finishedAt = const _is.$UndefinedDateTime(),
   }) {
     return LiveGame(
       id: id is int? ? id : this.id,
       saintId: saintId ?? this.saintId,
-      saint: saint is _iz4se2fa.Saint? ? saint : this.saint?.copyWith(),
+      saint: saint is _is.UndefinedSentinel ? this.saint?.copyWith() : saint,
       questionIds: questionIds ?? this.questionIds.map((e0) => e0).toList(),
       phase: phase ?? this.phase,
       currentIndex: currentIndex ?? this.currentIndex,
-      countdownTo: countdownTo is DateTime? ? countdownTo : this.countdownTo,
-      openedAt: openedAt is DateTime? ? openedAt : this.openedAt,
-      closesAt: closesAt is DateTime? ? closesAt : this.closesAt,
+      countdownTo: countdownTo is _is.UndefinedSentinel
+          ? this.countdownTo
+          : countdownTo,
+      openedAt: openedAt is _is.UndefinedSentinel ? this.openedAt : openedAt,
+      closesAt: closesAt is _is.UndefinedSentinel ? this.closesAt : closesAt,
       questionSeconds: questionSeconds ?? this.questionSeconds,
       fastPrizes: fastPrizes ?? this.fastPrizes,
       rafflePrizes: rafflePrizes ?? this.rafflePrizes,
-      results: results is _ilkb7raf.LiveResults?
-          ? results
-          : this.results?.copyWith(),
+      results: results is _is.UndefinedSentinel
+          ? this.results?.copyWith()
+          : results,
       createdBy: createdBy ?? this.createdBy,
       createdAt: createdAt ?? this.createdAt,
-      finishedAt: finishedAt is DateTime? ? finishedAt : this.finishedAt,
+      finishedAt: finishedAt is _is.UndefinedSentinel
+          ? this.finishedAt
+          : finishedAt,
     );
   }
 }
@@ -636,6 +651,71 @@ class LiveGameRepository {
       include: include,
       lockMode: lockMode,
       lockBehavior: lockBehavior,
+    );
+  }
+
+  /// Emits [LiveGame]s matching the given query parameters every time the
+  /// source tables are modified.
+  ///
+  /// Use [where] to specify which items to include in the return value.
+  /// If none is specified, all items will be returned.
+  ///
+  /// To specify the order of the items use [orderBy] or [orderByList]
+  /// when sorting by multiple columns.
+  ///
+  /// The maximum number of items can be set by [limit]. If no limit is set,
+  /// all items matching the query will be returned.
+  ///
+  /// [offset] defines how many items to skip, after which [limit] (or all)
+  /// items are read from the database.
+  ///
+  /// Use [throttle] to specify the minimum interval between queries. It can
+  /// also be set to `null`, in which case the stream will only be throttled
+  /// when its subscription is paused.
+  ///
+  /// Source tables are collected from the queried table, [where], [orderBy],
+  /// [orderByList], and the [include] graph. [alsoTriggerOnTables] is added
+  /// to that set. Pass [Table] instances such as `LiveGame.t`.
+  ///
+  /// Raw [Expression] SQL is not inspected. Tables referenced only in raw
+  /// SQL must be passed via [alsoTriggerOnTables].
+  ///
+  /// The stream always reads committed state and never joins an ambient
+  /// [Transaction]. Emissions for a write fire after that write commits.
+  ///
+  /// Currently only supported on SQLite. Calling this method on PostgreSQL
+  /// throws an [UnsupportedError].
+  ///
+  /// ```dart
+  /// var subscription = Persons.db.watch(
+  ///   session,
+  ///   where: (t) => t.lastName.equals('Jones'),
+  ///   orderBy: (t) => t.firstName,
+  ///   limit: 100,
+  /// ).listen((persons) {
+  ///   // Handle the latest matching rows.
+  /// });
+  /// ```
+  _ida.Stream<List<LiveGame>> watch(
+    _is.DatabaseSession session, {
+    _is.WhereExpressionBuilder<LiveGameTable>? where,
+    int? limit,
+    int? offset,
+    _is.OrderByBuilder<LiveGameTable>? orderBy,
+    _is.OrderByListBuilder<LiveGameTable>? orderByList,
+    LiveGameInclude? include,
+    Duration? throttle = const Duration(milliseconds: 30),
+    Iterable<_is.Table>? alsoTriggerOnTables,
+  }) {
+    return session.db.watch<LiveGame>(
+      where: where?.call(LiveGame.t),
+      orderBy: orderBy?.call(LiveGame.t),
+      orderByList: orderByList?.call(LiveGame.t),
+      limit: limit,
+      offset: offset,
+      include: include,
+      throttle: throttle,
+      alsoTriggerOnTables: alsoTriggerOnTables,
     );
   }
 

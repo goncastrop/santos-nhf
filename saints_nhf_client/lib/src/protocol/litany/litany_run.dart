@@ -157,11 +157,11 @@ abstract class LitanyRun
     int? correct,
     int? questionId,
     int? chosenIndex,
-    List<int>? askedQuestionIds,
+    List<int>? askedQuestionIds = const _isc.$UndefinedList<int>(),
     bool? finished,
     bool? wasRecord,
     DateTime? startedAt,
-    DateTime? finishedAt,
+    DateTime? finishedAt = const _isc.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -267,11 +267,11 @@ class _LitanyRunImpl extends LitanyRun {
     int? correct,
     Object? questionId = _Undefined,
     Object? chosenIndex = _Undefined,
-    Object? askedQuestionIds = _Undefined,
+    List<int>? askedQuestionIds = const _isc.$UndefinedList<int>(),
     bool? finished,
     bool? wasRecord,
     DateTime? startedAt,
-    Object? finishedAt = _Undefined,
+    DateTime? finishedAt = const _isc.$UndefinedDateTime(),
   }) {
     return LitanyRun(
       id: id is int? ? id : this.id,
@@ -284,13 +284,15 @@ class _LitanyRunImpl extends LitanyRun {
       correct: correct ?? this.correct,
       questionId: questionId is int? ? questionId : this.questionId,
       chosenIndex: chosenIndex is int? ? chosenIndex : this.chosenIndex,
-      askedQuestionIds: askedQuestionIds is List<int>?
-          ? askedQuestionIds
-          : this.askedQuestionIds?.map((e0) => e0).toList(),
+      askedQuestionIds: askedQuestionIds is _isc.UndefinedSentinel
+          ? this.askedQuestionIds?.map((e0) => e0).toList()
+          : askedQuestionIds,
       finished: finished ?? this.finished,
       wasRecord: wasRecord ?? this.wasRecord,
       startedAt: startedAt ?? this.startedAt,
-      finishedAt: finishedAt is DateTime? ? finishedAt : this.finishedAt,
+      finishedAt: finishedAt is _isc.UndefinedSentinel
+          ? this.finishedAt
+          : finishedAt,
     );
   }
 }

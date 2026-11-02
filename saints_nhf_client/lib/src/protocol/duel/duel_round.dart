@@ -167,7 +167,7 @@ abstract class DuelRound
     bool? defenderCorrect,
     int? attackerScore,
     int? defenderScore,
-    _isc.UuidValue? pointTo,
+    _isc.UuidValue? pointTo = const _isc.$UndefinedUuidValue(),
     bool? resolved,
     DateTime? createdAt,
   });
@@ -299,7 +299,7 @@ class _DuelRoundImpl extends DuelRound {
     Object? defenderCorrect = _Undefined,
     Object? attackerScore = _Undefined,
     Object? defenderScore = _Undefined,
-    Object? pointTo = _Undefined,
+    _isc.UuidValue? pointTo = const _isc.$UndefinedUuidValue(),
     bool? resolved,
     DateTime? createdAt,
   }) {
@@ -334,7 +334,7 @@ class _DuelRoundImpl extends DuelRound {
           : this.defenderCorrect,
       attackerScore: attackerScore is int? ? attackerScore : this.attackerScore,
       defenderScore: defenderScore is int? ? defenderScore : this.defenderScore,
-      pointTo: pointTo is _isc.UuidValue? ? pointTo : this.pointTo,
+      pointTo: pointTo is _isc.UndefinedSentinel ? this.pointTo : pointTo,
       resolved: resolved ?? this.resolved,
       createdAt: createdAt ?? this.createdAt,
     );

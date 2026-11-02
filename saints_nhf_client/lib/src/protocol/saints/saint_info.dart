@@ -159,7 +159,8 @@ abstract class SaintInfo
     String? name,
     String? slug,
     String? title,
-    List<_itutlhb1.SaintTitle>? titles,
+    List<_itutlhb1.SaintTitle>? titles =
+        const _isc.$UndefinedList<_itutlhb1.SaintTitle>(),
     int? feastMonth,
     int? feastDay,
     int? birthYear,
@@ -309,7 +310,8 @@ class _SaintInfoImpl extends SaintInfo {
     String? name,
     String? slug,
     Object? title = _Undefined,
-    Object? titles = _Undefined,
+    List<_itutlhb1.SaintTitle>? titles =
+        const _isc.$UndefinedList<_itutlhb1.SaintTitle>(),
     Object? feastMonth = _Undefined,
     Object? feastDay = _Undefined,
     Object? birthYear = _Undefined,
@@ -334,9 +336,9 @@ class _SaintInfoImpl extends SaintInfo {
       name: name ?? this.name,
       slug: slug ?? this.slug,
       title: title is String? ? title : this.title,
-      titles: titles is List<_itutlhb1.SaintTitle>?
-          ? titles
-          : this.titles?.map((e0) => e0).toList(),
+      titles: titles is _isc.UndefinedSentinel
+          ? this.titles?.map((e0) => e0).toList()
+          : titles,
       feastMonth: feastMonth is int? ? feastMonth : this.feastMonth,
       feastDay: feastDay is int? ? feastDay : this.feastDay,
       birthYear: birthYear is int? ? birthYear : this.birthYear,

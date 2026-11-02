@@ -202,24 +202,27 @@ abstract class LiveView
     _i5luu9zi.LivePhase? phase,
     DateTime? serverTime,
     int? gameId,
-    _i38p9z6b.SaintInfo? saint,
+    _i38p9z6b.SaintInfo? saint = const _UndefinedLiveView$saint(),
     int? questionNumber,
     int? questionCount,
-    DateTime? countdownTo,
-    DateTime? finishedAt,
+    DateTime? countdownTo = const _is.$UndefinedDateTime(),
+    DateTime? finishedAt = const _is.$UndefinedDateTime(),
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
-    _i2z4qq3v.QuizQuestion? question,
-    DateTime? closesAt,
+    _i2z4qq3v.QuizQuestion? question = const _UndefinedLiveView$question(),
+    DateTime? closesAt = const _is.$UndefinedDateTime(),
     int? answeredCount,
     int? correctIndex,
-    List<int>? tally,
-    List<_ishd6eiu.LiveRankEntry>? leaderboard,
-    List<_iqf03ea9.LiveWinnerView>? fastWinners,
-    List<_iqf03ea9.LiveWinnerView>? raffleWinners,
+    List<int>? tally = const _is.$UndefinedList<int>(),
+    List<_ishd6eiu.LiveRankEntry>? leaderboard =
+        const _is.$UndefinedList<_ishd6eiu.LiveRankEntry>(),
+    List<_iqf03ea9.LiveWinnerView>? fastWinners =
+        const _is.$UndefinedList<_iqf03ea9.LiveWinnerView>(),
+    List<_iqf03ea9.LiveWinnerView>? raffleWinners =
+        const _is.$UndefinedList<_iqf03ea9.LiveWinnerView>(),
     int? watching,
-    _i6hyqf28.LiveMe? me,
+    _i6hyqf28.LiveMe? me = const _UndefinedLiveView$me(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -297,6 +300,21 @@ abstract class LiveView
 
 class _Undefined {}
 
+class _UndefinedLiveView$saint extends _is.UndefinedSentinel
+    implements _i38p9z6b.SaintInfo {
+  const _UndefinedLiveView$saint();
+}
+
+class _UndefinedLiveView$question extends _is.UndefinedSentinel
+    implements _i2z4qq3v.QuizQuestion {
+  const _UndefinedLiveView$question();
+}
+
+class _UndefinedLiveView$me extends _is.UndefinedSentinel
+    implements _i6hyqf28.LiveMe {
+  const _UndefinedLiveView$me();
+}
+
 class _LiveViewImpl extends LiveView {
   _LiveViewImpl({
     required _i5luu9zi.LivePhase phase,
@@ -352,59 +370,68 @@ class _LiveViewImpl extends LiveView {
     _i5luu9zi.LivePhase? phase,
     DateTime? serverTime,
     Object? gameId = _Undefined,
-    Object? saint = _Undefined,
+    _i38p9z6b.SaintInfo? saint = const _UndefinedLiveView$saint(),
     Object? questionNumber = _Undefined,
     Object? questionCount = _Undefined,
-    Object? countdownTo = _Undefined,
-    Object? finishedAt = _Undefined,
+    DateTime? countdownTo = const _is.$UndefinedDateTime(),
+    DateTime? finishedAt = const _is.$UndefinedDateTime(),
     Object? questionSeconds = _Undefined,
     Object? fastPrizes = _Undefined,
     Object? rafflePrizes = _Undefined,
-    Object? question = _Undefined,
-    Object? closesAt = _Undefined,
+    _i2z4qq3v.QuizQuestion? question = const _UndefinedLiveView$question(),
+    DateTime? closesAt = const _is.$UndefinedDateTime(),
     Object? answeredCount = _Undefined,
     Object? correctIndex = _Undefined,
-    Object? tally = _Undefined,
-    Object? leaderboard = _Undefined,
-    Object? fastWinners = _Undefined,
-    Object? raffleWinners = _Undefined,
+    List<int>? tally = const _is.$UndefinedList<int>(),
+    List<_ishd6eiu.LiveRankEntry>? leaderboard =
+        const _is.$UndefinedList<_ishd6eiu.LiveRankEntry>(),
+    List<_iqf03ea9.LiveWinnerView>? fastWinners =
+        const _is.$UndefinedList<_iqf03ea9.LiveWinnerView>(),
+    List<_iqf03ea9.LiveWinnerView>? raffleWinners =
+        const _is.$UndefinedList<_iqf03ea9.LiveWinnerView>(),
     int? watching,
-    Object? me = _Undefined,
+    _i6hyqf28.LiveMe? me = const _UndefinedLiveView$me(),
   }) {
     return LiveView(
       phase: phase ?? this.phase,
       serverTime: serverTime ?? this.serverTime,
       gameId: gameId is int? ? gameId : this.gameId,
-      saint: saint is _i38p9z6b.SaintInfo? ? saint : this.saint?.copyWith(),
+      saint: saint is _is.UndefinedSentinel ? this.saint?.copyWith() : saint,
       questionNumber: questionNumber is int?
           ? questionNumber
           : this.questionNumber,
       questionCount: questionCount is int? ? questionCount : this.questionCount,
-      countdownTo: countdownTo is DateTime? ? countdownTo : this.countdownTo,
-      finishedAt: finishedAt is DateTime? ? finishedAt : this.finishedAt,
+      countdownTo: countdownTo is _is.UndefinedSentinel
+          ? this.countdownTo
+          : countdownTo,
+      finishedAt: finishedAt is _is.UndefinedSentinel
+          ? this.finishedAt
+          : finishedAt,
       questionSeconds: questionSeconds is int?
           ? questionSeconds
           : this.questionSeconds,
       fastPrizes: fastPrizes is int? ? fastPrizes : this.fastPrizes,
       rafflePrizes: rafflePrizes is int? ? rafflePrizes : this.rafflePrizes,
-      question: question is _i2z4qq3v.QuizQuestion?
-          ? question
-          : this.question?.copyWith(),
-      closesAt: closesAt is DateTime? ? closesAt : this.closesAt,
+      question: question is _is.UndefinedSentinel
+          ? this.question?.copyWith()
+          : question,
+      closesAt: closesAt is _is.UndefinedSentinel ? this.closesAt : closesAt,
       answeredCount: answeredCount is int? ? answeredCount : this.answeredCount,
       correctIndex: correctIndex is int? ? correctIndex : this.correctIndex,
-      tally: tally is List<int>? ? tally : this.tally?.map((e0) => e0).toList(),
-      leaderboard: leaderboard is List<_ishd6eiu.LiveRankEntry>?
-          ? leaderboard
-          : this.leaderboard?.map((e0) => e0.copyWith()).toList(),
-      fastWinners: fastWinners is List<_iqf03ea9.LiveWinnerView>?
-          ? fastWinners
-          : this.fastWinners?.map((e0) => e0.copyWith()).toList(),
-      raffleWinners: raffleWinners is List<_iqf03ea9.LiveWinnerView>?
-          ? raffleWinners
-          : this.raffleWinners?.map((e0) => e0.copyWith()).toList(),
+      tally: tally is _is.UndefinedSentinel
+          ? this.tally?.map((e0) => e0).toList()
+          : tally,
+      leaderboard: leaderboard is _is.UndefinedSentinel
+          ? this.leaderboard?.map((e0) => e0.copyWith()).toList()
+          : leaderboard,
+      fastWinners: fastWinners is _is.UndefinedSentinel
+          ? this.fastWinners?.map((e0) => e0.copyWith()).toList()
+          : fastWinners,
+      raffleWinners: raffleWinners is _is.UndefinedSentinel
+          ? this.raffleWinners?.map((e0) => e0.copyWith()).toList()
+          : raffleWinners,
       watching: watching ?? this.watching,
-      me: me is _i6hyqf28.LiveMe? ? me : this.me?.copyWith(),
+      me: me is _is.UndefinedSentinel ? this.me?.copyWith() : me,
     );
   }
 }

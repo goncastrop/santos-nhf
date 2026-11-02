@@ -81,7 +81,7 @@ abstract class UserSaintCard
     int? id,
     _isc.UuidValue? authUserId,
     int? saintId,
-    _iz4se2fa.Saint? saint,
+    _iz4se2fa.Saint? saint = const _UndefinedUserSaintCard$saint(),
     _in4697tk.CardSource? source,
     DateTime? obtainedAt,
   });
@@ -119,6 +119,11 @@ abstract class UserSaintCard
 
 class _Undefined {}
 
+class _UndefinedUserSaintCard$saint extends _isc.UndefinedSentinel
+    implements _iz4se2fa.Saint {
+  const _UndefinedUserSaintCard$saint();
+}
+
 class _UserSaintCardImpl extends UserSaintCard {
   _UserSaintCardImpl({
     int? id,
@@ -144,7 +149,7 @@ class _UserSaintCardImpl extends UserSaintCard {
     Object? id = _Undefined,
     _isc.UuidValue? authUserId,
     int? saintId,
-    Object? saint = _Undefined,
+    _iz4se2fa.Saint? saint = const _UndefinedUserSaintCard$saint(),
     _in4697tk.CardSource? source,
     DateTime? obtainedAt,
   }) {
@@ -152,7 +157,7 @@ class _UserSaintCardImpl extends UserSaintCard {
       id: id is int? ? id : this.id,
       authUserId: authUserId ?? this.authUserId,
       saintId: saintId ?? this.saintId,
-      saint: saint is _iz4se2fa.Saint? ? saint : this.saint?.copyWith(),
+      saint: saint is _isc.UndefinedSentinel ? this.saint?.copyWith() : saint,
       source: source ?? this.source,
       obtainedAt: obtainedAt ?? this.obtainedAt,
     );

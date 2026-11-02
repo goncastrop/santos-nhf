@@ -93,7 +93,7 @@ abstract class UnlockCode
     int? saintId,
     int? maxUses,
     int? uses,
-    DateTime? expiresAt,
+    DateTime? expiresAt = const _isc.$UndefinedDateTime(),
     bool? active,
     String? note,
     DateTime? createdAt,
@@ -171,7 +171,7 @@ class _UnlockCodeImpl extends UnlockCode {
     Object? saintId = _Undefined,
     Object? maxUses = _Undefined,
     int? uses,
-    Object? expiresAt = _Undefined,
+    DateTime? expiresAt = const _isc.$UndefinedDateTime(),
     bool? active,
     Object? note = _Undefined,
     DateTime? createdAt,
@@ -182,7 +182,9 @@ class _UnlockCodeImpl extends UnlockCode {
       saintId: saintId is int? ? saintId : this.saintId,
       maxUses: maxUses is int? ? maxUses : this.maxUses,
       uses: uses ?? this.uses,
-      expiresAt: expiresAt is DateTime? ? expiresAt : this.expiresAt,
+      expiresAt: expiresAt is _isc.UndefinedSentinel
+          ? this.expiresAt
+          : expiresAt,
       active: active ?? this.active,
       note: note is String? ? note : this.note,
       createdAt: createdAt ?? this.createdAt,

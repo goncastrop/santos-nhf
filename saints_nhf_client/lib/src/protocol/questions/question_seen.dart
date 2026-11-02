@@ -76,7 +76,7 @@ abstract class QuestionSeen
     int? id,
     _isc.UuidValue? authUserId,
     int? questionId,
-    _i5m8psqj.Question? question,
+    _i5m8psqj.Question? question = const _UndefinedQuestionSeen$question(),
     DateTime? seenAt,
   });
   @override
@@ -111,6 +111,11 @@ abstract class QuestionSeen
 
 class _Undefined {}
 
+class _UndefinedQuestionSeen$question extends _isc.UndefinedSentinel
+    implements _i5m8psqj.Question {
+  const _UndefinedQuestionSeen$question();
+}
+
 class _QuestionSeenImpl extends QuestionSeen {
   _QuestionSeenImpl({
     int? id,
@@ -134,16 +139,16 @@ class _QuestionSeenImpl extends QuestionSeen {
     Object? id = _Undefined,
     _isc.UuidValue? authUserId,
     int? questionId,
-    Object? question = _Undefined,
+    _i5m8psqj.Question? question = const _UndefinedQuestionSeen$question(),
     DateTime? seenAt,
   }) {
     return QuestionSeen(
       id: id is int? ? id : this.id,
       authUserId: authUserId ?? this.authUserId,
       questionId: questionId ?? this.questionId,
-      question: question is _i5m8psqj.Question?
-          ? question
-          : this.question?.copyWith(),
+      question: question is _isc.UndefinedSentinel
+          ? this.question?.copyWith()
+          : question,
       seenAt: seenAt ?? this.seenAt,
     );
   }

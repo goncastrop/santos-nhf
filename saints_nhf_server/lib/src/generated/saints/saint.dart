@@ -10,6 +10,7 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:async' as _ida;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../saints/saint_status.dart' as _if2tzgnp;
@@ -250,7 +251,8 @@ abstract class Saint implements _is.TableRow<int?>, _is.ProtocolSerialization {
     String? name,
     String? slug,
     String? title,
-    List<_itutlhb1.SaintTitle>? titles,
+    List<_itutlhb1.SaintTitle>? titles =
+        const _is.$UndefinedList<_itutlhb1.SaintTitle>(),
     int? feastMonth,
     int? feastDay,
     int? birthYear,
@@ -467,7 +469,8 @@ class _SaintImpl extends Saint {
     String? name,
     String? slug,
     Object? title = _Undefined,
-    Object? titles = _Undefined,
+    List<_itutlhb1.SaintTitle>? titles =
+        const _is.$UndefinedList<_itutlhb1.SaintTitle>(),
     Object? feastMonth = _Undefined,
     Object? feastDay = _Undefined,
     Object? birthYear = _Undefined,
@@ -501,9 +504,9 @@ class _SaintImpl extends Saint {
       name: name ?? this.name,
       slug: slug ?? this.slug,
       title: title is String? ? title : this.title,
-      titles: titles is List<_itutlhb1.SaintTitle>?
-          ? titles
-          : this.titles?.map((e0) => e0).toList(),
+      titles: titles is _is.UndefinedSentinel
+          ? this.titles?.map((e0) => e0).toList()
+          : titles,
       feastMonth: feastMonth is int? ? feastMonth : this.feastMonth,
       feastDay: feastDay is int? ? feastDay : this.feastDay,
       birthYear: birthYear is int? ? birthYear : this.birthYear,
@@ -1036,6 +1039,69 @@ class SaintRepository {
       transaction: transaction,
       lockMode: lockMode,
       lockBehavior: lockBehavior,
+    );
+  }
+
+  /// Emits [Saint]s matching the given query parameters every time the
+  /// source tables are modified.
+  ///
+  /// Use [where] to specify which items to include in the return value.
+  /// If none is specified, all items will be returned.
+  ///
+  /// To specify the order of the items use [orderBy] or [orderByList]
+  /// when sorting by multiple columns.
+  ///
+  /// The maximum number of items can be set by [limit]. If no limit is set,
+  /// all items matching the query will be returned.
+  ///
+  /// [offset] defines how many items to skip, after which [limit] (or all)
+  /// items are read from the database.
+  ///
+  /// Use [throttle] to specify the minimum interval between queries. It can
+  /// also be set to `null`, in which case the stream will only be throttled
+  /// when its subscription is paused.
+  ///
+  /// Source tables are collected from the queried table, [where], [orderBy],
+  /// [orderByList], and the [include] graph. [alsoTriggerOnTables] is added
+  /// to that set. Pass [Table] instances such as `Saint.t`.
+  ///
+  /// Raw [Expression] SQL is not inspected. Tables referenced only in raw
+  /// SQL must be passed via [alsoTriggerOnTables].
+  ///
+  /// The stream always reads committed state and never joins an ambient
+  /// [Transaction]. Emissions for a write fire after that write commits.
+  ///
+  /// Currently only supported on SQLite. Calling this method on PostgreSQL
+  /// throws an [UnsupportedError].
+  ///
+  /// ```dart
+  /// var subscription = Persons.db.watch(
+  ///   session,
+  ///   where: (t) => t.lastName.equals('Jones'),
+  ///   orderBy: (t) => t.firstName,
+  ///   limit: 100,
+  /// ).listen((persons) {
+  ///   // Handle the latest matching rows.
+  /// });
+  /// ```
+  _ida.Stream<List<Saint>> watch(
+    _is.DatabaseSession session, {
+    _is.WhereExpressionBuilder<SaintTable>? where,
+    int? limit,
+    int? offset,
+    _is.OrderByBuilder<SaintTable>? orderBy,
+    _is.OrderByListBuilder<SaintTable>? orderByList,
+    Duration? throttle = const Duration(milliseconds: 30),
+    Iterable<_is.Table>? alsoTriggerOnTables,
+  }) {
+    return session.db.watch<Saint>(
+      where: where?.call(Saint.t),
+      orderBy: orderBy?.call(Saint.t),
+      orderByList: orderByList?.call(Saint.t),
+      limit: limit,
+      offset: offset,
+      throttle: throttle,
+      alsoTriggerOnTables: alsoTriggerOnTables,
     );
   }
 
