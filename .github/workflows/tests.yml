@@ -41,6 +41,12 @@ jobs:
         working-directory: saints_nhf_server
         run: dart pub global run serverpod_cli:serverpod_cli generate
 
+      # Los tests de widgets de la app. Van antes que los del servidor porque
+      # tardan segundos y no necesitan base.
+      - name: Run Flutter app tests
+        working-directory: saints_nhf_flutter
+        run: flutter test
+
       # Sin Docker a propósito: `config/test.yaml` define `dataPath`, así que
       # Serverpod arranca y administra su propio PostgreSQL embebido. Levantar
       # además el `postgres_test` del docker-compose le robaba el puerto 9090 y

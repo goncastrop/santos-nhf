@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
-import 'package:saints_nhf_flutter/credits.dart';
 import 'package:saints_nhf_flutter/theme.dart';
+import 'package:saints_nhf_flutter/widgets/common.dart';
 import 'package:saints_nhf_flutter/widgets/share_card.dart';
 
 SaintInfo _saint({int? feastMonth, int? feastDay}) => SaintInfo(
@@ -59,7 +59,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('EL SANTO DEL DÍA'), findsOneWidget);
       expect(find.text('4 DE OCTUBRE'), findsOneWidget);
-      expect(find.text(programName), findsOneWidget);
+      expect(find.byType(ProgramLogo), findsOneWidget);
 
       final size = tester.getSize(find.byType(ShareCardImage));
       expect(size, shareImageSize);
@@ -72,7 +72,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.textContaining('DE OCTUBRE'), findsNothing);
-      expect(find.text(programName), findsOneWidget);
+      expect(find.byType(ProgramLogo), findsOneWidget);
     });
   });
 }
