@@ -5,7 +5,8 @@
 
 Los Markdown son la fuente: se editan ahí y se vuelve a correr esto. Las
 páginas quedan en saints_nhf_server/web/pages/ y el servidor las sirve en
-/privacidad, /terminos y /acerca (ver lib/server.dart). /acerca es la página
+/privacidad, /terminos, /acerca y /borrar-cuenta (ver lib/server.dart). La
+última es el link de borrado que pide Google Play. /acerca es la página
 principal que figura en la pantalla de consentimiento de Google: tiene que
 verse sin JavaScript, cosa que la app de Flutter no puede.
 
@@ -23,6 +24,7 @@ SOURCES = {
     'politica-de-privacidad.md': 'privacidad.html',
     'terminos-y-condiciones.md': 'terminos.html',
     'acerca.md': 'acerca.html',
+    'borrar-cuenta.md': 'borrar-cuenta.html',
 }
 
 PAGE = """<!doctype html>
@@ -55,7 +57,7 @@ PAGE = """<!doctype html>
 <main>
 <a class="back" href="/">← Volver a Santos NHF</a>
 {body}
-<footer>Santos NHF · <a href="/acerca">Acerca</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></footer>
+<footer>Santos NHF · <a href="/acerca">Acerca</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/borrar-cuenta">Borrar la cuenta</a></footer>
 </main>
 </body>
 </html>

@@ -65,11 +65,13 @@ void run(List<String> args) async {
   // The privacy policy, the terms and the "about" page, as plain pages:
   // Google's consent screen links them, and its reviewers have to read them
   // without running the Flutter app. They are generated from docs/legal/ by
-  // tools/legal_a_html.py.
+  // tools/legal_a_html.py. /borrar-cuenta is the deletion link Google Play
+  // asks for: it has to work without installing the app.
   for (final (path, file) in [
     ('/privacidad', 'privacidad.html'),
     ('/terminos', 'terminos.html'),
     ('/acerca', 'acerca.html'),
+    ('/borrar-cuenta', 'borrar-cuenta.html'),
   ]) {
     pod.webServer.addRoute(
       StaticRoute.file(File(Uri(path: 'web/pages/$file').toFilePath())),

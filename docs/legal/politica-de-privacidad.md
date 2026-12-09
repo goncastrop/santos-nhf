@@ -101,7 +101,8 @@ a la ley.
 ## Cuánto tiempo los guardamos
 
 Guardamos tus datos mientras tengas la cuenta. Podés borrarla cuando quieras desde la app, en
-Perfil → Borrar mi cuenta: se eliminan en el momento tu cuenta, tu perfil, tu álbum, tus juegos,
+Perfil → Borrar mi cuenta (los pasos, también sin la app, están en
+[Cómo borrar tu cuenta](/borrar-cuenta)): se eliminan en el momento tu cuenta, tu perfil, tu álbum, tus juegos,
 tus amigos y tus duelos. En los resultados de las trivias que hayas ganado, tu nombre pasa a
 decir "Cuenta borrada". Por un tiempo pueden seguir en las copias de seguridad de la
 base de datos, que guardamos 14 días y después se borran solas.
