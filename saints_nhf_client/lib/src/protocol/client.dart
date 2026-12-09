@@ -563,9 +563,14 @@ class EndpointEmailIdp extends _iaic.EndpointEmailIdpBase {
   /// sent to [email] with a verification link, which the user must open to
   /// complete the registration.
   ///
-  /// Always returns a account request ID, which can be used to complete the
+  /// Returns an account request ID, which can be used to complete the
   /// registration. If the email is already registered, the returned ID will not
   /// be valid.
+  ///
+  /// Throws an [EmailAccountRequestException] with reason
+  /// [EmailAccountRequestExceptionReason.tooManyAttempts] if too many
+  /// registrations have been started for [email] within the configured
+  /// timeframe.
   @override
   _ida.Future<_isc.UuidValue> startRegistration({required String email}) =>
       caller.callServerEndpoint<_isc.UuidValue>(
@@ -1249,14 +1254,13 @@ class EndpointLeaderboard extends _isc.EndpointRef {
 }
 
 class Modules {
-  Modules(Client client) {
-    serverpod_auth_idp = _iaic.Caller(client);
-    serverpod_auth_core = _iacc.Caller(client);
-  }
+  Modules(Client client) : _client = client;
 
-  late final _iaic.Caller serverpod_auth_idp;
+  final Client _client;
 
-  late final _iacc.Caller serverpod_auth_core;
+  late final _iaic.Caller serverpod_auth_idp = _iaic.Caller(_client);
+
+  late final _iacc.Caller serverpod_auth_core = _iacc.Caller(_client);
 }
 
 class Client extends _isc.ServerpodClientShared {
@@ -1285,74 +1289,51 @@ class Client extends _isc.ServerpodClientShared {
          disconnectStreamsOnLostInternetConnection:
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
-       ) {
-    account = EndpointAccount(this);
-    adminAccess = EndpointAdminAccess(this);
-    adminBook = EndpointAdminBook(this);
-    adminCatalog = EndpointAdminCatalog(this);
-    adminCodes = EndpointAdminCodes(this);
-    adminMeeting = EndpointAdminMeeting(this);
-    adminQuestion = EndpointAdminQuestion(this);
-    adminSaint = EndpointAdminSaint(this);
-    adminUsers = EndpointAdminUsers(this);
-    emailIdp = EndpointEmailIdp(this);
-    googleIdp = EndpointGoogleIdp(this);
-    jwtRefresh = EndpointJwtRefresh(this);
-    collection = EndpointCollection(this);
-    duel = EndpointDuel(this);
-    litany = EndpointLitany(this);
-    adminLive = EndpointAdminLive(this);
-    live = EndpointLive(this);
-    quiz = EndpointQuiz(this);
-    saint = EndpointSaint(this);
-    friends = EndpointFriends(this);
-    leaderboard = EndpointLeaderboard(this);
-    modules = Modules(this);
-  }
+       );
 
-  late final EndpointAccount account;
+  late final EndpointAccount account = EndpointAccount(this);
 
-  late final EndpointAdminAccess adminAccess;
+  late final EndpointAdminAccess adminAccess = EndpointAdminAccess(this);
 
-  late final EndpointAdminBook adminBook;
+  late final EndpointAdminBook adminBook = EndpointAdminBook(this);
 
-  late final EndpointAdminCatalog adminCatalog;
+  late final EndpointAdminCatalog adminCatalog = EndpointAdminCatalog(this);
 
-  late final EndpointAdminCodes adminCodes;
+  late final EndpointAdminCodes adminCodes = EndpointAdminCodes(this);
 
-  late final EndpointAdminMeeting adminMeeting;
+  late final EndpointAdminMeeting adminMeeting = EndpointAdminMeeting(this);
 
-  late final EndpointAdminQuestion adminQuestion;
+  late final EndpointAdminQuestion adminQuestion = EndpointAdminQuestion(this);
 
-  late final EndpointAdminSaint adminSaint;
+  late final EndpointAdminSaint adminSaint = EndpointAdminSaint(this);
 
-  late final EndpointAdminUsers adminUsers;
+  late final EndpointAdminUsers adminUsers = EndpointAdminUsers(this);
 
-  late final EndpointEmailIdp emailIdp;
+  late final EndpointEmailIdp emailIdp = EndpointEmailIdp(this);
 
-  late final EndpointGoogleIdp googleIdp;
+  late final EndpointGoogleIdp googleIdp = EndpointGoogleIdp(this);
 
-  late final EndpointJwtRefresh jwtRefresh;
+  late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
-  late final EndpointCollection collection;
+  late final EndpointCollection collection = EndpointCollection(this);
 
-  late final EndpointDuel duel;
+  late final EndpointDuel duel = EndpointDuel(this);
 
-  late final EndpointLitany litany;
+  late final EndpointLitany litany = EndpointLitany(this);
 
-  late final EndpointAdminLive adminLive;
+  late final EndpointAdminLive adminLive = EndpointAdminLive(this);
 
-  late final EndpointLive live;
+  late final EndpointLive live = EndpointLive(this);
 
-  late final EndpointQuiz quiz;
+  late final EndpointQuiz quiz = EndpointQuiz(this);
 
-  late final EndpointSaint saint;
+  late final EndpointSaint saint = EndpointSaint(this);
 
-  late final EndpointFriends friends;
+  late final EndpointFriends friends = EndpointFriends(this);
 
-  late final EndpointLeaderboard leaderboard;
+  late final EndpointLeaderboard leaderboard = EndpointLeaderboard(this);
 
-  late final Modules modules;
+  late final Modules modules = Modules(this);
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
