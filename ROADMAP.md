@@ -96,7 +96,7 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
   del día, pregunta del día, Letanía, duelo contra el Sacristán, duelo entre amigos.
 - [ ] Vencimiento de duelos abandonados y mail del santo del día (con opt-in).
 - No se puede traducir desde la app lo único que quedó en inglés en el ingreso: en
-  `serverpod_auth_idp_flutter` 4.1.0 (igual que en 4.0.3 y 4.0.4) el formulario de ingreso
+  `serverpod_auth_idp_flutter` 4.2.0 (igual que desde 4.0.3) el formulario de ingreso
   arma el campo de contraseña sin pasarle `EmailSignInTexts.passwordLabel`, así que sale
   "Password". El botón de reenviar el código, que también estaba fijo en inglés, se traduce
   desde 4.1.0 con `VerificationCodeTexts`. Está anotado en `docs/serverpod-feedback.md`, junto

@@ -69,7 +69,7 @@ detour.
 
 - The email login form builds its `PasswordField` without passing
   `EmailSignInTexts.passwordLabel`, so it always says "Password". The registration form does
-  use it. Still true in 4.1.0.
+  use it. Still true in 4.2.0.
 - Fixed in 4.1.0: the resend button's `"Didn't receive? Send a new code"` used to be a
   constant; it now comes from `VerificationCodeTexts` in `SignInLocalizationProvider`.
 
