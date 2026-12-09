@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
 
+import '../credits.dart';
 import '../state/app_state.dart';
+import '../state/local_cache.dart';
 import '../theme.dart';
+import '../utils/album.dart';
 import '../utils/feast.dart';
 import '../widgets/card_reveal.dart';
 import '../widgets/common.dart';
@@ -10,6 +13,7 @@ import '../widgets/daily_quiz_card.dart';
 import '../widgets/holiness_card.dart';
 import '../widgets/patch_notes.dart';
 import '../widgets/saint_card.dart';
+import '../widgets/share_card.dart';
 import 'saint_detail_screen.dart';
 
 /// The daily card: claim it, see it, and glance at the collection.
@@ -28,6 +32,10 @@ class _TodayScreenState extends State<TodayScreen> {
   bool _starterScheduled = false;
   String? _day;
 
+  /// El total de santos para el que ya se miró si hay que festejar, así
+  /// cada aviso de AppState no vuelve a leer el disco.
+  int? _celebrationCheckedFor;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -41,6 +49,37 @@ class _TodayScreenState extends State<TodayScreen> {
     // Runs whenever AppState notifies; the starter cards arrive with the
     // first successful load, which may happen after this screen is built.
     _maybeShowStarter();
+    _maybeCelebrate();
+  }
+
+  /// Festeja una vez el álbum completo, venga la última carta de donde venga
+  /// (la del día, un código o la trivia en vivo), y otra vez si el catálogo
+  /// crece y lo vuelve a completar.
+  Future<void> _maybeCelebrate() async {
+    final state = AppState.of(context);
+    final overview = state.overview;
+    final user = state.userId;
+    if (overview == null || user == null) return;
+    final total = overview.totalPublished;
+    if (!isAlbumComplete(overview.cards.length, total)) return;
+    if (_celebrationCheckedFor == total) return;
+    _celebrationCheckedFor = total;
+
+    final cache = LocalCache();
+    final celebrated = await cache.albumCelebrated(user);
+    if (celebrated != null && celebrated >= total) return;
+    await cache.markAlbumCelebrated(user, total);
+    // Si la última carta se acaba de revelar, el festejo espera a que
+    // termine el giro.
+    if (_justClaimed != null) {
+      await Future<void>.delayed(const Duration(milliseconds: 2400));
+    }
+    if (!mounted) return;
+    final cards = AppState.of(context).overview?.cards ?? overview.cards;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => _AlbumCompleteDialog(cards: cards, total: total),
+    );
   }
 
   void _maybeShowStarter() {
@@ -153,7 +192,7 @@ class _TodayScreenState extends State<TodayScreen> {
                     claiming: _claiming,
                     onClaim: _claim,
                   )
-                : _AlbumComplete(width: cardWidth),
+                : _AlbumComplete(width: cardWidth, cards: overview.cards),
           ),
           const SizedBox(height: 12),
           Center(
@@ -334,27 +373,136 @@ class _RevealedCard extends StatelessWidget {
   }
 }
 
+/// El lugar de la carta del día cuando ya no quedan cartas por recibir: el
+/// santo que la Iglesia celebra hoy o, si no hay ninguno, uno de la colección
+/// para releer, distinto cada día.
 class _AlbumComplete extends StatelessWidget {
-  const _AlbumComplete({required this.width});
+  const _AlbumComplete({required this.width, required this.cards});
 
   final double width;
+  final List<CollectedCard> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppState.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final now = nowInArgentina();
+    final feastCard = state
+        .saintsOfToday(now)
+        .map((s) => state.cardFor(s.id))
+        .nonNulls
+        .firstOrNull;
+    final card = feastCard ?? cardToReread(cards, now);
+    if (card == null) return const SizedBox.shrink();
+    final saint = card.saint;
+
+    return Column(
+      children: [
+        Eyebrow(feastCard != null ? 'Su fiesta es hoy' : 'Para releer hoy'),
+        const SizedBox(height: 16),
+        GestureDetector(
+          onTap: () => SaintDetailScreen.open(context, saint.id),
+          child: SaintCard(saint: saint, scores: card.scores, width: width),
+        ),
+        const SizedBox(height: 20),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => SaintDetailScreen.open(context, saint.id),
+              icon: const Icon(Icons.auto_stories_outlined, size: 18),
+              label: const Text('CONOCER SU VIDA'),
+            ),
+            if (saint.youtubeUrl != null)
+              FilledButton.icon(
+                onPressed: () =>
+                    openLink(context, saint.youtubeUrl!, what: 'YouTube'),
+                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
+                label: const Text('VER EN EL PROGRAMA'),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Text(
+          'Tu álbum está completo: cada día te traemos a uno de tus santos. '
+          'Cuando el programa presente uno nuevo, su carta aparecerá acá.',
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall?.copyWith(color: Palette.parchmentDim),
+        ),
+        const SizedBox(height: 8),
+        _ShareAlbumButton(cards: cards, total: cards.length),
+      ],
+    );
+  }
+}
+
+class _ShareAlbumButton extends StatelessWidget {
+  const _ShareAlbumButton({required this.cards, required this.total});
+
+  final List<CollectedCard> cards;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) => ShareImageButton(
+    capture: (context) =>
+        captureAlbumComplete(context, cards: cards, total: total),
+    fileName: 'album-completo',
+    text:
+        'Completé el álbum de El santo del día de $programName: '
+        'los $total santos.',
+    subject: 'Álbum completo',
+    label: 'COMPARTIR EL ÁLBUM',
+  );
+}
+
+class _AlbumCompleteDialog extends StatelessWidget {
+  const _AlbumCompleteDialog({required this.cards, required this.total});
+
+  final List<CollectedCard> cards;
+  final int total;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        const Eyebrow('Álbum completo'),
-        const SizedBox(height: 16),
-        SaintCardBack(width: width, dimmed: true),
-        const SizedBox(height: 16),
-        Text(
-          'Tenés todas las cartas publicadas. '
-          'Cuando el programa presente un santo nuevo, aparecerá acá.',
-          textAlign: TextAlign.center,
-          style: textTheme.bodyMedium?.copyWith(color: Palette.parchmentDim),
+    return Dialog(
+      insetPadding: const EdgeInsets.all(16),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Eyebrow('Álbum completo'),
+            const SizedBox(height: 8),
+            Text(
+              '¡Lo completaste!',
+              textAlign: TextAlign.center,
+              style: textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 20),
+            CardFan(cards: fanCards(cards), width: 120),
+            const SizedBox(height: 20),
+            Text(
+              'Juntaste los $total santos del álbum. Desde ahora, en Hoy vas '
+              'a encontrar cada día a uno de ellos para volver a su vida, y el '
+              'día de su fiesta, al que celebra la Iglesia. Cuando el programa '
+              'presente un santo nuevo, su carta aparecerá ahí.',
+              textAlign: TextAlign.center,
+              style: textTheme.bodyMedium?.copyWith(
+                color: Palette.parchmentDim,
+              ),
+            ),
+            const SizedBox(height: 20),
+            _ShareAlbumButton(cards: cards, total: total),
+            const SizedBox(height: 8),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('¡GLORIA A DIOS!'),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

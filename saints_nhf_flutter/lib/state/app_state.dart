@@ -105,6 +105,9 @@ class AppState extends ChangeNotifier {
   /// Whether there is a signed-in user. Everything but the catalog needs one.
   bool get signedIn => client.auth.isAuthenticated;
 
+  /// The signed-in user's id, to key what this device remembers per account.
+  String? get userId => client.auth.authInfo?.authUserId.toString();
+
   static AppState of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppStateScope>();
     assert(scope != null, 'AppStateScope missing above this widget');

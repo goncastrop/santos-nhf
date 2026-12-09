@@ -91,6 +91,9 @@ const helpChapters = <HelpChapter>[
           'cuenta los días seguidos que respondés bien. No se repite una '
           'pregunta hasta que se te terminen las nuevas.',
       'Si el programa da un código, se canjea acá.',
+      'Con el álbum completo, en el lugar de la carta aparece el santo que '
+          'la Iglesia celebra hoy o, si no hay ninguno, uno de los tuyos para '
+          'releer, distinto cada día.',
       'Las notas del parche avisan cuándo se corrigió el puntaje de un santo.',
     ],
   ),
@@ -125,7 +128,9 @@ const helpChapters = <HelpChapter>[
     points: [
       'No hay repetidas: nunca te toca una carta que ya tenés.',
       'El álbum está completo cuando juntaste todos los santos publicados. '
-          'Cuando el programa suma un santo nuevo, vuelve a haber para buscar.',
+          'Ese día se festeja, y la imagen del álbum completo se puede '
+          'compartir desde Hoy. Cuando el programa suma un santo nuevo, vuelve '
+          'a haber para buscar.',
       'Tocando una carta se abre la ficha del santo.',
       'Desde la ficha de una carta tuya se puede compartir la tarjeta como '
           'imagen.',

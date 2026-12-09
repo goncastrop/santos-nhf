@@ -82,19 +82,161 @@ class ShareCardImage extends StatelessWidget {
   }
 }
 
+/// Hasta tres cartas para el abanico: la más nueva al frente, que en el
+/// momento del festejo es la que completó el álbum.
+List<CollectedCard> fanCards(List<CollectedCard> cards) {
+  final sorted = [...cards]
+    ..sort((a, b) => b.obtainedAt.compareTo(a.obtainedAt));
+  return sorted.take(3).toList();
+}
+
+/// Hasta tres cartas abiertas en abanico: la primera al frente y al centro,
+/// las otras dos inclinadas detrás. [width] es el ancho de la del centro.
+class CardFan extends StatelessWidget {
+  const CardFan({super.key, required this.cards, required this.width});
+
+  final List<CollectedCard> cards;
+  final double width;
+
+  static const _sideScale = 0.82;
+  static const _angle = 0.13;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = width * _sideScale;
+    final offset = width * 0.42;
+    Widget card(CollectedCard c, double w) =>
+        SaintCard(saint: c.saint, scores: c.scores, width: w);
+    Widget tilted(CollectedCard c, int direction) => Transform.translate(
+      offset: Offset(offset * direction, width * 0.06),
+      child: Transform.rotate(angle: _angle * direction, child: card(c, side)),
+    );
+    return SizedBox(
+      // Lo justo para el abanico: el giro de las cartas de los costados se
+      // pinta un poco por fuera, dentro del margen del lienzo.
+      width: cards.length > 1 ? width * 1.7 : width,
+      height: width / cardAspectRatio * 1.08,
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          if (cards.length > 2) tilted(cards[2], 1),
+          if (cards.length > 1) tilted(cards[1], -1),
+          if (cards.isNotEmpty) card(cards.first, width),
+        ],
+      ),
+    );
+  }
+}
+
+/// La imagen para festejar el álbum completo, con el mismo fondo y el mismo
+/// marco que [ShareCardImage]. [cards] son las del abanico ([fanCards]).
+class AlbumCompleteShareImage extends StatelessWidget {
+  const AlbumCompleteShareImage({
+    super.key,
+    required this.cards,
+    required this.total,
+  });
+
+  final List<CollectedCard> cards;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return SizedBox(
+      width: shareImageSize.width,
+      height: shareImageSize.height,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(0, -0.25),
+            radius: 1,
+            colors: [Color(0xFF241D44), Palette.ink],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(90, 64, 90, 56),
+          child: Column(
+            children: [
+              Text(
+                'ÁLBUM COMPLETO',
+                style: textTheme.titleLarge?.copyWith(
+                  fontSize: 30,
+                  color: Palette.gold,
+                  letterSpacing: 10,
+                ),
+              ),
+              const SizedBox(height: 18),
+              const Ornament(width: 260),
+              const Spacer(),
+              CardFan(cards: cards, width: 500),
+              const Spacer(),
+              Text(
+                '$total de $total',
+                style: textTheme.displaySmall?.copyWith(
+                  fontSize: 64,
+                  color: Palette.goldLight,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'SANTOS EN MI ÁLBUM',
+                style: textTheme.labelSmall?.copyWith(
+                  fontSize: 24,
+                  color: Palette.gold,
+                  letterSpacing: 6,
+                ),
+              ),
+              const SizedBox(height: 28),
+              const ProgramLogo(height: 110),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Saca la foto de [ShareCardImage] y devuelve el PNG.
-///
-/// La dibuja fuera de la pantalla en el overlay, que es la forma de que se
-/// pinte de verdad —un `Offstage` no pinta y no habría nada que fotografiar—,
-/// y la saca de ahí apenas termina.
 Future<Uint8List> captureShareCard(
   BuildContext context, {
   required SaintInfo saint,
   required SaintScores? scores,
+}) => captureShareImage(
+  context,
+  image: ShareCardImage(saint: saint, scores: scores),
+  illustrations: [saint.illustrationUrl],
+);
+
+/// Saca la foto de [AlbumCompleteShareImage] y devuelve el PNG.
+Future<Uint8List> captureAlbumComplete(
+  BuildContext context, {
+  required List<CollectedCard> cards,
+  required int total,
+}) {
+  final shown = fanCards(cards);
+  return captureShareImage(
+    context,
+    image: AlbumCompleteShareImage(cards: shown, total: total),
+    illustrations: [for (final c in shown) c.saint.illustrationUrl],
+  );
+}
+
+/// Saca la foto de [image], un lienzo de [shareImageSize], y devuelve el PNG.
+///
+/// La dibuja fuera de la pantalla en el overlay, que es la forma de que se
+/// pinte de verdad —un `Offstage` no pinta y no habría nada que fotografiar—,
+/// y la saca de ahí apenas termina. [illustrations] son las URLs de las
+/// ilustraciones que aparecen en el lienzo, para precargarlas.
+Future<Uint8List> captureShareImage(
+  BuildContext context, {
+  required Widget image,
+  Iterable<String?> illustrations = const [],
 }) async {
-  // La ilustración viaja por red: si no está lista, la foto sale con el
+  // Las ilustraciones viajan por red: si no están listas, la foto sale con el
   // fondo del placeholder.
-  if (saint.illustrationUrl case final url?) {
+  for (final url in illustrations.nonNulls) {
     final ImageProvider provider = kIsWeb
         ? NetworkImage(url)
         : CachedNetworkImageProvider(url);
@@ -120,10 +262,7 @@ Future<Uint8List> captureShareCard(
       // Lejos de la pantalla, pero dentro del árbol: se pinta igual.
       left: -shareImageSize.width - 100,
       top: 0,
-      child: RepaintBoundary(
-        key: boundary,
-        child: ShareCardImage(saint: saint, scores: scores),
-      ),
+      child: RepaintBoundary(key: boundary, child: image),
     ),
   );
   Overlay.of(context, rootOverlay: true).insert(entry);
@@ -155,29 +294,56 @@ Future<Uint8List> captureShareCard(
 /// nosotros y lo decimos. El plan B del plugin no sirve acá: mete la imagen
 /// entera dentro de la URL de un ancla, y con una tarjeta de 1080 × 1350 eso
 /// es un megabyte de URL que algunos navegadores rechazan sin avisar.
-class ShareCardButton extends StatefulWidget {
+class ShareCardButton extends StatelessWidget {
   const ShareCardButton({super.key, required this.saint, required this.scores});
 
   final SaintInfo saint;
   final SaintScores? scores;
 
   @override
-  State<ShareCardButton> createState() => _ShareCardButtonState();
+  Widget build(BuildContext context) => ShareImageButton(
+    capture: (context) =>
+        captureShareCard(context, saint: saint, scores: scores),
+    fileName: saint.slug,
+    text: '${saint.name} · El santo del día de $programName',
+    subject: saint.name,
+    label: 'COMPARTIR LA TARJETA',
+  );
 }
 
-class _ShareCardButtonState extends State<ShareCardButton> {
+/// Arma una imagen con [capture] y la pasa al menú de compartir del sistema,
+/// o la descarga en la web cuando el navegador no sabe compartir archivos.
+class ShareImageButton extends StatefulWidget {
+  const ShareImageButton({
+    super.key,
+    required this.capture,
+    required this.fileName,
+    required this.text,
+    required this.subject,
+    required this.label,
+  });
+
+  final Future<Uint8List> Function(BuildContext context) capture;
+
+  /// Sin extensión: siempre es un PNG.
+  final String fileName;
+  final String text;
+  final String subject;
+  final String label;
+
+  @override
+  State<ShareImageButton> createState() => _ShareImageButtonState();
+}
+
+class _ShareImageButtonState extends State<ShareImageButton> {
   bool _working = false;
 
   Future<void> _share() async {
     if (_working) return;
     setState(() => _working = true);
     try {
-      final bytes = await captureShareCard(
-        context,
-        saint: widget.saint,
-        scores: widget.scores,
-      );
-      final name = '${widget.saint.slug}.png';
+      final bytes = await widget.capture(context);
+      final name = '${widget.fileName}.png';
       try {
         await SharePlus.instance.share(
           ShareParams(
@@ -185,8 +351,8 @@ class _ShareCardButtonState extends State<ShareCardButton> {
             // XFile.fromData no tiene ruta y algunas plataformas necesitan el
             // nombre aparte.
             fileNameOverrides: [name],
-            text: '${widget.saint.name} · El santo del día de $programName',
-            subject: widget.saint.name,
+            text: widget.text,
+            subject: widget.subject,
             // En iPad y en Mac la hoja de compartir sale de acá.
             sharePositionOrigin: _origin(),
             downloadFallbackEnabled: false,
@@ -198,7 +364,7 @@ class _ShareCardButtonState extends State<ShareCardButton> {
         if (!kIsWeb) rethrow;
         debugPrint('Compartir falló, bajamos la imagen: $e');
         await FileSaver.instance.saveFile(
-          name: widget.saint.slug,
+          name: widget.fileName,
           bytes: bytes,
           fileExtension: 'png',
           mimeType: MimeType.png,
@@ -212,9 +378,9 @@ class _ShareCardButtonState extends State<ShareCardButton> {
         }
       }
     } catch (e) {
-      debugPrint('No pudimos compartir la tarjeta: $e');
+      debugPrint('No pudimos compartir la imagen: $e');
       if (mounted) {
-        showMessage(context, 'No pudimos compartir la tarjeta.', error: true);
+        showMessage(context, 'No pudimos compartir la imagen.', error: true);
       }
     } finally {
       if (mounted) setState(() => _working = false);
@@ -241,7 +407,7 @@ class _ShareCardButtonState extends State<ShareCardButton> {
               ),
             )
           : const Icon(Icons.ios_share_rounded),
-      label: Text(_working ? 'ARMANDO LA IMAGEN…' : 'COMPARTIR LA TARJETA'),
+      label: Text(_working ? 'ARMANDO LA IMAGEN…' : widget.label),
     );
   }
 }

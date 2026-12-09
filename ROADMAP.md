@@ -123,6 +123,8 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
 
 ## Fase 2 — Juego individual
 
+- [x] Álbum completo: festejo con imagen para compartir, y en Hoy el santo de la fiesta o
+  uno de la colección para releer en lugar de la carta del día.
 - [x] Pregunta del día: un multiple choice sobre un santo de tu colección, con racha
   (la racha cuenta días consecutivos con respuesta correcta).
 - [x] Banco de preguntas por santo, editable desde el panel admin (botón "Preguntas" en

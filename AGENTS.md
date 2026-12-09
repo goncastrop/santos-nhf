@@ -135,7 +135,14 @@ por los endpoints admin. El catálogo público nunca los incluye.
   fijo de 1080 × 1350 (`shareImageSize`), `captureShareCard` lo dibuja en el overlay fuera de
   la pantalla y saca el PNG con `RepaintBoundary.toImage` (fuera del overlay no se pinta y no
   hay foto), y `ShareCardButton` lo pasa a `share_plus`. El botón sale en la ficha solo para
-  las cartas que ya tenés.
+  las cartas que ya tenés. `captureShareImage` y `ShareImageButton` sirven para cualquier
+  lienzo de ese tamaño; el otro es `AlbumCompleteShareImage`, con tres cartas en abanico
+  (`CardFan`).
+- Álbum completo (`utils/album.dart`): sin cartas por recibir, el lugar de la carta en Hoy
+  muestra el santo cuya fiesta es hoy o, si no hay, `cardToReread` (uno de la colección por
+  día, en orden fijo). El festejo (`_AlbumCompleteDialog`) sale una vez por cuenta y
+  dispositivo, venga la última carta de donde venga, y otra vez si el catálogo crece y se
+  vuelve a completar (`LocalCache.albumCelebrated` guarda el total festejado).
 - `utils/world.dart` + `assets/world.json`: los contornos del mundo (Natural Earth, dominio
   público) y la proyección Web Mercator. El mapa no usa ningún servicio de teselas: se dibuja
   con un `CustomPainter`, así que anda sin conexión y no hay clave ni cuota. El `LEEME.md` del

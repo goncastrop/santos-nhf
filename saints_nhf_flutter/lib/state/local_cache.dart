@@ -55,6 +55,30 @@ class LocalCache {
     }
   }
 
+  static const _albumCelebratedKey = 'santos_nhf.album_celebrated.v1';
+
+  /// Con cuántos santos publicados se festejó el álbum completo de [user] en
+  /// este dispositivo. Si el catálogo crece y lo vuelve a completar, hay
+  /// festejo otra vez. Ante la duda dice que ya se festejó.
+  Future<int?> albumCelebrated(String user) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getInt('$_albumCelebratedKey.$user');
+    } catch (e) {
+      debugPrint('LocalCache.albumCelebrated failed: $e');
+      return 1 << 30;
+    }
+  }
+
+  Future<void> markAlbumCelebrated(String user, int total) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('$_albumCelebratedKey.$user', total);
+    } catch (e) {
+      debugPrint('LocalCache.markAlbumCelebrated failed: $e');
+    }
+  }
+
   Future<void> markWelcomeSeen() async {
     try {
       final prefs = await SharedPreferences.getInstance();
