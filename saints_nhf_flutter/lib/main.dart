@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import 'client.dart';
 import 'credits.dart';
+import 'notifications.dart';
 import 'screens/home_shell.dart';
 import 'state/app_state.dart';
 import 'state/live_state.dart';
@@ -53,6 +56,7 @@ class _SantosAppState extends State<SantosApp> {
               PointerDeviceKind.stylus,
             },
           ),
+          navigatorKey: navigatorKey,
           home: const _AuthGate(),
         ),
       ),
@@ -85,6 +89,9 @@ class _AuthGateState extends State<_AuthGate> with WidgetsBindingObserver {
       // El logo va en el dorso de todas las cartas: cargado de antemano, no
       // aparece tarde en la primera animación de carta nueva.
       precacheImage(const AssetImage(programLogoAsset), context);
+      // Después del primer cuadro: si la app se abrió tocando el aviso de un
+      // duelo, el navegador ya existe para abrirlo.
+      unawaited(Notifications.instance.start());
     });
   }
 

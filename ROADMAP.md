@@ -155,8 +155,9 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
     la carta**, antes de saber si ganó la comparación. Así cada ronda son solo dos pasos.
   - El de la carta más alta suma el punto si respondió bien; si no, lo suma el rival si
     respondió bien. Gana el primero en llegar a 3 o el que más puntos tenga al terminar.
-- [ ] Notificaciones push cuando es tu turno (requiere configurar Firebase). Con la app
-  abierta ya no hacen falta: el contador de turnos y el tablero se actualizan en vivo.
+- [ ] Notificaciones push cuando es tu turno. Con la app abierta ya no hacen falta: el
+  contador de turnos y el tablero se actualizan en vivo. El servidor ya las arma; lo que falta
+  está en "Publicar en Google Play → Notificaciones push".
 - [x] Rankings globales de álbum, mejor racha y duelos ganados, con marca de amigos.
 - [x] Códigos de desbloqueo: se crean desde el panel admin (carta fija o al azar, usos
   máximos, vencimiento) y se canjean desde la pestaña Hoy. Un canje por persona por código.
@@ -230,6 +231,76 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
 - [ ] **Migración a DonWeb.** Infra en `deploy/`, runbook y pendientes en `deploy/README.md`. El
   corte obliga a todos los usuarios a usar "olvidé mi contraseña", porque los peppers de auth de
   Serverpod Cloud no se pueden recuperar; los datos viajan intactos en el dump.
+
+## Publicar en Google Play
+
+- [x] **La app Android lista para subir.** Package `ar.com.nhf.santos` (no se puede cambiar
+  después de publicar), nombre "Santos NHF", permiso de Internet en el manifest principal (el de
+  debug lo tenía, el release no), y los iconos y la pantalla de carga con la marca, salidos de
+  `tools/generar_iconos.sh`. El release se firma con la clave de subida si existe
+  `android/key.properties`; si no, con la de debug, que Play rechaza.
+- [ ] **Clave de subida.** Crearla una vez y guardarla fuera del repo, con copia:
+  `keytool -genkey -v -keystore ~/santos-upload.jks -keyalg RSA -keysize 2048 -validity 10000
+  -alias upload`, y `saints_nhf_flutter/android/key.properties` con `storePassword`,
+  `keyPassword`, `keyAlias=upload` y `storeFile` (ruta absoluta al .jks). En Play, dejar activado
+  Play App Signing: Google firma lo que llega a los teléfonos y, si se pierde la clave de subida,
+  se puede pedir otra.
+- [ ] **Compilar.** `flutter build appbundle --dart-define=SERVER_URL=https://api.santos.nhf.com.ar/`
+  (sin `SERVER_URL` la app usa `assets/config.json`, que apunta a localhost) y subir
+  `build/app/outputs/bundle/release/app-release.aab`. Cada subida necesita un número mayor después
+  del `+` en `version:` del pubspec. Si se vuelve rutina, un workflow puede armar el `.aab` con la
+  clave en secretos de GitHub.
+- [ ] **Ingreso con Google en Android.** Un cliente OAuth de tipo Android en Google Cloud, con el
+  package y el SHA-1 de las dos claves: la de subida (`keytool -list -v -keystore …`) y la de Play
+  App Signing (Play Console → Integridad de la app). Compilar además con
+  `--dart-define=GOOGLE_WEB_CLIENT_ID=…`, el mismo de la web: en Android es el `serverClientId`.
+  Sin eso el botón de Google no aparece y queda el ingreso por email.
+- [ ] **Consola de Play.** Las cuentas personales nuevas necesitan una prueba cerrada con 12
+  personas durante 14 días seguidos antes de pasar a producción. La ficha pide descripción corta
+  (80 caracteres) y larga, el icono de 512 px (`docs/play/icono-512.png`), una imagen destacada
+  de 1024 × 500 y al menos dos capturas. Además: política `https://santos.nhf.com.ar/privacidad`,
+  formulario de seguridad de los datos, el link de borrado de la cuenta
+  `https://santos.nhf.com.ar/borrar-cuenta` (los pasos en la app o la web, y el pedido por email),
+  una cuenta de prueba para los revisores, cuestionario de clasificación y
+  público objetivo (13+ evita las reglas de Familias).
+- [ ] **Notificaciones push.** En Android pasan por Firebase Cloud Messaging; no hay otro camino
+  práctico.
+  - [x] **Servidor, sin Firebase todavía** (`push/`). `PushDevice` guarda los tokens (uno por
+    dispositivo, en cascada con el usuario, así que borrar la cuenta se los lleva; un token que
+    registra otra cuenta pasa a ella; hasta 10 por jugador). `PushEndpoint` los registra y los da
+    de baja, y lleva las preferencias por tema (`PushTopic`: `duels` y `dailyCard`, guardadas en
+    `PlayerProfile.mutedPushTopics`). `PushService.notify` respeta las preferencias, olvida los
+    tokens que FCM da por muertos y nunca lanza. Los avisos de duelo (`DuelNotifications`) salen
+    de comparar el duelo antes y después de cada jugada: desafío, aceptado, rechazado, te toca y
+    resultado, al otro jugador y nunca contra la máquina; una ronda suena una sola vez. Hasta
+    configurar Firebase, `LogPushSender` los escribe en el log.
+  - [x] **App** (`lib/notifications.dart`, solo Android). Sin `google-services.json`: el proyecto
+    de Firebase llega al compilar con `FIREBASE_API_KEY`, `FIREBASE_APP_ID`,
+    `FIREBASE_PROJECT_ID` y `FIREBASE_SENDER_ID`, y sin ellos la parte push queda apagada. Al
+    ingresar registra el token (y cada vez que Firebase lo rota), lo da de baja antes de cerrar
+    sesión, y tocar un aviso abre el duelo de `data.duelId`. El permiso se ofrece una sola vez por
+    dispositivo, con una pregunta propia antes de la del sistema, después de desafiar, de aceptar
+    un duelo o de abrir la carta del día; nunca al abrir la app. En Perfil → Notificaciones están
+    los interruptores (el de duelos solo si hay Firebase) y un aviso si el teléfono las bloquea.
+    Se usa el token de registro y no el Installation ID nuevo de `firebase_messaging`, porque el
+    token es lo que recibe la API HTTP v1.
+  - [x] **Recordatorio de la carta del día**, local, sin servidor ni Firebase: a las 9 de
+    Argentina, hoy si la carta sigue esperando y si no mañana. Es uno solo y no se repite: se
+    reprograma cada vez que la app carga la colección, así que quien deja de abrirla recibe un
+    recordatorio y no uno por día para siempre.
+  - [ ] **Firebase**: crear el proyecto, registrar la app Android `ar.com.nhf.santos`, sacar de
+    la configuración los cuatro valores de arriba y pasarlos al compilar, y crear una cuenta de
+    servicio para el servidor.
+  - [ ] **El envío real**: un `PushSender` que use la API HTTP v1 de FCM con esa cuenta de
+    servicio (secreto en el `.env`, como los demás), elegido al arrancar si está la clave.
+    `invalidToken` es la respuesta `UNREGISTERED` o `INVALID_ARGUMENT` de FCM.
+  - [ ] Cuando salga: sumar los tokens de notificaciones a la política de privacidad y al
+    formulario de seguridad de los datos, y los avisos de duelos a la pregunta frecuente
+    "¿La app me avisa de algo?" de `help_content.dart`. Quizás también el comienzo de una
+    trivia en vivo.
+  - iOS necesita además la clave APNs de la cuenta de Apple, y la web un service worker y la
+    clave VAPID: se pueden sumar después sobre el mismo servidor. Hasta entonces la web no
+    muestra nada de notificaciones, y los plugins no cargan nada de Firebase en el navegador.
 
 ## Sin conexión
 

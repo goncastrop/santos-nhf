@@ -15,6 +15,10 @@ import 'package:saints_nhf_server/src/generated/books/saint_book.dart'
     as _i3dacp34;
 import 'package:saints_nhf_server/src/generated/future_calls.dart' as _ixp409kd;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
+import 'package:saints_nhf_server/src/generated/push/push_platform.dart'
+    as _iexjxkxi;
+import 'package:saints_nhf_server/src/generated/push/push_topic.dart'
+    as _i5fvk2c5;
 import 'package:saints_nhf_server/src/generated/questions/question.dart'
     as _i00r6ooi;
 import 'package:saints_nhf_server/src/generated/saints/saint.dart' as _i6crwlsp;
@@ -42,6 +46,7 @@ import '../duel/duel_endpoint.dart' as _inwr4dl6;
 import '../litany/litany_endpoint.dart' as _ir5yijij;
 import '../live/admin_live_endpoint.dart' as _ida435ef;
 import '../live/live_endpoint.dart' as _i4k4ewet;
+import '../push/push_endpoint.dart' as _ii21ahkp;
 import '../questions/quiz_endpoint.dart' as _i9pu1r99;
 import '../saints/saint_endpoint.dart' as _i0hn8dfu;
 import '../social/friends_endpoint.dart' as _iejqgreb;
@@ -161,6 +166,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'live',
+          null,
+        ),
+      'push': _ii21ahkp.PushEndpoint()
+        ..initialize(
+          server,
+          'push',
           null,
         ),
       'quiz': _i9pu1r99.QuizEndpoint()
@@ -1819,6 +1830,91 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
                 Map<String, Stream> streamParams,
               ) => (endpoints['live'] as _i4k4ewet.LiveEndpoint).watch(session),
+        ),
+      },
+    );
+    connectors['push'] = _is.EndpointConnector(
+      name: 'push',
+      endpoint: endpoints['push']!,
+      methodConnectors: {
+        'registerDevice': _is.MethodConnector(
+          name: 'registerDevice',
+          params: {
+            'token': _is.ParameterDescription(
+              name: 'token',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'platform': _is.ParameterDescription(
+              name: 'platform',
+              type: _is.getType<_iexjxkxi.PushPlatform>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['push'] as _ii21ahkp.PushEndpoint).registerDevice(
+                    session,
+                    params['token'],
+                    params['platform'],
+                  ),
+        ),
+        'unregisterDevice': _is.MethodConnector(
+          name: 'unregisterDevice',
+          params: {
+            'token': _is.ParameterDescription(
+              name: 'token',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['push'] as _ii21ahkp.PushEndpoint)
+                  .unregisterDevice(
+                    session,
+                    params['token'],
+                  ),
+        ),
+        'preferences': _is.MethodConnector(
+          name: 'preferences',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['push'] as _ii21ahkp.PushEndpoint)
+                  .preferences(session),
+        ),
+        'setTopicEnabled': _is.MethodConnector(
+          name: 'setTopicEnabled',
+          params: {
+            'topic': _is.ParameterDescription(
+              name: 'topic',
+              type: _is.getType<_i5fvk2c5.PushTopic>(),
+              nullable: false,
+            ),
+            'enabled': _is.ParameterDescription(
+              name: 'enabled',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['push'] as _ii21ahkp.PushEndpoint).setTopicEnabled(
+                    session,
+                    params['topic'],
+                    params['enabled'],
+                  ),
         ),
       },
     );

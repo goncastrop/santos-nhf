@@ -14,6 +14,7 @@ import 'package:saints_nhf_client/src/protocol/protocol.dart' as _ipd1p8hh;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import '../push/push_topic.dart' as _ijlob31z;
 
 /// Per-user game state.
 abstract class PlayerProfile
@@ -39,6 +40,7 @@ abstract class PlayerProfile
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
+    this.mutedPushTopics,
     DateTime? createdAt,
   }) : starterGranted = starterGranted ?? false,
        quizAnswered = quizAnswered ?? false,
@@ -72,6 +74,7 @@ abstract class PlayerProfile
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
+    List<_ijlob31z.PushTopic>? mutedPushTopics,
     DateTime? createdAt,
   }) = _PlayerProfileImpl;
 
@@ -113,6 +116,11 @@ abstract class PlayerProfile
       duelsWon: jsonSerialization['duelsWon'] as int?,
       duelsPlayed: jsonSerialization['duelsPlayed'] as int?,
       litanyBest: jsonSerialization['litanyBest'] as int?,
+      mutedPushTopics: jsonSerialization['mutedPushTopics'] == null
+          ? null
+          : _ipd1p8hh.Protocol().deserialize<List<_ijlob31z.PushTopic>>(
+              jsonSerialization['mutedPushTopics'],
+            ),
       createdAt: jsonSerialization['createdAt'] == null
           ? null
           : _isc.DateTimeJsonExtension.fromJson(jsonSerialization['createdAt']),
@@ -170,6 +178,9 @@ abstract class PlayerProfile
   /// Best score ever reached in La Letanía.
   int litanyBest;
 
+  /// Kinds of push notification the player turned off (see PushService).
+  List<_ijlob31z.PushTopic>? mutedPushTopics;
+
   DateTime createdAt;
 
   /// Returns a shallow copy of this [PlayerProfile]
@@ -196,6 +207,8 @@ abstract class PlayerProfile
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
+    List<_ijlob31z.PushTopic>? mutedPushTopics =
+        const _isc.$UndefinedList<_ijlob31z.PushTopic>(),
     DateTime? createdAt,
   });
   @override
@@ -222,6 +235,10 @@ abstract class PlayerProfile
       'duelsWon': duelsWon,
       'duelsPlayed': duelsPlayed,
       'litanyBest': litanyBest,
+      if (mutedPushTopics != null)
+        'mutedPushTopics': mutedPushTopics?.toJson(
+          valueToJson: (v) => v.toJson(),
+        ),
       'createdAt': createdAt.toJson(),
     };
   }
@@ -250,6 +267,10 @@ abstract class PlayerProfile
       'duelsWon': duelsWon,
       'duelsPlayed': duelsPlayed,
       'litanyBest': litanyBest,
+      if (mutedPushTopics != null)
+        'mutedPushTopics': mutedPushTopics?.toJson(
+          valueToJson: (v) => v.toJson(),
+        ),
       'createdAt': createdAt.toJson(),
     };
   }
@@ -289,6 +310,7 @@ class _PlayerProfileImpl extends PlayerProfile {
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
+    List<_ijlob31z.PushTopic>? mutedPushTopics,
     DateTime? createdAt,
   }) : super._(
          id: id,
@@ -311,6 +333,7 @@ class _PlayerProfileImpl extends PlayerProfile {
          duelsWon: duelsWon,
          duelsPlayed: duelsPlayed,
          litanyBest: litanyBest,
+         mutedPushTopics: mutedPushTopics,
          createdAt: createdAt,
        );
 
@@ -339,6 +362,8 @@ class _PlayerProfileImpl extends PlayerProfile {
     int? duelsWon,
     int? duelsPlayed,
     int? litanyBest,
+    List<_ijlob31z.PushTopic>? mutedPushTopics =
+        const _isc.$UndefinedList<_ijlob31z.PushTopic>(),
     DateTime? createdAt,
   }) {
     return PlayerProfile(
@@ -374,6 +399,9 @@ class _PlayerProfileImpl extends PlayerProfile {
       duelsWon: duelsWon ?? this.duelsWon,
       duelsPlayed: duelsPlayed ?? this.duelsPlayed,
       litanyBest: litanyBest ?? this.litanyBest,
+      mutedPushTopics: mutedPushTopics is _isc.UndefinedSentinel
+          ? this.mutedPushTopics?.map((e0) => e0).toList()
+          : mutedPushTopics,
       createdAt: createdAt ?? this.createdAt,
     );
   }

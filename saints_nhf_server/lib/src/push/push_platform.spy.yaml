@@ -1,0 +1,5 @@
+enum: PushPlatform
+values:
+  - android
+  - ios
+  - web

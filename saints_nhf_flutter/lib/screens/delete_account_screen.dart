@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import '../client.dart';
+import '../notifications.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -53,7 +54,9 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
       }
       return;
     }
-    // The sessions are gone on the server already: only forget this one.
+    // The sessions and the devices are gone on the server already: only
+    // forget them here.
+    await Notifications.instance.beforeSignOut(tellServer: false);
     await client.auth.updateSignedInUser(null);
     state.reset();
     await state.loadAll();

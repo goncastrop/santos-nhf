@@ -1,0 +1,8 @@
+### What a notification is about, so the player can turn each kind off.
+enum: PushTopic
+values:
+  ### A challenge, an accepted or declined duel, your turn, the result.
+  - duels
+  ### The reminder that the card of the day is waiting. It is a local
+  ### notification scheduled on the phone, which reads this preference.
+  - dailyCard

@@ -3,6 +3,7 @@ import 'package:serverpod_auth_idp_server/core.dart';
 
 import '../generated/protocol.dart';
 import 'duel_events.dart';
+import 'duel_notifications.dart';
 import 'duel_service.dart';
 
 /// Card duels against the machine or against friends.
@@ -11,6 +12,19 @@ class DuelEndpoint extends Endpoint {
   bool get requireLogin => true;
 
   UuidValue _me(Session session) => session.authenticated!.authUserId;
+
+  /// After a move committed: refreshes the open streams and notifies the
+  /// other player's phone. [before] is the duel before the move, null for a
+  /// new one.
+  Future<void> _announce(Session session, int duelId, DuelMark? before) async {
+    await DuelEvents.changed(session, duelId);
+    await DuelNotifications.afterMove(
+      session,
+      duelId,
+      actor: _me(session),
+      before: before,
+    );
+  }
 
   /// Owned saints that can be put in a deck (they have questions).
   Future<List<int>> eligibleSaintIds(Session session) {
@@ -31,7 +45,7 @@ class DuelEndpoint extends Endpoint {
       _me(session),
       deckSaintIds,
     );
-    await DuelEvents.changed(session, view.duelId);
+    await _announce(session, view.duelId, null);
     return view;
   }
 
@@ -46,7 +60,7 @@ class DuelEndpoint extends Endpoint {
       opponentId,
       deckSaintIds,
     );
-    await DuelEvents.changed(session, view.duelId);
+    await _announce(session, view.duelId, null);
     return view;
   }
 
@@ -55,19 +69,21 @@ class DuelEndpoint extends Endpoint {
     int duelId,
     List<int> deckSaintIds,
   ) async {
+    final before = await DuelNotifications.markOf(session, duelId);
     final view = await DuelService.accept(
       session,
       _me(session),
       duelId,
       deckSaintIds,
     );
-    await DuelEvents.changed(session, duelId);
+    await _announce(session, duelId, before);
     return view;
   }
 
   Future<void> decline(Session session, int duelId) async {
+    final before = await DuelNotifications.markOf(session, duelId);
     await DuelService.decline(session, _me(session), duelId);
-    await DuelEvents.changed(session, duelId);
+    await _announce(session, duelId, before);
   }
 
   Future<List<DuelSummary>> myDuels(Session session) {
@@ -111,6 +127,7 @@ class DuelEndpoint extends Endpoint {
     ScoreCategory category,
     int saintId,
   ) async {
+    final before = await DuelNotifications.markOf(session, duelId);
     final view = await DuelService.attack(
       session,
       _me(session),
@@ -118,29 +135,31 @@ class DuelEndpoint extends Endpoint {
       category,
       saintId,
     );
-    await DuelEvents.changed(session, duelId);
+    await _announce(session, duelId, before);
     return view;
   }
 
   Future<DuelView> defend(Session session, int duelId, int saintId) async {
+    final before = await DuelNotifications.markOf(session, duelId);
     final view = await DuelService.defend(
       session,
       _me(session),
       duelId,
       saintId,
     );
-    await DuelEvents.changed(session, duelId);
+    await _announce(session, duelId, before);
     return view;
   }
 
   Future<DuelView> answer(Session session, int duelId, int chosenIndex) async {
+    final before = await DuelNotifications.markOf(session, duelId);
     final view = await DuelService.answer(
       session,
       _me(session),
       duelId,
       chosenIndex,
     );
-    await DuelEvents.changed(session, duelId);
+    await _announce(session, duelId, before);
     return view;
   }
 }

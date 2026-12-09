@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
 
 import '../../client.dart';
+import '../../notifications.dart';
 import '../../state/app_state.dart';
 import '../../theme.dart';
 import '../../utils/feast.dart';
@@ -117,7 +118,15 @@ class _FriendsScreenState extends State<FriendsScreen> {
       waitingTitle: 'Enviando el desafío',
       waitingSubtitle: 'Avisamos a ${friend.displayName} que lo esperás.',
     );
-    if (mounted) await AppState.of(context).refreshDuels();
+    if (!mounted) return;
+    await AppState.of(context).refreshDuels();
+    if (!mounted) return;
+    await Notifications.instance.offer(
+      context,
+      why:
+          'Así te enterás cuando ${friend.displayName} acepte y cuando te '
+          'toque jugar, aunque tengas la app cerrada.',
+    );
   }
 
   Future<void> _remove(FriendSummary friend) async {

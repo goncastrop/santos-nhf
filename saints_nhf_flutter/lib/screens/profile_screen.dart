@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:saints_nhf_client/saints_nhf_client.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import '../client.dart';
 import '../credits.dart';
+import '../notifications.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -45,6 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _signOut() async {
     final state = AppState.of(context);
+    await Notifications.instance.beforeSignOut();
     await client.auth.signOutDevice();
     state.reset();
     if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
@@ -93,6 +96,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             ),
           ),
+          if (state.signedIn && Notifications.supported) ...[
+            const SizedBox(height: 32),
+            const Eyebrow('Notificaciones'),
+            const SizedBox(height: 12),
+            const _NotificationsCard(),
+          ],
           const SizedBox(height: 32),
           const Eyebrow('Administración'),
           const SizedBox(height: 12),
@@ -303,6 +312,127 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: const Text('Borrar mi cuenta'),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// What the phone tells the player: the switches for each kind of
+/// notification, and a way back in if the phone itself has them blocked.
+class _NotificationsCard extends StatefulWidget {
+  const _NotificationsCard();
+
+  @override
+  State<_NotificationsCard> createState() => _NotificationsCardState();
+}
+
+class _NotificationsCardState extends State<_NotificationsCard>
+    with WidgetsBindingObserver {
+  bool? _allowed;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _check();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// The player may come back from the phone's settings with them allowed.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check();
+  }
+
+  Future<void> _check() async {
+    final allowed = await Notifications.instance.allowed();
+    if (mounted) setState(() => _allowed = allowed);
+  }
+
+  Future<void> _allow() async {
+    final state = AppState.of(context);
+    final granted = await Notifications.instance.ask();
+    if (!mounted) return;
+    setState(() => _allowed = granted);
+    if (granted) {
+      await state.syncDailyReminder();
+    } else {
+      showMessage(
+        context,
+        'El teléfono las tiene bloqueadas: se activan desde los ajustes de '
+        'la app en Android.',
+      );
+    }
+  }
+
+  Future<void> _set(PushTopic topic, bool enabled) async {
+    final state = AppState.of(context);
+    setState(() => _busy = true);
+    try {
+      await state.setPushTopic(topic, enabled);
+      if (enabled && !(_allowed ?? false)) await _allow();
+    } catch (e) {
+      if (mounted) showMessage(context, friendlyError(e), error: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppState.of(context);
+    final loaded = state.pushPreferences != null;
+    final enabled = loaded && !_busy;
+    return Card(
+      child: Column(
+        children: [
+          if (_allowed == false) ...[
+            ListTile(
+              leading: const Icon(
+                Icons.notifications_off_outlined,
+                color: Palette.crimsonLight,
+              ),
+              title: const Text('Están apagadas en este teléfono'),
+              subtitle: const Text('Sin el permiso no te llega ningún aviso'),
+              trailing: TextButton(
+                onPressed: _allow,
+                child: const Text('PERMITIR'),
+              ),
+            ),
+            const Divider(height: 1),
+          ],
+          if (Notifications.pushConfigured) ...[
+            SwitchListTile(
+              secondary: const Icon(
+                Icons.sports_kabaddi_rounded,
+                color: Palette.gold,
+              ),
+              title: const Text('Duelos'),
+              subtitle: const Text(
+                'Desafíos, cuando te toca jugar y los resultados',
+              ),
+              value: state.pushTopicOn(PushTopic.duels),
+              onChanged: enabled ? (v) => _set(PushTopic.duels, v) : null,
+            ),
+            const Divider(height: 1),
+          ],
+          SwitchListTile(
+            secondary: const Icon(Icons.style_outlined, color: Palette.gold),
+            title: const Text('Carta del día'),
+            subtitle: Text(
+              'Un recordatorio a las ${Notifications.reminderHour} si '
+              'todavía no la abriste',
+            ),
+            value: state.pushTopicOn(PushTopic.dailyCard),
+            onChanged: enabled ? (v) => _set(PushTopic.dailyCard, v) : null,
+          ),
         ],
       ),
     );

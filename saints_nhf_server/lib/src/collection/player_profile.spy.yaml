@@ -28,6 +28,8 @@ fields:
   duelsPlayed: int, default=0
   ### Best score ever reached in La Letanía.
   litanyBest: int, default=0
+  ### Kinds of push notification the player turned off (see PushService).
+  mutedPushTopics: List<PushTopic>?
   createdAt: DateTime, default=now
 indexes:
   player_profile_auth_user_idx:

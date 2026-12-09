@@ -38,6 +38,12 @@ import 'package:saints_nhf_client/src/protocol/litany/litany_view.dart'
 import 'package:saints_nhf_client/src/protocol/live/live_me.dart' as _iisflcg2;
 import 'package:saints_nhf_client/src/protocol/live/live_view.dart'
     as _i5gbr5f8;
+import 'package:saints_nhf_client/src/protocol/push/push_platform.dart'
+    as _iqg6xgr0;
+import 'package:saints_nhf_client/src/protocol/push/push_preferences.dart'
+    as _i31e6xan;
+import 'package:saints_nhf_client/src/protocol/push/push_topic.dart'
+    as _ippx5ip7;
 import 'package:saints_nhf_client/src/protocol/questions/daily_quiz.dart'
     as _iw94znon;
 import 'package:saints_nhf_client/src/protocol/questions/question.dart'
@@ -1120,6 +1126,56 @@ class EndpointLive extends _isc.EndpointRef {
   );
 }
 
+/// The player's devices and notification preferences.
+/// {@category Endpoint}
+class EndpointPush extends _isc.EndpointRef {
+  EndpointPush(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'push';
+
+  /// Called by the app after signing in and whenever Firebase hands it a new
+  /// token.
+  _ida.Future<void> registerDevice(
+    String token,
+    _iqg6xgr0.PushPlatform platform,
+  ) => caller.callServerEndpoint<void>(
+    'push',
+    'registerDevice',
+    {
+      'token': token,
+      'platform': platform,
+    },
+  );
+
+  /// Called by the app right before signing out on this device.
+  _ida.Future<void> unregisterDevice(String token) =>
+      caller.callServerEndpoint<void>(
+        'push',
+        'unregisterDevice',
+        {'token': token},
+      );
+
+  _ida.Future<_i31e6xan.PushPreferences> preferences() =>
+      caller.callServerEndpoint<_i31e6xan.PushPreferences>(
+        'push',
+        'preferences',
+        {},
+      );
+
+  _ida.Future<_i31e6xan.PushPreferences> setTopicEnabled(
+    _ippx5ip7.PushTopic topic,
+    bool enabled,
+  ) => caller.callServerEndpoint<_i31e6xan.PushPreferences>(
+    'push',
+    'setTopicEnabled',
+    {
+      'topic': topic,
+      'enabled': enabled,
+    },
+  );
+}
+
 /// The daily question and its streak.
 /// {@category Endpoint}
 class EndpointQuiz extends _isc.EndpointRef {
@@ -1325,6 +1381,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointLive live = EndpointLive(this);
 
+  late final EndpointPush push = EndpointPush(this);
+
   late final EndpointQuiz quiz = EndpointQuiz(this);
 
   late final EndpointSaint saint = EndpointSaint(this);
@@ -1354,6 +1412,7 @@ class Client extends _isc.ServerpodClientShared {
     'litany': litany,
     'adminLive': adminLive,
     'live': live,
+    'push': push,
     'quiz': quiz,
     'saint': saint,
     'friends': friends,

@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Genera el favicon y los iconos PWA de la app web a partir de la marca de
-# Santos NHF: el arco de ventana de capilla que recorta las ilustraciones en las
-# tarjetas (ArchClipper), en dorado sobre tinta, con parteluz.
+# Genera todos los iconos de la app a partir de la marca de Santos NHF: el arco
+# de ventana de capilla que recorta las ilustraciones en las tarjetas
+# (ArchClipper), en dorado sobre tinta, con parteluz.
 #
-#   ./tools/generar_favicon.sh
+#   ./tools/generar_iconos.sh
+#
+# Salen el favicon y los iconos PWA de la web, los iconos de Android (clásico,
+# adaptativo y monocromo para los iconos temáticos de Android 13) con la imagen
+# de la pantalla de carga y el icono chico de las notificaciones, y el icono de
+# 512 px para la ficha de Google Play (docs/play/), que no va en la app.
 #
 # Este script es la fuente de la marca: no hay SVG intermedio, porque el
 # renderizador SVG interno de ImageMagick ignora los `stroke` y dibujaba mal el
@@ -71,3 +76,51 @@ done
 
 echo "generados en $web:"
 ls -l "$web/favicon.png" "$web/favicon.ico" "$web/icons/" | awk '{print "  " $5, $9}'
+
+# --- Android -----------------------------------------------------------------
+res=saints_nhf_flutter/android/app/src/main/res
+
+# La marca sola, sin fondo: el frente del icono adaptativo. El parteluz se
+# recorta (DstOut) en lugar de pintarse en tinta, así el monocromo de los iconos
+# temáticos, que usa solo la transparencia, también lo muestra.
+magick -size 512x512 xc:none -fill "$dorado" -draw "$arco" \
+  \( -size 512x512 xc:none -fill black -draw "$vertical" -draw "$horizontal" \) \
+  -compose DstOut -composite "$tmp/frente.png"
+
+# Densidades: mdpi es 1x. El icono clásico mide 48 dp y el adaptativo 108 dp, de
+# los que el lanzador muestra el círculo central de 66 dp: ahí va el lienzo de
+# la marca entero, igual que en el maskable de la web.
+for par in mdpi:1 hdpi:1.5 xhdpi:2 xxhdpi:3 xxxhdpi:4; do
+  carpeta=${par%%:*}
+  factor=${par##*:}
+  clasico=$(awk "BEGIN { print int(48 * $factor) }")
+  adaptativo=$(awk "BEGIN { print int(108 * $factor) }")
+  interior=$(awk "BEGIN { print int(66 * $factor) }")
+  mkdir -p "$res/mipmap-$carpeta"
+  escalar "$tmp/marca.png" "$clasico" "$res/mipmap-$carpeta/ic_launcher.png"
+  magick "$tmp/frente.png" -filter Lanczos -resize "${interior}x${interior}" \
+    -background none -gravity center -extent "${adaptativo}x${adaptativo}" -strip \
+    "$res/mipmap-$carpeta/ic_launcher_foreground.png"
+done
+
+# Icono chico de las notificaciones: Android usa solo la transparencia y lo
+# pinta él, así que va la marca en blanco sobre nada. Mide 24 dp, con la marca
+# llenando casi todo: a ese tamaño el margen del lanzador sobraría.
+for par in mdpi:1 hdpi:1.5 xhdpi:2 xxhdpi:3 xxxhdpi:4; do
+  carpeta=${par%%:*}
+  factor=${par##*:}
+  lado=$(awk "BEGIN { print int(24 * $factor) }")
+  mkdir -p "$res/drawable-$carpeta"
+  magick "$tmp/frente.png" -trim +repage -fill white -colorize 100 \
+    -filter Lanczos -resize "${lado}x${lado}" \
+    -background none -gravity center -extent "${lado}x${lado}" -strip \
+    "$res/drawable-$carpeta/ic_notification.png"
+done
+
+# Icono para la ficha de Google Play: 512 × 512, a sangre (Play le pone las
+# esquinas redondeadas).
+mkdir -p docs/play
+escalar "$tmp/marca.png" 512 docs/play/icono-512.png
+
+echo "generados en $res y docs/play:"
+ls -l "$res"/mipmap-*/ic_launcher*.png docs/play/icono-512.png | awk '{print "  " $5, $9}'

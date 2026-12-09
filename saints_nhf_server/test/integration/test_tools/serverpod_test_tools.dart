@@ -46,6 +46,12 @@ import 'package:saints_nhf_server/src/generated/live/live_me.dart' as _ismxl8ti;
 import 'package:saints_nhf_server/src/generated/live/live_view.dart'
     as _ixyzc3t9;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
+import 'package:saints_nhf_server/src/generated/push/push_platform.dart'
+    as _iexjxkxi;
+import 'package:saints_nhf_server/src/generated/push/push_preferences.dart'
+    as _iety904m;
+import 'package:saints_nhf_server/src/generated/push/push_topic.dart'
+    as _i5fvk2c5;
 import 'package:saints_nhf_server/src/generated/questions/daily_quiz.dart'
     as _ijyfrtfo;
 import 'package:saints_nhf_server/src/generated/questions/question.dart'
@@ -242,6 +248,8 @@ class TestEndpoints {
 
   late final _LiveEndpoint live;
 
+  late final _PushEndpoint push;
+
   late final _QuizEndpoint quiz;
 
   late final _SaintEndpoint saint;
@@ -323,6 +331,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     live = _LiveEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    push = _PushEndpoint(
       endpoints,
       serializationManager,
     );
@@ -3059,6 +3071,148 @@ class _LiveEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ismxl8ti.LiveMe>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _PushEndpoint {
+  _PushEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<void> registerDevice(
+    _ist.TestSessionBuilder sessionBuilder,
+    String token,
+    _iexjxkxi.PushPlatform platform,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'push',
+            method: 'registerDevice',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'push',
+          methodName: 'registerDevice',
+          parameters: _ist.testObjectToJson({
+            'token': token,
+            'platform': platform,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<void> unregisterDevice(
+    _ist.TestSessionBuilder sessionBuilder,
+    String token,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'push',
+            method: 'unregisterDevice',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'push',
+          methodName: 'unregisterDevice',
+          parameters: _ist.testObjectToJson({'token': token}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iety904m.PushPreferences> preferences(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'push',
+            method: 'preferences',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'push',
+          methodName: 'preferences',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iety904m.PushPreferences>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iety904m.PushPreferences> setTopicEnabled(
+    _ist.TestSessionBuilder sessionBuilder,
+    _i5fvk2c5.PushTopic topic,
+    bool enabled,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'push',
+            method: 'setTopicEnabled',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'push',
+          methodName: 'setTopicEnabled',
+          parameters: _ist.testObjectToJson({
+            'topic': topic,
+            'enabled': enabled,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iety904m.PushPreferences>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

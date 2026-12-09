@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
 
 import '../credits.dart';
+import '../notifications.dart';
 import '../state/app_state.dart';
 import '../state/local_cache.dart';
 import '../theme.dart';
@@ -115,6 +118,20 @@ class _TodayScreenState extends State<TodayScreen> {
           '¡Hoy es la fiesta de ${result.card.saint.name}!',
         );
       }
+      // Después de ver la carta, no encima de la animación.
+      unawaited(
+        Future<void>.delayed(const Duration(seconds: 3), () async {
+          if (!mounted) return;
+          await Notifications.instance.offer(
+            context,
+            why:
+                'Cada día te espera una carta nueva. Te recordamos a la '
+                'mañana si todavía no la abriste, y te avisamos de tus '
+                'duelos.',
+          );
+          if (mounted) await AppState.of(context).syncDailyReminder();
+        }),
+      );
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(e), error: true);
     } finally {

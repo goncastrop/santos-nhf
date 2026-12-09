@@ -250,6 +250,13 @@ const faqs = <Faq>[
         'y no se puede deshacer.',
   ),
   Faq(
+    '¿La app me avisa de algo?',
+    'En la app de Android, si le das permiso, te recuerda a las 9 de la '
+        'mañana que te espera la carta del día, solo si todavía no la '
+        'abriste. Se apaga desde Perfil → Notificaciones. En la versión web '
+        'no hay avisos.',
+  ),
+  Faq(
     '¿Anda sin internet?',
     'La app guarda en el dispositivo lo último que cargó, así que el álbum, '
         'los santos y sus oraciones se ven igual. Para reclamar la carta del '

@@ -1,0 +1,5 @@
+### The kinds of notification the player turned off. Everything else is on;
+### the phone's own permission is asked for separately.
+class: PushPreferences
+fields:
+  muted: List<PushTopic>

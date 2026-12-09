@@ -1,0 +1,19 @@
+### A phone (or browser) that can receive push notifications for a player.
+### The token is the one Firebase Cloud Messaging gives the app. It goes with
+### the user by cascade, so deleting the account forgets the devices.
+class: PushDevice
+table: push_device
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  token: String
+  platform: PushPlatform
+  createdAt: DateTime, default=now
+  ### Last time the app registered it; tokens rotate, and one that is not
+  ### seen for months is probably gone.
+  lastSeenAt: DateTime, default=now
+indexes:
+  push_device_token_idx:
+    fields: token
+    unique: true
+  push_device_user_idx:
+    fields: authUserId

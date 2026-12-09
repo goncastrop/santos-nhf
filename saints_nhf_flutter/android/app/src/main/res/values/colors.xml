@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette.ink de lib/theme.dart: el fondo del icono y de la carga. -->
+    <color name="ink">#0C0B16</color>
+    <!-- Palette.gold: el color de las notificaciones. -->
+    <color name="gold">#D9B25F</color>
+</resources>

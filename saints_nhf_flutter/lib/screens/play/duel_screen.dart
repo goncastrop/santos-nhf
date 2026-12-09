@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
 
 import '../../client.dart';
+import '../../notifications.dart';
 import '../../state/app_state.dart';
 import '../../theme.dart';
 import '../../utils/duel_outcome.dart';
@@ -221,6 +222,13 @@ class _DuelScreenState extends State<DuelScreen> {
     );
     if (deck == null || !mounted) return;
     await _run(() => client.duel.accept(_duelId!, deck));
+    if (!mounted) return;
+    await Notifications.instance.offer(
+      context,
+      why:
+          'Así te enterás cuando te toque jugar, aunque tengas la app '
+          'cerrada.',
+    );
   }
 
   Future<void> _decline() async {

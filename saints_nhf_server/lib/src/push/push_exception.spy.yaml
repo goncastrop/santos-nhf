@@ -1,0 +1,3 @@
+exception: PushException
+fields:
+  message: String

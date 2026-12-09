@@ -88,6 +88,29 @@ class LocalCache {
     }
   }
 
+  static const _notificationsAskedKey = 'santos_nhf.notifications_asked.v1';
+
+  /// Si ya se pidió el permiso de notificaciones en este dispositivo, para
+  /// pedirlo una sola vez por iniciativa propia. Ante la duda dice que sí.
+  Future<bool> notificationsAsked() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getBool(_notificationsAskedKey) ?? false;
+    } catch (e) {
+      debugPrint('LocalCache.notificationsAsked failed: $e');
+      return true;
+    }
+  }
+
+  Future<void> markNotificationsAsked() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_notificationsAskedKey, true);
+    } catch (e) {
+      debugPrint('LocalCache.markNotificationsAsked failed: $e');
+    }
+  }
+
   Future<LocalSnapshot?> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();

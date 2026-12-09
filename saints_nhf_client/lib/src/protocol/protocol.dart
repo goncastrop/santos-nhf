@@ -72,6 +72,11 @@ import 'live/live_rank_entry.dart' as _ij4wbs4b;
 import 'live/live_view.dart' as _iiwgvz3h;
 import 'live/live_winner_view.dart' as _i0z8s1jl;
 import 'meetings/saint_meeting.dart' as _idj7zim5;
+import 'push/push_device.dart' as _ip4fw7b0;
+import 'push/push_exception.dart' as _ivukvjjp;
+import 'push/push_platform.dart' as _i3fbfryv;
+import 'push/push_preferences.dart' as _i0hfp7iz;
+import 'push/push_topic.dart' as _infw7zxf;
 import 'questions/daily_quiz.dart' as _i0w8jnl1;
 import 'questions/question.dart' as _ihstiddh;
 import 'questions/question_kind.dart' as _ii8rg02g;
@@ -132,6 +137,11 @@ export 'live/live_rank_entry.dart';
 export 'live/live_view.dart';
 export 'live/live_winner_view.dart';
 export 'meetings/saint_meeting.dart';
+export 'push/push_device.dart';
+export 'push/push_exception.dart';
+export 'push/push_platform.dart';
+export 'push/push_preferences.dart';
+export 'push/push_topic.dart';
 export 'questions/daily_quiz.dart';
 export 'questions/question.dart';
 export 'questions/question_kind.dart';
@@ -207,6 +217,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iiwgvz3h.LiveView>,
           _isc.getType<_i0z8s1jl.LiveWinnerView>,
           _isc.getType<_idj7zim5.SaintMeeting>,
+          _isc.getType<_ip4fw7b0.PushDevice>,
+          _isc.getType<_ivukvjjp.PushException>,
+          _isc.getType<_i3fbfryv.PushPlatform>,
+          _isc.getType<_i0hfp7iz.PushPreferences>,
+          _isc.getType<_infw7zxf.PushTopic>,
           _isc.getType<_i0w8jnl1.DailyQuiz>,
           _isc.getType<_ihstiddh.Question>,
           _isc.getType<_ii8rg02g.QuestionKind>,
@@ -267,6 +282,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iiwgvz3h.LiveView?>,
           _isc.getType<_i0z8s1jl.LiveWinnerView?>,
           _isc.getType<_idj7zim5.SaintMeeting?>,
+          _isc.getType<_ip4fw7b0.PushDevice?>,
+          _isc.getType<_ivukvjjp.PushException?>,
+          _isc.getType<_i3fbfryv.PushPlatform?>,
+          _isc.getType<_i0hfp7iz.PushPreferences?>,
+          _isc.getType<_infw7zxf.PushTopic?>,
           _isc.getType<_i0w8jnl1.DailyQuiz?>,
           _isc.getType<_ihstiddh.Question?>,
           _isc.getType<_ii8rg02g.QuestionKind?>,
@@ -296,6 +316,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_i3y4zho1.PatchNoteEntry>>,
           _isc.getType<List<int>>,
           _isc.getType<List<int>?>,
+          _isc.getType<List<_infw7zxf.PushTopic>>,
+          _isc.getType<List<_infw7zxf.PushTopic>?>,
           _isc.getType<List<_i1jf30yd.ScoreCategory>>,
           _isc.getType<List<_izgr1lt8.DuelRoundView>>,
           _isc.getType<List<_ij4wbs4b.LiveRankEntry>>,
@@ -362,6 +384,11 @@ class Protocol extends _isc.SerializationManager
           'LiveView',
           'LiveWinnerView',
           'SaintMeeting',
+          'PushDevice',
+          'PushException',
+          'PushPlatform',
+          'PushPreferences',
+          'PushTopic',
           'DailyQuiz',
           'Question',
           'QuestionKind',
@@ -523,6 +550,21 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _idj7zim5.SaintMeeting) {
       return _idj7zim5.SaintMeeting.fromJson(data) as T;
+    }
+    if (t == _ip4fw7b0.PushDevice) {
+      return _ip4fw7b0.PushDevice.fromJson(data) as T;
+    }
+    if (t == _ivukvjjp.PushException) {
+      return _ivukvjjp.PushException.fromJson(data) as T;
+    }
+    if (t == _i3fbfryv.PushPlatform) {
+      return _i3fbfryv.PushPlatform.fromJson(data) as T;
+    }
+    if (t == _i0hfp7iz.PushPreferences) {
+      return _i0hfp7iz.PushPreferences.fromJson(data) as T;
+    }
+    if (t == _infw7zxf.PushTopic) {
+      return _infw7zxf.PushTopic.fromJson(data) as T;
     }
     if (t == _i0w8jnl1.DailyQuiz) {
       return _i0w8jnl1.DailyQuiz.fromJson(data) as T;
@@ -725,6 +767,23 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_idj7zim5.SaintMeeting?>()) {
       return (data != null ? _idj7zim5.SaintMeeting.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_ip4fw7b0.PushDevice?>()) {
+      return (data != null ? _ip4fw7b0.PushDevice.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ivukvjjp.PushException?>()) {
+      return (data != null ? _ivukvjjp.PushException.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i3fbfryv.PushPlatform?>()) {
+      return (data != null ? _i3fbfryv.PushPlatform.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i0hfp7iz.PushPreferences?>()) {
+      return (data != null ? _i0hfp7iz.PushPreferences.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_infw7zxf.PushTopic?>()) {
+      return (data != null ? _infw7zxf.PushTopic.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_i0w8jnl1.DailyQuiz?>()) {
       return (data != null ? _i0w8jnl1.DailyQuiz.fromJson(data) : null) as T;
     }
@@ -829,6 +888,20 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<List<int>?>()) {
       return (data != null
               ? (data as List).map((e) => deserialize<int>(e)).toList()
+              : null)
+          as T;
+    }
+    if (t == List<_infw7zxf.PushTopic>) {
+      return (data as List)
+              .map((e) => deserialize<_infw7zxf.PushTopic>(e))
+              .toList()
+          as T;
+    }
+    if (t == _isc.getType<List<_infw7zxf.PushTopic>?>()) {
+      return (data != null
+              ? (data as List)
+                    .map((e) => deserialize<_infw7zxf.PushTopic>(e))
+                    .toList()
               : null)
           as T;
     }
@@ -1026,6 +1099,11 @@ class Protocol extends _isc.SerializationManager
       _iiwgvz3h.LiveView => 'LiveView',
       _i0z8s1jl.LiveWinnerView => 'LiveWinnerView',
       _idj7zim5.SaintMeeting => 'SaintMeeting',
+      _ip4fw7b0.PushDevice => 'PushDevice',
+      _ivukvjjp.PushException => 'PushException',
+      _i3fbfryv.PushPlatform => 'PushPlatform',
+      _i0hfp7iz.PushPreferences => 'PushPreferences',
+      _infw7zxf.PushTopic => 'PushTopic',
       _i0w8jnl1.DailyQuiz => 'DailyQuiz',
       _ihstiddh.Question => 'Question',
       _ii8rg02g.QuestionKind => 'QuestionKind',
@@ -1137,6 +1215,16 @@ class Protocol extends _isc.SerializationManager
         return 'LiveWinnerView';
       case _idj7zim5.SaintMeeting():
         return 'SaintMeeting';
+      case _ip4fw7b0.PushDevice():
+        return 'PushDevice';
+      case _ivukvjjp.PushException():
+        return 'PushException';
+      case _i3fbfryv.PushPlatform():
+        return 'PushPlatform';
+      case _i0hfp7iz.PushPreferences():
+        return 'PushPreferences';
+      case _infw7zxf.PushTopic():
+        return 'PushTopic';
       case _i0w8jnl1.DailyQuiz():
         return 'DailyQuiz';
       case _ihstiddh.Question():
@@ -1318,6 +1406,21 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SaintMeeting') {
       return deserialize<_idj7zim5.SaintMeeting>(data['data']);
+    }
+    if (dataClassName == 'PushDevice') {
+      return deserialize<_ip4fw7b0.PushDevice>(data['data']);
+    }
+    if (dataClassName == 'PushException') {
+      return deserialize<_ivukvjjp.PushException>(data['data']);
+    }
+    if (dataClassName == 'PushPlatform') {
+      return deserialize<_i3fbfryv.PushPlatform>(data['data']);
+    }
+    if (dataClassName == 'PushPreferences') {
+      return deserialize<_i0hfp7iz.PushPreferences>(data['data']);
+    }
+    if (dataClassName == 'PushTopic') {
+      return deserialize<_infw7zxf.PushTopic>(data['data']);
     }
     if (dataClassName == 'DailyQuiz') {
       return deserialize<_i0w8jnl1.DailyQuiz>(data['data']);

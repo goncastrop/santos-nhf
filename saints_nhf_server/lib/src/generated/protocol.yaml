@@ -93,6 +93,11 @@ live:
   - state:
   - watch:
   - answer:
+push:
+  - registerDevice:
+  - unregisterDevice:
+  - preferences:
+  - setTopicEnabled:
 quiz:
   - today:
   - answer:

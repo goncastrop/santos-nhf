@@ -6,6 +6,7 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import '../client.dart';
+import '../notifications.dart';
 import '../utils/feast.dart';
 import 'local_cache.dart';
 
@@ -18,6 +19,10 @@ class AppState extends ChangeNotifier {
   DailyQuiz? quiz;
   List<PatchNoteEntry>? patchNotes;
   List<DuelSummary>? duels;
+
+  /// The kinds of notification the player turned off. Null where the phone
+  /// has no notifications (the web) or before it loads.
+  PushPreferences? pushPreferences;
   Object? error;
   bool loading = false;
 
@@ -196,7 +201,13 @@ class AppState extends ChangeNotifier {
     // Secondary data: failures here must not block the app.
     if (signedIn) {
       startDuelStream();
-      await Future.wait([refreshQuiz(), refreshPatchNotes(), refreshDuels()]);
+      unawaited(Notifications.instance.registerDevice());
+      await Future.wait([
+        refreshQuiz(),
+        refreshPatchNotes(),
+        refreshDuels(),
+        refreshPushPreferences(),
+      ]);
     } else {
       await refreshPatchNotes();
     }
@@ -226,6 +237,40 @@ class AppState extends ChangeNotifier {
     offline = false;
     notifyListeners();
     unawaited(_persist());
+    unawaited(syncDailyReminder());
+  }
+
+  bool pushTopicOn(PushTopic topic) =>
+      !(pushPreferences?.muted.contains(topic) ?? false);
+
+  Future<void> refreshPushPreferences() async {
+    if (!Notifications.supported) return;
+    try {
+      pushPreferences = await client.push.preferences();
+      notifyListeners();
+    } catch (_) {}
+    await syncDailyReminder();
+  }
+
+  /// Turns one kind of notification on or off for this player.
+  Future<void> setPushTopic(PushTopic topic, bool enabled) async {
+    pushPreferences = await client.push.setTopicEnabled(topic, enabled);
+    notifyListeners();
+    if (topic == PushTopic.dailyCard) await syncDailyReminder();
+  }
+
+  /// Keeps the reminder of the card of the day in step with the collection:
+  /// moved to tomorrow once the card is claimed, gone when turned off.
+  Future<void> syncDailyReminder() async {
+    final ov = overview;
+    if (!signedIn || ov == null) {
+      await Notifications.instance.cancelDailyReminder();
+      return;
+    }
+    await Notifications.instance.scheduleDailyReminder(
+      canClaimToday: ov.canClaimToday,
+      enabled: pushTopicOn(PushTopic.dailyCard),
+    );
   }
 
   Future<void> refreshCatalog() async {
@@ -302,6 +347,7 @@ class AppState extends ChangeNotifier {
     quiz = null;
     patchNotes = null;
     duels = null;
+    pushPreferences = null;
     error = null;
     pendingStarterCards = const [];
     notifyListeners();

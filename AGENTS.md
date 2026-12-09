@@ -91,6 +91,13 @@ Build for multiple users, use Serverpod's built-in authentication, which is alre
   mismo o dos que no vivieron en la misma época, con el margen de las fechas "c." de la pregunta
   de contemporáneos. Viajan en `SaintDetail.metSaints` (solo los publicados, del más antiguo al
   más nuevo) por la misma razón que los libros, y la ficha esconde la sección si está vacía.
+- `push/`: notificaciones push. `PushDevice` (tabla `push_device`, un token de FCM por
+  dispositivo, en cascada con el usuario), `PushEndpoint` (registrar y dar de baja el dispositivo,
+  preferencias por `PushTopic`, guardadas en `PlayerProfile.mutedPushTopics`) y `PushService`,
+  cuyo `notify` respeta las preferencias, olvida los tokens inválidos y nunca lanza. El envío pasa
+  por `PushService.sender`: hoy `LogPushSender`, que lo escribe en el log porque Firebase no está
+  configurado; los tests ponen uno que graba. `duel/duel_notifications.dart` decide el aviso de
+  cada jugada comparando el duelo antes y después (`DuelMark`), así una ronda suena una sola vez.
 - `codes/`: códigos de desbloqueo (`UnlockCode`, `UnlockRedemption`), canje en
   `CollectionService.redeem` y `AdminCodesEndpoint`.
 - `admin/csv_catalog.dart` + `AdminCatalogEndpoint`: export/import CSV de santos, preguntas,
@@ -127,7 +134,14 @@ por los endpoints admin. El catálogo público nunca los incluye.
   relanza el proceso de Flutter (un `hot_restart` no alcanza): si un plugin falla en silencio,
   esperar el relanzamiento o usar `spawn_flutter_app`. Hoy los plugins son `share_plus`
   (compartir la tarjeta), `file_selector` y `file_saver` (CSV), `image_picker`,
-  `url_launcher`, `shared_preferences` y `cached_network_image`.
+  `url_launcher`, `shared_preferences`, `cached_network_image`, y para las notificaciones
+  `firebase_core`, `firebase_messaging` y `flutter_local_notifications` (con `timezone`).
+- `notifications.dart`: las notificaciones del teléfono, solo en Android (`supported`). El
+  recordatorio local de la carta del día y, si se compiló con los `FIREBASE_*`
+  (`pushConfigured`), el token de FCM para el servidor y abrir el duelo al tocar un aviso
+  (`navigatorKey`). `offer` pide el permiso una sola vez por dispositivo, en un momento con
+  sentido. En la web todo esto queda apagado. Los iconos chicos (`ic_notification`) salen de
+  `tools/generar_iconos.sh`.
 - `widgets/saint_card.dart`: la tarjeta se dibuja en Flutter a partir de la ilustración y
   los puntajes (`SaintCard`), con dorso (`SaintCardBack`) y animación de giro (`FlipCard`).
   Con `scores == null` se muestra bloqueada en gris.
@@ -280,11 +294,22 @@ agrega `?v=<updatedAt>` a la URL, así que no hay que purgar ninguna caché.
 **Páginas legales**: la política de privacidad y los términos se escriben en `docs/legal/*.md` y
 `python3 tools/legal_a_html.py` genera `saints_nhf_server/web/pages/{privacidad,terminos}.html`,
 que el servidor sirve en `/privacidad` y `/terminos` (antes de la ruta de la app de Flutter), y lo
-mismo con `docs/legal/acerca.md` en `/acerca`, la página principal que figura en la pantalla de
+mismo con `docs/legal/borrar-cuenta.md` en `/borrar-cuenta` (el link de borrado de cuenta que pide
+Google Play: tiene que servir sin instalar la app) y con `docs/legal/acerca.md` en `/acerca`, la página principal que figura en la pantalla de
 consentimiento de Google: sus revisores no ejecutan la app de Flutter. Lo
 que afirman tiene que ser verdad en el código, igual que la ayuda: si cambia qué datos se guardan
 o con quién se comparten, cambian estos textos. La app las abre desde Perfil y desde la casilla de
 aceptación del registro (`privacyUrl` y `termsUrl` en `credits.dart`).
+
+**Android y Google Play**: el package es `ar.com.nhf.santos` y no se puede cambiar una vez
+publicado. El release se firma con la clave de subida que describe `android/key.properties` (fuera
+del repo, igual que el `.jks`); sin ese archivo cae a la de debug, que Play rechaza. Se compila con
+`flutter build appbundle --dart-define=SERVER_URL=https://api.santos.nhf.com.ar/`, porque sin
+`SERVER_URL` la app usa `assets/config.json`, que apunta a localhost. Los iconos (web, Android y el
+de 512 px de la ficha en `docs/play/`) y la pantalla de carga salen de la marca dibujada en
+`tools/generar_iconos.sh`: se editan ahí y se regeneran, nunca a mano. La app es siempre oscura, así
+que no hay `values-night`. Los pendientes para publicar, incluidas las notificaciones push, están
+en `ROADMAP.md`, sección "Publicar en Google Play".
 
 **Optimizar ilustraciones**: cada imagen que se sube desde el panel admin la convierte el servidor
 (`admin/illustration_optimizer.dart`) a WebP con transparencia, con el lado mayor en 1200 px como
