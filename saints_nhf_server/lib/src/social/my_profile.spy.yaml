@@ -9,3 +9,5 @@ fields:
   bestStreak: int
   duelsWon: int
   duelsPlayed: int
+  ### See CollectionOverview.albumCompletedAt.
+  albumCompletedAt: DateTime?

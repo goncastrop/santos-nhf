@@ -263,6 +263,10 @@ class CollectionService {
       newStarterCards: starter,
       canClaimToday: !claimedToday && cards.length < totalPublished,
       todayCard: todayCard,
+      // cards comes newest first and holds only published saints.
+      albumCompletedAt: totalPublished > 0 && cards.length >= totalPublished
+          ? cards.first.obtainedAt
+          : null,
     );
   }
 

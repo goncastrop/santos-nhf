@@ -21,16 +21,26 @@ class LeaderboardEndpoint extends Endpoint {
         .map((f) => f.playerA == me ? f.playerB : f.playerA)
         .toSet();
 
-    // Cards: count published cards per player.
+    // Cards: count published cards per player. A tie goes to whoever got
+    // there first, the moment of their newest card; with the album complete
+    // that is when they completed it. The id only makes the order stable.
     final rows = await session.db.unsafeQuery(
-      'SELECT c."authUserId", COUNT(*)::int AS n '
+      'SELECT c."authUserId", COUNT(*)::int AS n, '
+      'MAX(c."obtainedAt") AS last '
       'FROM user_saint_card c JOIN saint s ON s.id = c."saintId" '
       'WHERE s.status = \'published\' '
-      'GROUP BY c."authUserId" ORDER BY n DESC LIMIT $_limit',
+      'GROUP BY c."authUserId" '
+      'ORDER BY n DESC, last ASC, c."authUserId" LIMIT $_limit',
     );
+    final totalPublished = await ProfileService.publishedCount(session);
     final cardCounts = <UuidValue, int>{
       for (final row in rows)
         UuidValue.fromString(row[0].toString()): row[1] as int,
+    };
+    final completedAt = <UuidValue, DateTime>{
+      for (final row in rows)
+        if (totalPublished > 0 && (row[1] as int) >= totalPublished)
+          UuidValue.fromString(row[0].toString()): row[2] as DateTime,
     };
 
     final byStreakProfiles = await PlayerProfile.db.find(
@@ -65,16 +75,24 @@ class LeaderboardEndpoint extends Endpoint {
           );
     final byId = {for (final p in profiles) p.authUserId: p};
 
-    LeaderboardEntry entry(UuidValue id, int value) => LeaderboardEntry(
+    LeaderboardEntry entry(
+      UuidValue id,
+      int value, {
+      DateTime? completedAt,
+    }) => LeaderboardEntry(
       authUserId: id,
       displayName: ProfileService.nameOf(byId[id]),
       value: value,
       isMe: id == me,
       isFriend: friends.contains(id),
+      completedAt: completedAt,
     );
 
     return Leaderboard(
-      byCards: [for (final e in cardCounts.entries) entry(e.key, e.value)],
+      byCards: [
+        for (final e in cardCounts.entries)
+          entry(e.key, e.value, completedAt: completedAt[e.key]),
+      ],
       byStreak: [
         for (final p in byStreakProfiles) entry(p.authUserId, p.bestStreak),
       ],

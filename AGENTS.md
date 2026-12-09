@@ -142,7 +142,13 @@ por los endpoints admin. El catálogo público nunca los incluye.
   muestra el santo cuya fiesta es hoy o, si no hay, `cardToReread` (uno de la colección por
   día, en orden fijo). El festejo (`_AlbumCompleteDialog`) sale una vez por cuenta y
   dispositivo, venga la última carta de donde venga, y otra vez si el catálogo crece y se
-  vuelve a completar (`LocalCache.albumCelebrated` guarda el total festejado).
+  vuelve a completar (`LocalCache.albumCelebrated` guarda el total festejado). La fecha de
+  completado (`albumCompletedAt` en `CollectionOverview`, `MyProfile` y `FriendSummary`,
+  `completedAt` en las entradas de `Leaderboard.byCards`) no se guarda: es el `obtainedAt` de
+  la carta publicada más nueva cuando ya están todas (`ProfileService.albumCompletedAt`), así
+  que se borra sola cuando se publica un santo nuevo y no hay que escribirla en ningún camino.
+  El ranking de álbum desempata por esa misma marca: con las mismas cartas, primero quien
+  llegó antes.
 - `utils/world.dart` + `assets/world.json`: los contornos del mundo (Natural Earth, dominio
   público) y la proyección Web Mercator. El mapa no usa ningún servicio de teselas: se dibuja
   con un `CustomPainter`, así que anda sin conexión y no hay clave ni cuota. El `LEEME.md` del

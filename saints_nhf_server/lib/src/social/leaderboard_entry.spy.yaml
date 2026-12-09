@@ -5,3 +5,5 @@ fields:
   value: int
   isMe: bool
   isFriend: bool
+  ### Only in byCards: when the player completed the album, if they did.
+  completedAt: DateTime?

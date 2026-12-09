@@ -20,6 +20,7 @@ abstract class LeaderboardEntry
     required this.value,
     required this.isMe,
     required this.isFriend,
+    this.completedAt,
   });
 
   factory LeaderboardEntry({
@@ -28,6 +29,7 @@ abstract class LeaderboardEntry
     required int value,
     required bool isMe,
     required bool isFriend,
+    DateTime? completedAt,
   }) = _LeaderboardEntryImpl;
 
   factory LeaderboardEntry.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -39,6 +41,11 @@ abstract class LeaderboardEntry
       value: jsonSerialization['value'] as int,
       isMe: _isc.BoolJsonExtension.fromJson(jsonSerialization['isMe']),
       isFriend: _isc.BoolJsonExtension.fromJson(jsonSerialization['isFriend']),
+      completedAt: jsonSerialization['completedAt'] == null
+          ? null
+          : _isc.DateTimeJsonExtension.fromJson(
+              jsonSerialization['completedAt'],
+            ),
     );
   }
 
@@ -52,6 +59,9 @@ abstract class LeaderboardEntry
 
   bool isFriend;
 
+  /// Only in byCards: when the player completed the album, if they did.
+  DateTime? completedAt;
+
   /// Returns a shallow copy of this [LeaderboardEntry]
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
@@ -61,6 +71,7 @@ abstract class LeaderboardEntry
     int? value,
     bool? isMe,
     bool? isFriend,
+    DateTime? completedAt = const _isc.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -71,6 +82,7 @@ abstract class LeaderboardEntry
       'value': value,
       'isMe': isMe,
       'isFriend': isFriend,
+      if (completedAt != null) 'completedAt': completedAt?.toJson(),
     };
   }
 
@@ -83,6 +95,7 @@ abstract class LeaderboardEntry
       'value': value,
       'isMe': isMe,
       'isFriend': isFriend,
+      if (completedAt != null) 'completedAt': completedAt?.toJson(),
     };
   }
 
@@ -99,12 +112,14 @@ class _LeaderboardEntryImpl extends LeaderboardEntry {
     required int value,
     required bool isMe,
     required bool isFriend,
+    DateTime? completedAt,
   }) : super._(
          authUserId: authUserId,
          displayName: displayName,
          value: value,
          isMe: isMe,
          isFriend: isFriend,
+         completedAt: completedAt,
        );
 
   /// Returns a shallow copy of this [LeaderboardEntry]
@@ -117,6 +132,7 @@ class _LeaderboardEntryImpl extends LeaderboardEntry {
     int? value,
     bool? isMe,
     bool? isFriend,
+    DateTime? completedAt = const _isc.$UndefinedDateTime(),
   }) {
     return LeaderboardEntry(
       authUserId: authUserId ?? this.authUserId,
@@ -124,6 +140,9 @@ class _LeaderboardEntryImpl extends LeaderboardEntry {
       value: value ?? this.value,
       isMe: isMe ?? this.isMe,
       isFriend: isFriend ?? this.isFriend,
+      completedAt: completedAt is _isc.UndefinedSentinel
+          ? this.completedAt
+          : completedAt,
     );
   }
 }

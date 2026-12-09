@@ -103,6 +103,35 @@ class ProfileService {
     return 'Peregrino';
   }
 
+  /// When the player completed the album, or null while a published saint
+  /// is missing. It is not stored: it is the moment the newest published card
+  /// came in, which with the album complete is the one that completed it. So
+  /// it follows the catalog by itself, without a write when a saint is
+  /// published or withdrawn.
+  static Future<DateTime?> albumCompletedAt(
+    Session session,
+    UuidValue authUserId, {
+    required int totalPublished,
+  }) async {
+    if (totalPublished == 0) return null;
+    final owned = await cardCount(session, authUserId);
+    if (owned < totalPublished) return null;
+    final newest = await UserSaintCard.db.findFirstRow(
+      session,
+      where: (t) =>
+          t.authUserId.equals(authUserId) &
+          t.saint.status.equals(SaintStatus.published),
+      orderBy: (t) => t.obtainedAt.desc(),
+    );
+    return newest?.obtainedAt;
+  }
+
+  /// Number of published saints, the size of a complete album.
+  static Future<int> publishedCount(Session session) => Saint.db.count(
+    session,
+    where: (t) => t.status.equals(SaintStatus.published),
+  );
+
   /// Number of published cards the player owns.
   static Future<int> cardCount(
     Session session,

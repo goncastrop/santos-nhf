@@ -23,6 +23,7 @@ abstract class CollectionOverview
     required this.newStarterCards,
     required this.canClaimToday,
     this.todayCard,
+    this.albumCompletedAt,
   });
 
   factory CollectionOverview({
@@ -31,6 +32,7 @@ abstract class CollectionOverview
     required List<_izrixkci.CollectedCard> newStarterCards,
     required bool canClaimToday,
     _izrixkci.CollectedCard? todayCard,
+    DateTime? albumCompletedAt,
   }) = _CollectionOverviewImpl;
 
   factory CollectionOverview.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -51,6 +53,11 @@ abstract class CollectionOverview
           : _ipd1p8hh.Protocol().deserialize<_izrixkci.CollectedCard>(
               jsonSerialization['todayCard'],
             ),
+      albumCompletedAt: jsonSerialization['albumCompletedAt'] == null
+          ? null
+          : _isc.DateTimeJsonExtension.fromJson(
+              jsonSerialization['albumCompletedAt'],
+            ),
     );
   }
 
@@ -69,6 +76,11 @@ abstract class CollectionOverview
   /// The card claimed today, if any.
   _izrixkci.CollectedCard? todayCard;
 
+  /// When the album was completed: the moment the last missing card came in.
+  /// Null while a published saint is missing, so it clears when the catalog
+  /// grows and is set again when the player catches up.
+  DateTime? albumCompletedAt;
+
   /// Returns a shallow copy of this [CollectionOverview]
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
@@ -79,6 +91,7 @@ abstract class CollectionOverview
     bool? canClaimToday,
     _izrixkci.CollectedCard? todayCard =
         const _UndefinedCollectionOverview$todayCard(),
+    DateTime? albumCompletedAt = const _isc.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -89,6 +102,8 @@ abstract class CollectionOverview
       'newStarterCards': newStarterCards.toJson(valueToJson: (v) => v.toJson()),
       'canClaimToday': canClaimToday,
       if (todayCard != null) 'todayCard': todayCard?.toJson(),
+      if (albumCompletedAt != null)
+        'albumCompletedAt': albumCompletedAt?.toJson(),
     };
   }
 
@@ -103,6 +118,8 @@ abstract class CollectionOverview
       ),
       'canClaimToday': canClaimToday,
       if (todayCard != null) 'todayCard': todayCard?.toJsonForProtocol(),
+      if (albumCompletedAt != null)
+        'albumCompletedAt': albumCompletedAt?.toJson(),
     };
   }
 
@@ -124,12 +141,14 @@ class _CollectionOverviewImpl extends CollectionOverview {
     required List<_izrixkci.CollectedCard> newStarterCards,
     required bool canClaimToday,
     _izrixkci.CollectedCard? todayCard,
+    DateTime? albumCompletedAt,
   }) : super._(
          totalPublished: totalPublished,
          cards: cards,
          newStarterCards: newStarterCards,
          canClaimToday: canClaimToday,
          todayCard: todayCard,
+         albumCompletedAt: albumCompletedAt,
        );
 
   /// Returns a shallow copy of this [CollectionOverview]
@@ -143,6 +162,7 @@ class _CollectionOverviewImpl extends CollectionOverview {
     bool? canClaimToday,
     _izrixkci.CollectedCard? todayCard =
         const _UndefinedCollectionOverview$todayCard(),
+    DateTime? albumCompletedAt = const _isc.$UndefinedDateTime(),
   }) {
     return CollectionOverview(
       totalPublished: totalPublished ?? this.totalPublished,
@@ -154,6 +174,9 @@ class _CollectionOverviewImpl extends CollectionOverview {
       todayCard: todayCard is _isc.UndefinedSentinel
           ? this.todayCard?.copyWith()
           : todayCard,
+      albumCompletedAt: albumCompletedAt is _isc.UndefinedSentinel
+          ? this.albumCompletedAt
+          : albumCompletedAt,
     );
   }
 }

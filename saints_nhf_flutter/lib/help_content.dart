@@ -187,7 +187,9 @@ const helpChapters = <HelpChapter>[
       'El código es privado: quien lo tiene te puede sumar.',
       'En el álbum de un amigo ves qué cartas tiene, pero los puntajes solo '
           'en las que vos también tenés.',
-      'Los rankings comparan álbum, mejor racha y duelos ganados.',
+      'Los rankings comparan álbum, mejor racha y duelos ganados. En el de '
+          'álbum, con las mismas cartas va primero quien llegó antes, y quien '
+          'lo completó lleva una medalla, igual que en tu lista de amigos.',
     ],
   ),
 ];

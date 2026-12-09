@@ -65,6 +65,12 @@ String todayLong() {
   return '$capitalized ${now.day} de ${_months[now.month - 1]}';
 }
 
+/// "9 de diciembre de 2026", on the Argentina calendar like the game's day.
+String dateLong(DateTime value) {
+  final day = value.toUtc().subtract(const Duration(hours: 3));
+  return '${day.day} de ${_months[day.month - 1]} de ${day.year}';
+}
+
 /// "16 sep 2026, 14:05" for admin timestamps (local device time).
 String dateTimeShort(DateTime value) {
   final local = value.toLocal();

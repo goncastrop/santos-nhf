@@ -143,6 +143,11 @@ class FriendsEndpoint extends Endpoint {
       bestStreak: profile.bestStreak,
       duelsWon: profile.duelsWon,
       duelsPlayed: profile.duelsPlayed,
+      albumCompletedAt: await ProfileService.albumCompletedAt(
+        session,
+        profile.authUserId,
+        totalPublished: await ProfileService.publishedCount(session),
+      ),
     );
   }
 
@@ -159,6 +164,11 @@ class FriendsEndpoint extends Endpoint {
       bestStreak: profile.bestStreak,
       duelsWon: profile.duelsWon,
       since: since,
+      albumCompletedAt: await ProfileService.albumCompletedAt(
+        session,
+        profile.authUserId,
+        totalPublished: await ProfileService.publishedCount(session),
+      ),
     );
   }
 }

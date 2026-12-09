@@ -24,6 +24,7 @@ abstract class MyProfile
     required this.bestStreak,
     required this.duelsWon,
     required this.duelsPlayed,
+    this.albumCompletedAt,
   });
 
   factory MyProfile({
@@ -35,6 +36,7 @@ abstract class MyProfile
     required int bestStreak,
     required int duelsWon,
     required int duelsPlayed,
+    DateTime? albumCompletedAt,
   }) = _MyProfileImpl;
 
   factory MyProfile.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -49,6 +51,11 @@ abstract class MyProfile
       bestStreak: jsonSerialization['bestStreak'] as int,
       duelsWon: jsonSerialization['duelsWon'] as int,
       duelsPlayed: jsonSerialization['duelsPlayed'] as int,
+      albumCompletedAt: jsonSerialization['albumCompletedAt'] == null
+          ? null
+          : _is.DateTimeJsonExtension.fromJson(
+              jsonSerialization['albumCompletedAt'],
+            ),
     );
   }
 
@@ -68,6 +75,9 @@ abstract class MyProfile
 
   int duelsPlayed;
 
+  /// See CollectionOverview.albumCompletedAt.
+  DateTime? albumCompletedAt;
+
   /// Returns a shallow copy of this [MyProfile]
   /// with some or all fields replaced by the given arguments.
   @_is.useResult
@@ -80,6 +90,7 @@ abstract class MyProfile
     int? bestStreak,
     int? duelsWon,
     int? duelsPlayed,
+    DateTime? albumCompletedAt = const _is.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -93,6 +104,8 @@ abstract class MyProfile
       'bestStreak': bestStreak,
       'duelsWon': duelsWon,
       'duelsPlayed': duelsPlayed,
+      if (albumCompletedAt != null)
+        'albumCompletedAt': albumCompletedAt?.toJson(),
     };
   }
 
@@ -108,6 +121,8 @@ abstract class MyProfile
       'bestStreak': bestStreak,
       'duelsWon': duelsWon,
       'duelsPlayed': duelsPlayed,
+      if (albumCompletedAt != null)
+        'albumCompletedAt': albumCompletedAt?.toJson(),
     };
   }
 
@@ -127,6 +142,7 @@ class _MyProfileImpl extends MyProfile {
     required int bestStreak,
     required int duelsWon,
     required int duelsPlayed,
+    DateTime? albumCompletedAt,
   }) : super._(
          authUserId: authUserId,
          displayName: displayName,
@@ -136,6 +152,7 @@ class _MyProfileImpl extends MyProfile {
          bestStreak: bestStreak,
          duelsWon: duelsWon,
          duelsPlayed: duelsPlayed,
+         albumCompletedAt: albumCompletedAt,
        );
 
   /// Returns a shallow copy of this [MyProfile]
@@ -151,6 +168,7 @@ class _MyProfileImpl extends MyProfile {
     int? bestStreak,
     int? duelsWon,
     int? duelsPlayed,
+    DateTime? albumCompletedAt = const _is.$UndefinedDateTime(),
   }) {
     return MyProfile(
       authUserId: authUserId ?? this.authUserId,
@@ -161,6 +179,9 @@ class _MyProfileImpl extends MyProfile {
       bestStreak: bestStreak ?? this.bestStreak,
       duelsWon: duelsWon ?? this.duelsWon,
       duelsPlayed: duelsPlayed ?? this.duelsPlayed,
+      albumCompletedAt: albumCompletedAt is _is.UndefinedSentinel
+          ? this.albumCompletedAt
+          : albumCompletedAt,
     );
   }
 }

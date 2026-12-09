@@ -5,6 +5,7 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 import '../../client.dart';
 import '../../state/app_state.dart';
 import '../../theme.dart';
+import '../../utils/feast.dart';
 import '../../widgets/common.dart';
 import '../play/deck_picker_screen.dart';
 import '../play/duel_screen.dart';
@@ -187,7 +188,9 @@ class _FriendsScreenState extends State<FriendsScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '${profile.cards} cartas · racha ${profile.streak} '
+                      '${profile.cards} cartas'
+                      '${profile.albumCompletedAt != null ? ' (álbum completo)' : ''}'
+                      ' · racha ${profile.streak} '
                       '· ${profile.duelsWon} de ${profile.duelsPlayed} duelos ganados',
                       style: textTheme.bodySmall?.copyWith(
                         color: Palette.parchmentDim,
@@ -277,13 +280,18 @@ class _FriendsScreenState extends State<FriendsScreen> {
                       builder: (_) => FriendCollectionScreen(friend: f),
                     ),
                   ),
-                  leading: const Icon(
-                    Icons.person_outline_rounded,
-                    color: Palette.gold,
+                  leading: Icon(
+                    f.albumCompletedAt != null
+                        ? Icons.workspace_premium_rounded
+                        : Icons.person_outline_rounded,
+                    color: f.albumCompletedAt != null
+                        ? Palette.goldLight
+                        : Palette.gold,
                   ),
                   title: Text(f.displayName, style: textTheme.titleMedium),
                   subtitle: Text(
-                    '${f.cards} cartas · racha ${f.streak} · ${f.duelsWon} duelos ganados',
+                    '${f.albumCompletedAt != null ? 'Álbum completo' : '${f.cards} cartas'}'
+                    ' · racha ${f.streak} · ${f.duelsWon} duelos ganados',
                     style: textTheme.bodySmall?.copyWith(
                       color: Palette.parchmentDim,
                     ),
@@ -363,15 +371,29 @@ class _Rankings extends StatelessWidget {
                         fontWeight: e.isMe ? FontWeight.w800 : null,
                       ),
                     ),
-                    subtitle: e.isFriend
-                        ? Text('amigo', style: textTheme.labelSmall)
-                        : null,
-                    trailing: Text(
-                      '${e.value} $unit',
-                      style: textTheme.labelLarge?.copyWith(
-                        color: Palette.parchment,
-                        letterSpacing: 0,
-                      ),
+                    subtitle: switch (_entrySubtitle(e)) {
+                      final text? => Text(text, style: textTheme.labelSmall),
+                      null => null,
+                    },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (e.completedAt != null) ...[
+                          const Icon(
+                            Icons.workspace_premium_rounded,
+                            size: 16,
+                            color: Palette.goldLight,
+                          ),
+                          const SizedBox(width: 4),
+                        ],
+                        Text(
+                          '${e.value} $unit',
+                          style: textTheme.labelLarge?.copyWith(
+                            color: Palette.parchment,
+                            letterSpacing: 0,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
               ],
@@ -433,4 +455,14 @@ class _NameDialogState extends State<_NameDialog> {
       ],
     );
   }
+}
+
+/// "amigo", "completo el 9 dic 2026" o las dos cosas.
+String? _entrySubtitle(LeaderboardEntry e) {
+  final parts = [
+    if (e.isFriend) 'amigo',
+    if (e.completedAt case final at?)
+      'completo el ${dateTimeShort(at).split(',').first}',
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
 }

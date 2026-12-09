@@ -11,3 +11,7 @@ fields:
   canClaimToday: bool
   ### The card claimed today, if any.
   todayCard: CollectedCard?
+  ### When the album was completed: the moment the last missing card came in.
+  ### Null while a published saint is missing, so it clears when the catalog
+  ### grows and is set again when the player catches up.
+  albumCompletedAt: DateTime?

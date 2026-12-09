@@ -137,6 +137,19 @@ class _TodayScreenState extends State<TodayScreen> {
         _revealed = true;
       });
       showMessage(context, '¡Desbloqueaste a ${card.saint.name}!');
+    } on CollectionException catch (e) {
+      // Con el álbum completo no hay carta que dar, pero no es un error de
+      // quien canjea: el código no se gasta.
+      if (!mounted) return;
+      if (e.code == CollectionErrorCode.noCardsLeft) {
+        showMessage(
+          context,
+          'Ya tenés todas las cartas, así que este código no tiene ninguna '
+          'para darte. No se gastó.',
+        );
+      } else {
+        showMessage(context, friendlyError(e), error: true);
+      }
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(e), error: true);
     }
@@ -192,7 +205,11 @@ class _TodayScreenState extends State<TodayScreen> {
                     claiming: _claiming,
                     onClaim: _claim,
                   )
-                : _AlbumComplete(width: cardWidth, cards: overview.cards),
+                : _AlbumComplete(
+                    width: cardWidth,
+                    cards: overview.cards,
+                    completedAt: overview.albumCompletedAt,
+                  ),
           ),
           const SizedBox(height: 12),
           Center(
@@ -377,10 +394,15 @@ class _RevealedCard extends StatelessWidget {
 /// santo que la Iglesia celebra hoy o, si no hay ninguno, uno de la colección
 /// para releer, distinto cada día.
 class _AlbumComplete extends StatelessWidget {
-  const _AlbumComplete({required this.width, required this.cards});
+  const _AlbumComplete({
+    required this.width,
+    required this.cards,
+    required this.completedAt,
+  });
 
   final double width;
   final List<CollectedCard> cards;
+  final DateTime? completedAt;
 
   @override
   Widget build(BuildContext context) {
@@ -425,6 +447,14 @@ class _AlbumComplete extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
+        if (completedAt case final at?) ...[
+          Text(
+            'Completaste el álbum el ${dateLong(at)}.',
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(color: Palette.goldLight),
+          ),
+          const SizedBox(height: 4),
+        ],
         Text(
           'Tu álbum está completo: cada día te traemos a uno de tus santos. '
           'Cuando el programa presente uno nuevo, su carta aparecerá acá.',

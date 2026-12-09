@@ -23,6 +23,7 @@ abstract class FriendSummary
     required this.bestStreak,
     required this.duelsWon,
     required this.since,
+    this.albumCompletedAt,
   });
 
   factory FriendSummary({
@@ -33,6 +34,7 @@ abstract class FriendSummary
     required int bestStreak,
     required int duelsWon,
     required DateTime since,
+    DateTime? albumCompletedAt,
   }) = _FriendSummaryImpl;
 
   factory FriendSummary.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -46,6 +48,11 @@ abstract class FriendSummary
       bestStreak: jsonSerialization['bestStreak'] as int,
       duelsWon: jsonSerialization['duelsWon'] as int,
       since: _is.DateTimeJsonExtension.fromJson(jsonSerialization['since']),
+      albumCompletedAt: jsonSerialization['albumCompletedAt'] == null
+          ? null
+          : _is.DateTimeJsonExtension.fromJson(
+              jsonSerialization['albumCompletedAt'],
+            ),
     );
   }
 
@@ -63,6 +70,9 @@ abstract class FriendSummary
 
   DateTime since;
 
+  /// See CollectionOverview.albumCompletedAt.
+  DateTime? albumCompletedAt;
+
   /// Returns a shallow copy of this [FriendSummary]
   /// with some or all fields replaced by the given arguments.
   @_is.useResult
@@ -74,6 +84,7 @@ abstract class FriendSummary
     int? bestStreak,
     int? duelsWon,
     DateTime? since,
+    DateTime? albumCompletedAt = const _is.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -86,6 +97,8 @@ abstract class FriendSummary
       'bestStreak': bestStreak,
       'duelsWon': duelsWon,
       'since': since.toJson(),
+      if (albumCompletedAt != null)
+        'albumCompletedAt': albumCompletedAt?.toJson(),
     };
   }
 
@@ -100,6 +113,8 @@ abstract class FriendSummary
       'bestStreak': bestStreak,
       'duelsWon': duelsWon,
       'since': since.toJson(),
+      if (albumCompletedAt != null)
+        'albumCompletedAt': albumCompletedAt?.toJson(),
     };
   }
 
@@ -118,6 +133,7 @@ class _FriendSummaryImpl extends FriendSummary {
     required int bestStreak,
     required int duelsWon,
     required DateTime since,
+    DateTime? albumCompletedAt,
   }) : super._(
          authUserId: authUserId,
          displayName: displayName,
@@ -126,6 +142,7 @@ class _FriendSummaryImpl extends FriendSummary {
          bestStreak: bestStreak,
          duelsWon: duelsWon,
          since: since,
+         albumCompletedAt: albumCompletedAt,
        );
 
   /// Returns a shallow copy of this [FriendSummary]
@@ -140,6 +157,7 @@ class _FriendSummaryImpl extends FriendSummary {
     int? bestStreak,
     int? duelsWon,
     DateTime? since,
+    DateTime? albumCompletedAt = const _is.$UndefinedDateTime(),
   }) {
     return FriendSummary(
       authUserId: authUserId ?? this.authUserId,
@@ -149,6 +167,9 @@ class _FriendSummaryImpl extends FriendSummary {
       bestStreak: bestStreak ?? this.bestStreak,
       duelsWon: duelsWon ?? this.duelsWon,
       since: since ?? this.since,
+      albumCompletedAt: albumCompletedAt is _is.UndefinedSentinel
+          ? this.albumCompletedAt
+          : albumCompletedAt,
     );
   }
 }
