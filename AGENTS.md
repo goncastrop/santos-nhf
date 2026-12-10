@@ -334,12 +334,16 @@ Studio con `dart install` en `~/Library/Application Support/Dart/install/bin/ser
 Esa carpeta no está en el PATH de la terminal: para usarlo a mano, llamarlo con la ruta completa. El CLI tiene que ser de la misma versión que los paquetes: aunque solo sugiere actualizar
 y no exige que coincidan, el código que genera puede usar parámetros que el paquete viejo no tiene.
 Al subir uno, subir el otro, y también el `VERSION` de `.github/workflows/tests.yml`. Lo mismo con
-Flutter: el `flutter-version` de los cuatro workflows y la imagen `dart:` del
-`saints_nhf_server/Dockerfile` siguen a la versión de fvm.
+Flutter: el `.fvmrc`, la versión global de fvm, el `flutter-version` de los cuatro workflows y la
+imagen `dart:` del `saints_nhf_server/Dockerfile` se suben juntos (`fvm use <versión>` en la raíz
+cambia el `.fvmrc` y el `.vscode/settings.json`).
 
 **Toolchain**: App Studio ya no trae un SDK propio y usa el del sistema. Flutter y Dart son los de
-fvm: la versión global (`~/fvm/default`, hoy 3.47.9 con Dart 3.13.7) está en el PATH, así que
-`dart` y `flutter` sirven directo para `analyze`, `format` y `test`. App Studio pide Flutter 3.47.0
+fvm, y el proyecto fija su versión en `.fvmrc` (hoy 3.47.9 con Dart 3.13.7; `.fvm/` es el enlace
+local al SDK y no va al repo, y `.vscode/settings.json` le apunta el editor). `fvm flutter` y
+`fvm dart` respetan esa versión; en la terminal del usuario `flutter` y `dart` son alias de esos.
+Lo que llama a `flutter` del PATH sin pasar por fvm (App Studio, `serverpod start`) usa la versión
+global (`~/fvm/default`), así que la global tiene que seguir siendo la misma que la del `.fvmrc`. App Studio pide Flutter 3.47.0
 o más nuevo del canal stable. Para cambiar de versión, usar `fvm install <versión> --setup` y
 `fvm global <versión>`, nunca `flutter upgrade` dentro de una carpeta de `~/fvm/versions`, porque
 cambia esa versión en el lugar y rompe los proyectos que la tienen fijada en su `.fvmrc`.
