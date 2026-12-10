@@ -20,7 +20,14 @@ RUN dart pub get
 # Compile the server executable.
 WORKDIR /app/saints_nhf_server
 RUN dart build cli --target bin/main.dart --output build
-RUN mv build/bundle/bin/main build/bundle/bin/server
+# Since Dart 3.14 `bin/main` is a generic launcher that loads its code from
+# `lib/libdartaot<name>.so`, <name> being its own file name: renaming one
+# without the other leaves a binary that only prints the VM's usage. The test
+# fails the build here instead of in production.
+RUN mv build/bundle/bin/main build/bundle/bin/server \
+  && mv build/bundle/lib/libdartaotmain.so build/bundle/lib/libdartaotserver.so \
+  && ! ./build/bundle/bin/server --mode=production --role=maintenance 2>&1 \
+    | grep -q 'Usage: dartvm'
 
 # Add a fallback for the copy of possibly missing directories.
 RUN mkdir -p config web migrations

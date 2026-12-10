@@ -358,11 +358,18 @@ Dockerfile los copia), así que la imagen y su esquema son una sola unidad
 desplegable. En desarrollo el flujo no cambia: `create_migration` y
 `apply_migrations` por MCP, y el resultado se commitea.
 
-Qué pasa cuando una migración falla: `docker compose up -d` recrea en orden de
-dependencia y nunca llega a tocar `server`, así que el contenedor viejo sigue
-sirviendo con la imagen anterior, y el workflow se marca en rojo. Es el
-comportamiento que queremos —fallar sin tirar el servicio— pero conviene
-confirmarlo la primera vez que pase de verdad.
+Qué pasa cuando una migración falla: el deploy corre primero
+`docker compose run --rm migrate`, aparte, y recién si sale bien hace
+`docker compose up -d`. Si falla, `set -e` corta ahí, el `server` viejo sigue
+sirviendo con la imagen anterior y el workflow se marca en rojo.
+
+Antes se confiaba en que `up -d` no tocara `server` hasta que `migrate`
+terminara, y no es así: el 10 de diciembre de 2026 `up -d` recreó (y paró) el
+server viejo antes de que `migrate` fallara, y la app quedó caída con un 502. La
+causa de esa falla fue que, desde Dart 3.14, `dart build cli` deja un lanzador que
+busca su código en `lib/libdartaot<nombre>.so`, y el Dockerfile renombraba el
+binario sin renombrar la librería; ahora renombra las dos y la compilación de la
+imagen prueba que el binario arranca.
 
 Dos límites que hay que tener presentes:
 
