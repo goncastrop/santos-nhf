@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import 'client.dart';
@@ -46,6 +46,13 @@ class _SantosAppState extends State<SantosApp> {
           title: 'Santos NHF',
           debugShowCheckedModeBanner: false,
           theme: buildTheme(),
+          // Serverpod's sign-in screen, and other packages not migrated yet,
+          // still read the theme of `package:flutter/material.dart`, a
+          // different type since Flutter 3.50. The bridge hands them ours.
+          // Drop it once they import material_ui.
+          builder: (context, child) =>
+              // ignore: deprecated_member_use
+              MaterialUiCompatibilityBridge(child: child!),
           // Let the mouse drag lists too, so pull-to-refresh works on web and
           // desktop, not only on touch screens.
           scrollBehavior: const MaterialScrollBehavior().copyWith(

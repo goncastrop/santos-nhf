@@ -5,7 +5,7 @@
 /// regla del juego, cambia también este archivo.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Cada capítulo de la guía. Los cinco primeros son las pestañas, en su
 /// orden, así la ayuda puede abrirse donde está parado el lector.

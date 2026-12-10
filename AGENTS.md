@@ -123,6 +123,15 @@ por los endpoints admin. El catálogo público nunca los incluye.
 
 - `theme.dart`: paleta "capilla nocturna" (tinta, dorado, pergamino) con Cinzel para
   títulos y Nunito Sans para texto.
+- Material: desde Flutter 3.50 `package:flutter/material.dart` está obsoleto y el proyecto importa
+  `package:material_ui/material_ui.dart` (que también exporta `widgets.dart`). Los paquetes que
+  siguen en el Material viejo —el `SignInWidget` de Serverpod, `google_fonts` 8— leen otro
+  `ThemeData`: `main.dart` pone `MaterialUiCompatibilityBridge` en el `builder` del `MaterialApp`
+  para pasarles el tema, y `theme.dart` aplica las fuentes estilo por estilo (`_withFont`) porque
+  el `TextTheme` de `google_fonts` 8 es del tipo viejo. `google_fonts` queda en 8 mientras
+  `serverpod_auth_idp_flutter` lo pida; cuando Serverpod migre, se sube a 9 y se quitan el puente y
+  `_withFont`. Un `dart fix --apply --code=migrate_design_widgets` hace la migración de imports, pero
+  además mueve `flutter_driver` a `dependencies` como paquete de pub: hay que devolverlo.
 - `state/app_state.dart`: `AppState` (ChangeNotifier con catálogo, colección y acceso
   admin) expuesto con `AppStateScope`; se lee con `AppState.of(context)`. `signedIn` decide
   el modo: sin cuenta solo se carga el catálogo, y `widgets/account_gate.dart` tapa las
@@ -339,7 +348,7 @@ imagen `dart:` del `saints_nhf_server/Dockerfile` se suben juntos (`fvm use <ver
 cambia el `.fvmrc` y el `.vscode/settings.json`).
 
 **Toolchain**: App Studio ya no trae un SDK propio y usa el del sistema. Flutter y Dart son los de
-fvm, y el proyecto fija su versión en `.fvmrc` (hoy 3.47.9 con Dart 3.13.7; `.fvm/` es el enlace
+fvm, y el proyecto fija su versión en `.fvmrc` (hoy 3.50.0 con Dart 3.14.0; `.fvm/` es el enlace
 local al SDK y no va al repo, y `.vscode/settings.json` le apunta el editor). `fvm flutter` y
 `fvm dart` respetan esa versión; en la terminal del usuario `flutter` y `dart` son alias de esos.
 Lo que llama a `flutter` del PATH sin pasar por fvm (App Studio, `serverpod start`) usa la versión

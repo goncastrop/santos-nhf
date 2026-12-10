@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Visual language: a night chapel. Deep ink surfaces, gilded accents and
@@ -50,11 +50,11 @@ ThemeData buildTheme() {
     scaffoldBackgroundColor: Palette.ink,
   );
 
-  final body = GoogleFonts.nunitoSansTextTheme(base.textTheme).apply(
+  final body = _withFont(base.textTheme, GoogleFonts.nunitoSans).apply(
     bodyColor: Palette.parchment,
     displayColor: Palette.parchment,
   );
-  final display = GoogleFonts.cinzelTextTheme(base.textTheme);
+  final display = _withFont(base.textTheme, GoogleFonts.cinzel);
 
   final textTheme = body.copyWith(
     displayLarge: display.displayLarge?.copyWith(
@@ -227,5 +227,35 @@ ThemeData buildTheme() {
             s.contains(WidgetState.selected) ? Palette.gold : Palette.inkRaised,
       ),
     ),
+  );
+}
+
+/// [theme] with every style in [font]. `GoogleFonts.nunitoSansTextTheme` would
+/// do it, but google_fonts 8 (the one Serverpod's sign-in still requires)
+/// builds the `TextTheme` of `package:flutter/material.dart`, a different type
+/// from the one in `material_ui`. Going style by style only crosses
+/// `TextStyle`, which both share.
+TextTheme _withFont(
+  TextTheme theme,
+  TextStyle Function({TextStyle? textStyle}) font,
+) {
+  TextStyle? f(TextStyle? style) =>
+      style == null ? null : font(textStyle: style);
+  return theme.copyWith(
+    displayLarge: f(theme.displayLarge),
+    displayMedium: f(theme.displayMedium),
+    displaySmall: f(theme.displaySmall),
+    headlineLarge: f(theme.headlineLarge),
+    headlineMedium: f(theme.headlineMedium),
+    headlineSmall: f(theme.headlineSmall),
+    titleLarge: f(theme.titleLarge),
+    titleMedium: f(theme.titleMedium),
+    titleSmall: f(theme.titleSmall),
+    bodyLarge: f(theme.bodyLarge),
+    bodyMedium: f(theme.bodyMedium),
+    bodySmall: f(theme.bodySmall),
+    labelLarge: f(theme.labelLarge),
+    labelMedium: f(theme.labelMedium),
+    labelSmall: f(theme.labelSmall),
   );
 }

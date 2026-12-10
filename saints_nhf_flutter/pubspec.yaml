@@ -45,6 +45,8 @@ dependencies:
   firebase_messaging: ^17.1.0
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
+  # Material salió del framework en Flutter 3.50: ver AGENTS.md.
+  material_ui: ^1.11.1
 
 dev_dependencies:
   # Used for agents to drive the app through the Dart MCP
