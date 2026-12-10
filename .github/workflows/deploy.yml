@@ -129,7 +129,10 @@ jobs:
           # server viejo antes de saber si `migrate` terminó bien, así que una
           # imagen que no arranca dejaba la app caída. Con `run`, si falla,
           # `set -e` corta acá y el server viejo sigue atendiendo.
-          docker compose run --rm migrate
+          # `-T` y `</dev/null` porque este script le llega a bash por stdin:
+          # sin eso, `run` se queda con el resto del script como entrada del
+          # contenedor y las líneas siguientes nunca se ejecutan.
+          docker compose run --rm -T migrate </dev/null
           docker compose up -d --remove-orphans
           docker compose ps
           docker logout ghcr.io
