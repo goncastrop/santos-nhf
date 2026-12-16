@@ -15,7 +15,26 @@ import 'package:serverpod_flutter/serverpod_flutter.dart';
 //
 // Otherwise, the server URL is fetched from the assets/config.json file or
 // defaults to http://$localhost:8080/ if not found.
-final serverUrl = getServerUrl();
+//
+// A release build for a phone needs neither: it talks to production
+// ([productionServerUrl]), so `flutter build appbundle` with no flags is the
+// build for Google Play. The web is left alone because the server that serves
+// it also answers `assets/config.json` with its own address.
+final serverUrl = _phoneRelease
+    ? Future.value(productionServerUrl)
+    : getServerUrl();
+
+/// The API in production.
+const productionServerUrl = 'https://api.santos.nhf.com.ar/';
+
+/// The web OAuth client of the production Google Cloud project. Not a secret:
+/// it ships inside the web app too. On Android it is the `serverClientId`.
+const productionGoogleWebClientId =
+    '1037917215842-6nf0t101ncfmvv78651t3ubdod1rejvq.apps.googleusercontent.com';
+
+/// A release build for Android or iOS with no `SERVER_URL` of its own.
+const _phoneRelease =
+    kReleaseMode && !kIsWeb && !bool.hasEnvironment('SERVER_URL');
 
 /// Sets up a global client object that can be used to talk to the server from
 /// anywhere in our app. The client is generated from your server code
@@ -29,7 +48,13 @@ late final Client client;
 /// Web OAuth client id from Google Cloud Console. Empty disables Google
 /// sign-in on the client. The server also needs `googleClientSecret` in
 /// config/passwords.yaml and the `GoogleIdpEndpoint` (see ROADMAP.md).
-const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+///
+/// A phone release build defaults to production's, like the server URL; in
+/// development it stays empty, so Google sign-in is off unless asked for.
+const googleWebClientId = String.fromEnvironment(
+  'GOOGLE_WEB_CLIENT_ID',
+  defaultValue: _phoneRelease ? productionGoogleWebClientId : '',
+);
 
 /// Where Google redirects after signing in on the web: the Serverpod web
 /// server serves `/auth/callback`.

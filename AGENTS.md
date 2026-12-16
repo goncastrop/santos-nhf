@@ -249,8 +249,8 @@ carta del día y en los duelos mientras estén cargados.
 
 **Ingreso con Google**: `server.dart` agrega `GoogleIdpConfigFromPasswords()` solo si
 `googleClientSecret` tiene algo (en producción llega por `GOOGLE_CLIENT_SECRET_JSON` del `.env`, y
-vacío lo deja apagado); `client.dart` inicializa Google solo si se compila con
-`GOOGLE_WEB_CLIENT_ID`, que `deploy.yml` pasa. `auth/google_idp_endpoint.dart` une la cuenta de
+vacío lo deja apagado); `client.dart` inicializa Google solo si hay `GOOGLE_WEB_CLIENT_ID`, que
+`deploy.yml` pasa para la web y que un release para teléfono trae por defecto. `auth/google_idp_endpoint.dart` une la cuenta de
 Google con la de email que tenga el mismo email verificado, porque Serverpod por su cuenta crearía
 un usuario nuevo. Detalles en `ROADMAP.md`, sección "Cuentas e ingreso".
 
@@ -313,8 +313,9 @@ aceptación del registro (`privacyUrl` y `termsUrl` en `credits.dart`).
 **Android y Google Play**: el package es `ar.com.nhf.santos` y no se puede cambiar una vez
 publicado. El release se firma con la clave de subida que describe `android/key.properties` (fuera
 del repo, igual que el `.jks`); sin ese archivo cae a la de debug, que Play rechaza. Se compila con
-`flutter build appbundle --dart-define=SERVER_URL=https://api.santos.nhf.com.ar/`, porque sin
-`SERVER_URL` la app usa `assets/config.json`, que apunta a localhost. Los iconos (web, Android y el
+`flutter build appbundle`, sin flags: un release para teléfono usa la API y el client id de Google
+de producción (`client.dart`), y en debug sigue mandando `assets/config.json`, que apunta a
+localhost. `SERVER_URL` y `GOOGLE_WEB_CLIENT_ID` pisan esos valores si hace falta. Los iconos (web, Android y el
 de 512 px de la ficha en `docs/play/`) y la pantalla de carga salen de la marca dibujada en
 `tools/generar_iconos.sh`: se editan ahí y se regeneran, nunca a mano. La app es siempre oscura, así
 que no hay `values-night`. Los pendientes para publicar, incluidas las notificaciones push, están

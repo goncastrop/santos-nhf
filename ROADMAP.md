@@ -245,16 +245,17 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
   `keyPassword`, `keyAlias=upload` y `storeFile` (ruta absoluta al .jks). En Play, dejar activado
   Play App Signing: Google firma lo que llega a los teléfonos y, si se pierde la clave de subida,
   se puede pedir otra.
-- [ ] **Compilar.** `flutter build appbundle --dart-define=SERVER_URL=https://api.santos.nhf.com.ar/`
-  (sin `SERVER_URL` la app usa `assets/config.json`, que apunta a localhost) y subir
-  `build/app/outputs/bundle/release/app-release.aab`. Cada subida necesita un número mayor después
+- [x] **Compilar.** `flutter build appbundle`, sin nada más, y subir
+  `build/app/outputs/bundle/release/app-release.aab`. Un release para teléfono habla con producción
+  y trae el client id de Google de producción (`productionServerUrl` y
+  `productionGoogleWebClientId` en `client.dart`); `SERVER_URL` y `GOOGLE_WEB_CLIENT_ID` siguen
+  sirviendo para apuntar a otro lado. Cada subida necesita un número mayor después
   del `+` en `version:` del pubspec. Si se vuelve rutina, un workflow puede armar el `.aab` con la
   clave en secretos de GitHub.
 - [ ] **Ingreso con Google en Android.** Un cliente OAuth de tipo Android en Google Cloud, con el
   package y el SHA-1 de las dos claves: la de subida (`keytool -list -v -keystore …`) y la de Play
-  App Signing (Play Console → Integridad de la app). Compilar además con
-  `--dart-define=GOOGLE_WEB_CLIENT_ID=…`, el mismo de la web: en Android es el `serverClientId`.
-  Sin eso el botón de Google no aparece y queda el ingreso por email.
+  App Signing (Play Console → Integridad de la app). La app usa el client id web como
+  `serverClientId`, y el release ya lo trae.
 - [ ] **Consola de Play.** Las cuentas personales nuevas necesitan una prueba cerrada con 12
   personas durante 14 días seguidos antes de pasar a producción. La ficha pide descripción corta
   (80 caracteres) y larga, el icono de 512 px (`docs/play/icono-512.png`), una imagen destacada
