@@ -152,7 +152,8 @@ class AppState extends ChangeNotifier {
         overview = signedIn ? cached.overview : null;
         profile = signedIn ? cached.profile : null;
         quiz = signedIn ? cached.quiz : null;
-        patchNotes = cached.patchNotes;
+        // Only admins see the patch notes; an older snapshot may hold them.
+        patchNotes = signedIn ? cached.patchNotes : null;
         cachedAt = cached.savedAt;
         notifyListeners();
       }
@@ -209,7 +210,7 @@ class AppState extends ChangeNotifier {
         refreshPushPreferences(),
       ]);
     } else {
-      await refreshPatchNotes();
+      patchNotes = null;
     }
     unawaited(_persist());
   }
@@ -282,6 +283,8 @@ class AppState extends ChangeNotifier {
   Future<void> refreshAccess() async {
     access = await client.adminAccess.myAccess();
     notifyListeners();
+    // Becoming admin (or losing it) shows or hides the patch notes.
+    unawaited(refreshPatchNotes());
   }
 
   Future<void> refreshProfile() async {
@@ -296,7 +299,14 @@ class AppState extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// The patch notes are for admins only: the team checks there what
+  /// changed. Players do not get them.
   Future<void> refreshPatchNotes() async {
+    if (!isAdmin) {
+      patchNotes = null;
+      notifyListeners();
+      return;
+    }
     try {
       patchNotes = await client.saint.recentChanges();
       notifyListeners();

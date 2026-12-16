@@ -272,7 +272,10 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
           ],
-          if (state.patchNotes != null && state.patchNotes!.isNotEmpty) ...[
+          // Only admins see the patch notes.
+          if (state.isAdmin &&
+              state.patchNotes != null &&
+              state.patchNotes!.isNotEmpty) ...[
             const SizedBox(height: 24),
             PatchNotes(entries: state.patchNotes!),
           ],

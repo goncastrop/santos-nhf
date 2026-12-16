@@ -94,7 +94,6 @@ const helpChapters = <HelpChapter>[
       'Con el álbum completo, en el lugar de la carta aparece el santo que '
           'la Iglesia celebra hoy o, si no hay ninguno, uno de los tuyos para '
           'releer, distinto cada día.',
-      'Las notas del parche avisan cuándo se corrigió el puntaje de un santo.',
     ],
   ),
   HelpChapter(
@@ -264,7 +263,7 @@ const faqs = <Faq>[
   ),
   Faq(
     '¿Los puntajes pueden cambiar?',
-    'Sí: si el equipo corrige uno, el cambio aparece en las notas del parche, '
-        'en la pestaña Hoy.',
+    'Sí: si el equipo corrige uno, la carta muestra siempre el puntaje '
+        'vigente.',
   ),
 ];

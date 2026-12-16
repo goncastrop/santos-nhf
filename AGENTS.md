@@ -182,7 +182,7 @@ por los endpoints admin. El catálogo público nunca los incluye.
   `SignInLocalizationProvider`; sus formularios tienen alto fijo, por eso los títulos son
   cortos y los requisitos de contraseña usan etiquetas breves), `home_shell` (tabs Hoy /
   Santos / Álbum / Jugar / Amigos, con contador de turnos pendientes), `today_screen`
-  (carta del día, mazo inicial, pregunta del día, canje de código, notas del parche),
+  (carta del día, mazo inicial, pregunta del día, canje de código y, solo para admins, las notas del parche),
   `explore_screen` (la pestaña Santos, con el selector Lista / Línea de tiempo / Mapa),
   `catalog_screen` (buscador y orden por nombre o por fecha de fiesta), `timeline_screen` (tiempo en horizontal, una barra por vida, filas apiladas
   para los contemporáneos, regla de siglos arriba, riel de concilios y hechos de la Iglesia
