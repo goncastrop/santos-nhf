@@ -22,24 +22,60 @@ import 'welcome_screen.dart';
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
+  static const todayTab = 0;
+  static const catalogTab = 1;
+
+  /// A tab asked for from outside the shell, such as a tapped notification.
+  /// Kept until the shell takes it, so it also works when it comes before the
+  /// shell is built.
+  static final _requestedTab = ValueNotifier<int?>(null);
+
+  static void showTab(int index) {
+    // Set to null first so asking twice for the same tab still notifies.
+    _requestedTab.value = null;
+    _requestedTab.value = index;
+  }
+
   @override
   State<HomeShell> createState() => _HomeShellState();
 }
 
 class _HomeShellState extends State<HomeShell> {
-  int _index = 0;
-  bool _initialised = false;
+  int _index = HomeShell.todayTab;
+
+  /// Whether the account was there on the last build. Null before the first.
+  bool? _wasSignedIn;
+
+  /// The reader chose a tab (or a notification did): the default no longer
+  /// moves when the account shows up.
+  bool _chosen = false;
 
   static const _titles = ['Hoy', 'Santos', 'Álbum', 'Jugar', 'Amigos'];
 
   @override
   void initState() {
     super.initState();
+    HomeShell._requestedTab.addListener(_takeRequestedTab);
+    _takeRequestedTab();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final state = AppState.of(context);
       if (state.catalog == null && !state.loading) state.loadAll();
       _maybeWelcome();
     });
+  }
+
+  @override
+  void dispose() {
+    HomeShell._requestedTab.removeListener(_takeRequestedTab);
+    super.dispose();
+  }
+
+  void _takeRequestedTab() {
+    final tab = HomeShell._requestedTab.value;
+    if (tab == null) return;
+    HomeShell._requestedTab.value = null;
+    _chosen = true;
+    if (mounted) setState(() => _index = tab);
   }
 
   /// La primera vez que se abre la app en este dispositivo, la bienvenida.
@@ -56,9 +92,14 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final state = AppState.of(context);
-    if (!_initialised) {
-      _initialised = true;
-      if (!state.signedIn) _index = 1; // Visitors land on the catalog.
+    // Visitors land on the catalog and players on Hoy. The saved session is
+    // restored after the first frame, so a player first looks like a visitor:
+    // the default follows the account until the reader picks a tab.
+    if (_wasSignedIn != state.signedIn) {
+      _wasSignedIn = state.signedIn;
+      if (!_chosen) {
+        _index = state.signedIn ? HomeShell.todayTab : HomeShell.catalogTab;
+      }
     }
     final pending = state.pendingTurns;
     return Scaffold(
@@ -147,7 +188,10 @@ class _HomeShellState extends State<HomeShell> {
       },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: (i) => setState(() {
+          _chosen = true;
+          _index = i;
+        }),
         destinations: [
           const NavigationDestination(
             icon: Icon(Icons.wb_twilight_outlined),

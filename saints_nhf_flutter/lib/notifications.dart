@@ -11,6 +11,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'client.dart';
+import 'screens/home_shell.dart';
 import 'screens/play/duel_screen.dart';
 import 'state/local_cache.dart';
 
@@ -66,6 +67,9 @@ class Notifications {
   /// The reminder has a fixed id: scheduling it again replaces it.
   static const _dailyReminderId = 1;
 
+  /// What a tap on the reminder opens: the Hoy tab, where the card waits.
+  static const _todayPayload = 'today';
+
   /// The game day is the Argentine one, so the reminder goes by that clock.
   static const _gameZone = 'America/Argentina/Buenos_Aires';
   static const reminderHour = 9;
@@ -93,7 +97,14 @@ class Notifications {
         settings: const InitializationSettings(
           android: AndroidInitializationSettings('ic_notification'),
         ),
+        onDidReceiveNotificationResponse: _openLocal,
       );
+      // The reminder of the card of the day launched the app.
+      final launch = await _local.getNotificationAppLaunchDetails();
+      final response = launch?.notificationResponse;
+      if ((launch?.didNotificationLaunchApp ?? false) && response != null) {
+        _openLocal(response);
+      }
       await _android?.createNotificationChannel(duelChannel);
       await _android?.createNotificationChannel(dailyChannel);
       if (pushConfigured) {
@@ -253,6 +264,7 @@ class Notifications {
         title: 'Te espera la carta del día',
         body: 'Entrá a ver qué santo te toca hoy.',
         scheduledDate: at,
+        payload: _todayPayload,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             dailyChannel.id,
@@ -273,6 +285,18 @@ class Notifications {
     try {
       await _local.cancel(id: _dailyReminderId);
     } catch (_) {}
+  }
+
+  /// Opens what a tapped local notification is about. The only one today is
+  /// the reminder of the card of the day, which goes to Hoy. Reminders
+  /// scheduled before the payload existed carry none: they go there too.
+  void _openLocal(NotificationResponse response) {
+    final payload = response.payload;
+    if (payload != null && payload != _todayPayload) return;
+    final navigator = navigatorKey.currentState;
+    // Whatever was open on top (a saint, a duel) gives way to the tabs.
+    navigator?.popUntil((route) => route.isFirst);
+    HomeShell.showTab(HomeShell.todayTab);
   }
 
   /// Opens the duel a tapped notification is about.
