@@ -20,6 +20,7 @@ abstract class DailyQuiz
     implements _is.SerializableModel, _is.ProtocolSerialization {
   DailyQuiz._({
     this.question,
+    this.answeredQuestion,
     this.saint,
     required this.answeredToday,
     this.wasCorrect,
@@ -34,6 +35,7 @@ abstract class DailyQuiz
 
   factory DailyQuiz({
     _i2z4qq3v.QuizQuestion? question,
+    _i2z4qq3v.QuizQuestion? answeredQuestion,
     _i38p9z6b.SaintInfo? saint,
     required bool answeredToday,
     bool? wasCorrect,
@@ -52,6 +54,11 @@ abstract class DailyQuiz
           ? null
           : _itw3ru38.Protocol().deserialize<_i2z4qq3v.QuizQuestion>(
               jsonSerialization['question'],
+            ),
+      answeredQuestion: jsonSerialization['answeredQuestion'] == null
+          ? null
+          : _itw3ru38.Protocol().deserialize<_i2z4qq3v.QuizQuestion>(
+              jsonSerialization['answeredQuestion'],
             ),
       saint: jsonSerialization['saint'] == null
           ? null
@@ -74,8 +81,16 @@ abstract class DailyQuiz
     );
   }
 
-  /// Null when already answered today or when no question is available.
+  /// The question to answer. Null when already answered today or when no
+  /// question is available: app versions before [answeredQuestion] decide
+  /// from this whether the question can still be answered, so it must stay
+  /// null after answering.
   _i2z4qq3v.QuizQuestion? question;
+
+  /// Today's question once answered, so the app can show the right option
+  /// next to the chosen one. Null before answering. A separate field and not
+  /// [question], so older app versions ignore it.
+  _i2z4qq3v.QuizQuestion? answeredQuestion;
 
   _i38p9z6b.SaintInfo? saint;
 
@@ -104,6 +119,8 @@ abstract class DailyQuiz
   @_is.useResult
   DailyQuiz copyWith({
     _i2z4qq3v.QuizQuestion? question = const _UndefinedDailyQuiz$question(),
+    _i2z4qq3v.QuizQuestion? answeredQuestion =
+        const _UndefinedDailyQuiz$question(),
     _i38p9z6b.SaintInfo? saint = const _UndefinedDailyQuiz$saint(),
     bool? answeredToday,
     bool? wasCorrect,
@@ -120,6 +137,8 @@ abstract class DailyQuiz
     return {
       '__className__': 'DailyQuiz',
       if (question != null) 'question': question?.toJson(),
+      if (answeredQuestion != null)
+        'answeredQuestion': answeredQuestion?.toJson(),
       if (saint != null) 'saint': saint?.toJson(),
       'answeredToday': answeredToday,
       if (wasCorrect != null) 'wasCorrect': wasCorrect,
@@ -138,6 +157,8 @@ abstract class DailyQuiz
     return {
       '__className__': 'DailyQuiz',
       if (question != null) 'question': question?.toJsonForProtocol(),
+      if (answeredQuestion != null)
+        'answeredQuestion': answeredQuestion?.toJsonForProtocol(),
       if (saint != null) 'saint': saint?.toJsonForProtocol(),
       'answeredToday': answeredToday,
       if (wasCorrect != null) 'wasCorrect': wasCorrect,
@@ -172,6 +193,7 @@ class _UndefinedDailyQuiz$saint extends _is.UndefinedSentinel
 class _DailyQuizImpl extends DailyQuiz {
   _DailyQuizImpl({
     _i2z4qq3v.QuizQuestion? question,
+    _i2z4qq3v.QuizQuestion? answeredQuestion,
     _i38p9z6b.SaintInfo? saint,
     required bool answeredToday,
     bool? wasCorrect,
@@ -184,6 +206,7 @@ class _DailyQuizImpl extends DailyQuiz {
     String? unavailableReason,
   }) : super._(
          question: question,
+         answeredQuestion: answeredQuestion,
          saint: saint,
          answeredToday: answeredToday,
          wasCorrect: wasCorrect,
@@ -202,6 +225,8 @@ class _DailyQuizImpl extends DailyQuiz {
   @override
   DailyQuiz copyWith({
     _i2z4qq3v.QuizQuestion? question = const _UndefinedDailyQuiz$question(),
+    _i2z4qq3v.QuizQuestion? answeredQuestion =
+        const _UndefinedDailyQuiz$question(),
     _i38p9z6b.SaintInfo? saint = const _UndefinedDailyQuiz$saint(),
     bool? answeredToday,
     Object? wasCorrect = _Undefined,
@@ -217,6 +242,9 @@ class _DailyQuizImpl extends DailyQuiz {
       question: question is _is.UndefinedSentinel
           ? this.question?.copyWith()
           : question,
+      answeredQuestion: answeredQuestion is _is.UndefinedSentinel
+          ? this.answeredQuestion?.copyWith()
+          : answeredQuestion,
       saint: saint is _is.UndefinedSentinel ? this.saint?.copyWith() : saint,
       answeredToday: answeredToday ?? this.answeredToday,
       wasCorrect: wasCorrect is bool? ? wasCorrect : this.wasCorrect,

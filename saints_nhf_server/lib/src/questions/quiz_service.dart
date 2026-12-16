@@ -190,6 +190,9 @@ class QuizService {
       question: question == null || profile.quizAnswered
           ? null
           : QuestionService.toQuiz(question, order!),
+      answeredQuestion: question == null || !profile.quizAnswered
+          ? null
+          : QuestionService.toQuiz(question, order!),
       saint: saintInfo,
       answeredToday: profile.quizAnswered,
       wasCorrect: profile.quizAnswered && question != null

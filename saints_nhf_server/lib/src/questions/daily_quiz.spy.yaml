@@ -1,8 +1,15 @@
 ### State of the player's daily question.
 class: DailyQuiz
 fields:
-  ### Null when already answered today or when no question is available.
+  ### The question to answer. Null when already answered today or when no
+  ### question is available: app versions before [answeredQuestion] decide
+  ### from this whether the question can still be answered, so it must stay
+  ### null after answering.
   question: QuizQuestion?
+  ### Today's question once answered, so the app can show the right option
+  ### next to the chosen one. Null before answering. A separate field and not
+  ### [question], so older app versions ignore it.
+  answeredQuestion: QuizQuestion?
   saint: SaintInfo?
   answeredToday: bool
   ### Result of today's answer, when answered.

@@ -95,12 +95,20 @@ void main() {
       expect(result.wasCorrect, isTrue);
       expect(result.streak, 1);
       expect(result.totalCorrect, 1);
+      // Older app versions read a null [question] as "already answered", so
+      // the answered one travels apart, for showing the right option.
       expect(result.question, isNull);
+      expect(result.answeredQuestion?.id, quiz.question!.id);
+      expect(result.answeredQuestion!.options, quiz.question!.options);
+      expect(result.chosenIndex, right);
+      expect(result.correctIndex, right);
 
       // Asking again the same day keeps the answered state.
       final again = await endpoints.quiz.today(user);
       expect(again.answeredToday, isTrue);
       expect(again.correctIndex, right);
+      expect(again.question, isNull);
+      expect(again.answeredQuestion?.id, quiz.question!.id);
 
       await expectLater(
         endpoints.quiz.answer(user, quiz.question!.id, right),
