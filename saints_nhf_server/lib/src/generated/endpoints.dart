@@ -37,6 +37,7 @@ import '../admin/admin_codes_endpoint.dart' as _ia59h2uj;
 import '../admin/admin_meeting_endpoint.dart' as _iiy7u386;
 import '../admin/admin_question_endpoint.dart' as _i9hrktio;
 import '../admin/admin_saint_endpoint.dart' as _inuxycqi;
+import '../admin/admin_stats_endpoint.dart' as _i44yxkjk;
 import '../admin/admin_users_endpoint.dart' as _i8e7rap6;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/google_idp_endpoint.dart' as _i71axiz0;
@@ -112,6 +113,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'adminSaint',
+          null,
+        ),
+      'adminStats': _i44yxkjk.AdminStatsEndpoint()
+        ..initialize(
+          server,
+          'adminStats',
           null,
         ),
       'adminUsers': _i8e7rap6.AdminUsersEndpoint()
@@ -975,6 +982,23 @@ class Endpoints extends _is.EndpointDispatch {
                         params['extension'],
                         params['bytes'],
                       ),
+        ),
+      },
+    );
+    connectors['adminStats'] = _is.EndpointConnector(
+      name: 'adminStats',
+      endpoint: endpoints['adminStats']!,
+      methodConnectors: {
+        'overview': _is.MethodConnector(
+          name: 'overview',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['adminStats'] as _i44yxkjk.AdminStatsEndpoint)
+                      .overview(session),
         ),
       },
     );

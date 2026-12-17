@@ -75,6 +75,8 @@ import 'package:saints_nhf_server/src/generated/social/leaderboard.dart'
     as _itt3uyot;
 import 'package:saints_nhf_server/src/generated/social/my_profile.dart'
     as _ifeshp0r;
+import 'package:saints_nhf_server/src/generated/stats/app_stats.dart'
+    as _iwy1eh83;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -230,6 +232,8 @@ class TestEndpoints {
 
   late final _AdminSaintEndpoint adminSaint;
 
+  late final _AdminStatsEndpoint adminStats;
+
   late final _AdminUsersEndpoint adminUsers;
 
   late final _EmailIdpEndpoint emailIdp;
@@ -295,6 +299,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     adminSaint = _AdminSaintEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    adminStats = _AdminStatsEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1615,6 +1623,47 @@ class _AdminSaintEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i6crwlsp.Saint>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AdminStatsEndpoint {
+  _AdminStatsEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iwy1eh83.AppStats> overview(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'adminStats',
+            method: 'overview',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'adminStats',
+          methodName: 'overview',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iwy1eh83.AppStats>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

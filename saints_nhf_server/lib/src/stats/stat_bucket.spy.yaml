@@ -1,0 +1,5 @@
+### A range and how many players fall in it.
+class: StatBucket
+fields:
+  label: String
+  count: int

@@ -1,0 +1,11 @@
+### One Argentina day of activity.
+class: DailyStat
+fields:
+  ### `yyyy-MM-dd`.
+  day: String
+  active: int
+  newPlayers: int
+  dailyCards: int
+  duels: int
+  litanyRuns: int
+  liveAnswers: int

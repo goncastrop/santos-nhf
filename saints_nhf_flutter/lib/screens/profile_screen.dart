@@ -12,6 +12,7 @@ import 'admin/admin_catalog_screen.dart';
 import 'admin/admin_codes_screen.dart';
 import 'admin/admin_live_screen.dart';
 import 'admin/admin_saints_screen.dart';
+import 'admin/admin_stats_screen.dart';
 import 'credits_screen.dart';
 import 'delete_account_screen.dart';
 import 'guide_screen.dart';
@@ -109,6 +110,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Card(
               child: Column(
                 children: [
+                  ListTile(
+                    leading: const Icon(
+                      Icons.insights_rounded,
+                      color: Palette.gold,
+                    ),
+                    title: const Text('Métricas'),
+                    subtitle: const Text(
+                      'Cuántos juegan, cuántos vuelven y a qué',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const AdminStatsScreen(),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1),
                   ListTile(
                     leading: const Icon(
                       Icons.edit_note_rounded,

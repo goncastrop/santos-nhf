@@ -67,6 +67,8 @@ import 'package:saints_nhf_client/src/protocol/social/leaderboard.dart'
     as _ipd7pxqy;
 import 'package:saints_nhf_client/src/protocol/social/my_profile.dart'
     as _icc4qg7y;
+import 'package:saints_nhf_client/src/protocol/stats/app_stats.dart'
+    as _ic8pqcna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
@@ -495,6 +497,22 @@ class EndpointAdminSaint extends _isc.EndpointRef {
       'bytes': bytes,
     },
   );
+}
+
+/// Usage metrics for the admin panel.
+/// {@category Endpoint}
+class EndpointAdminStats extends _isc.EndpointRef {
+  EndpointAdminStats(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'adminStats';
+
+  _ida.Future<_ic8pqcna.AppStats> overview() =>
+      caller.callServerEndpoint<_ic8pqcna.AppStats>(
+        'adminStats',
+        'overview',
+        {},
+      );
 }
 
 /// Admin management of other admins.
@@ -1363,6 +1381,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAdminSaint adminSaint = EndpointAdminSaint(this);
 
+  late final EndpointAdminStats adminStats = EndpointAdminStats(this);
+
   late final EndpointAdminUsers adminUsers = EndpointAdminUsers(this);
 
   late final EndpointEmailIdp emailIdp = EndpointEmailIdp(this);
@@ -1403,6 +1423,7 @@ class Client extends _isc.ServerpodClientShared {
     'adminMeeting': adminMeeting,
     'adminQuestion': adminQuestion,
     'adminSaint': adminSaint,
+    'adminStats': adminStats,
     'adminUsers': adminUsers,
     'emailIdp': emailIdp,
     'googleIdp': googleIdp,

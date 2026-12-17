@@ -114,6 +114,12 @@ Build for multiple users, use Serverpod's built-in authentication, which is alre
   (usuario + día + pregunta en la pregunta del día; ronda + jugador + pregunta en el duelo).
   Los índices de respuesta se guardan siempre en el orden original: la traducción pasa solo al
   entrar (`toQuiz`) y al salir (`toStored`).
+- `stats/` + `admin/admin_stats_endpoint.dart`: las métricas del panel admin (`AppStats`, con la
+  serie diaria `DailyStat`, cohortes semanales `CohortStat` y rangos `StatBucket`). No hay log de
+  eventos: `StatsService` las calcula con SQL crudo sobre las fechas que ya guardan las tablas, y
+  "activo un día" es haber dejado cualquier rastro ese día (carta, pregunta vista, corrida de
+  Letanía, duelo creado, respuesta de trivia, canje o alta de la cuenta). Lo que no deja rastro,
+  como abrir una ficha, no se puede medir. La pantalla es `screens/admin/admin_stats_screen.dart`.
 - `util/argentina_day.dart`: el "día" del juego es el día calendario en Argentina.
 
 Los puntajes solo viajan al cliente dentro de `CollectedCard` (santo ya coleccionado) o

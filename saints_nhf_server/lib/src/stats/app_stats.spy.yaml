@@ -1,0 +1,55 @@
+### Snapshot of how the app is being used, for the admin metrics screen.
+###
+### Nothing here is stored: it is computed from the tables the game already
+### writes. A player counts as active on a day when they left any trace that
+### day: a card, a question seen (daily question, duel, Litany), a Litany run,
+### a duel started, a live trivia answer or a redeemed code. Days are calendar
+### days in Argentina.
+class: AppStats
+fields:
+  generatedAt: DateTime
+  ### Argentina day the numbers are relative to, `yyyy-MM-dd`.
+  today: String
+  totalPlayers: int
+  ### Players who opened the starter pack.
+  starterOpened: int
+  newToday: int
+  new7d: int
+  activeToday: int
+  active7d: int
+  active30d: int
+  ### Phones registered for push notifications.
+  pushDevices: int
+  ### The last 30 days, oldest first.
+  days: List<DailyStat>
+  ### Weekly sign-up cohorts, newest first.
+  cohorts: List<CohortStat>
+  publishedSaints: int
+  albumsComplete: int
+  ### Players by number of cards, in ranges.
+  cardBuckets: List<StatBucket>
+  quizAnswered: int
+  quizCorrect: int
+  ### Players whose daily question streak is still alive (right answer today
+  ### or yesterday).
+  liveStreaks: int
+  longestStreak: int
+  duelsTotal: int
+  duelsVsMachine: int
+  duelsFinished: int
+  duelsDeclined: int
+  ### Unfinished duels without a move for more than 7 days.
+  duelsStale: int
+  litanyRuns: int
+  litanyFinished: int
+  litanyAverage: int
+  litanyBest: int
+  liveGames: int
+  ### Players in the most recent live trivia game.
+  liveLastPlayers: int
+  ### Average players per live trivia game.
+  liveAveragePlayers: int
+  friendships: int
+  playersWithFriends: int
+  redemptions: int
+  redemptions7d: int

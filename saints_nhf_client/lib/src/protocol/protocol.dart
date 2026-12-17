@@ -100,6 +100,10 @@ import 'social/leaderboard.dart' as _ijc0657k;
 import 'social/leaderboard_entry.dart' as _i12nr32a;
 import 'social/my_profile.dart' as _i9fi806u;
 import 'social/social_exception.dart' as _ikp908ax;
+import 'stats/app_stats.dart' as _ik2g3ai8;
+import 'stats/cohort_stat.dart' as _i18nwtju;
+import 'stats/daily_stat.dart' as _i9qzddn1;
+import 'stats/stat_bucket.dart' as _iwf1mei7;
 export 'account/account_exception.dart';
 export 'admin/admin_access.dart';
 export 'admin/admin_exception.dart';
@@ -165,6 +169,10 @@ export 'social/leaderboard.dart';
 export 'social/leaderboard_entry.dart';
 export 'social/my_profile.dart';
 export 'social/social_exception.dart';
+export 'stats/app_stats.dart';
+export 'stats/cohort_stat.dart';
+export 'stats/daily_stat.dart';
+export 'stats/stat_bucket.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -245,6 +253,10 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i12nr32a.LeaderboardEntry>,
           _isc.getType<_i9fi806u.MyProfile>,
           _isc.getType<_ikp908ax.SocialException>,
+          _isc.getType<_ik2g3ai8.AppStats>,
+          _isc.getType<_i18nwtju.CohortStat>,
+          _isc.getType<_i9qzddn1.DailyStat>,
+          _isc.getType<_iwf1mei7.StatBucket>,
           _isc.getType<_iq1w2r6r.AccountException?>,
           _isc.getType<_ihuj30ec.AdminAccess?>,
           _isc.getType<_i6y36sdk.AdminException?>,
@@ -310,6 +322,10 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i12nr32a.LeaderboardEntry?>,
           _isc.getType<_i9fi806u.MyProfile?>,
           _isc.getType<_ikp908ax.SocialException?>,
+          _isc.getType<_ik2g3ai8.AppStats?>,
+          _isc.getType<_i18nwtju.CohortStat?>,
+          _isc.getType<_i9qzddn1.DailyStat?>,
+          _isc.getType<_iwf1mei7.StatBucket?>,
           _isc.getType<List<String>>,
           _isc.getType<List<_i7vp20ao.CollectedCard>>,
           _isc.getType<List<_iguva2up.SaintInfo>>,
@@ -329,6 +345,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_i85g2sm6.SaintTitle>?>,
           _isc.getType<List<_ivh8ny1n.SaintBook>>,
           _isc.getType<List<_i12nr32a.LeaderboardEntry>>,
+          _isc.getType<List<_i9qzddn1.DailyStat>>,
+          _isc.getType<List<_i18nwtju.CohortStat>>,
+          _isc.getType<List<_iwf1mei7.StatBucket>>,
           _isc.getType<List<_iufuvubm.SaintBook>>,
           _isc.getType<Map<int, int>>,
           _isc.getType<List<int>>,
@@ -412,6 +431,10 @@ class Protocol extends _isc.SerializationManager
           'LeaderboardEntry',
           'MyProfile',
           'SocialException',
+          'AppStats',
+          'CohortStat',
+          'DailyStat',
+          'StatBucket',
           'List<DuelSummary>',
         ],
       );
@@ -634,6 +657,18 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _ikp908ax.SocialException) {
       return _ikp908ax.SocialException.fromJson(data) as T;
+    }
+    if (t == _ik2g3ai8.AppStats) {
+      return _ik2g3ai8.AppStats.fromJson(data) as T;
+    }
+    if (t == _i18nwtju.CohortStat) {
+      return _i18nwtju.CohortStat.fromJson(data) as T;
+    }
+    if (t == _i9qzddn1.DailyStat) {
+      return _i9qzddn1.DailyStat.fromJson(data) as T;
+    }
+    if (t == _iwf1mei7.StatBucket) {
+      return _iwf1mei7.StatBucket.fromJson(data) as T;
     }
     if (t == _isc.getType<_iq1w2r6r.AccountException?>()) {
       return (data != null ? _iq1w2r6r.AccountException.fromJson(data) : null)
@@ -861,6 +896,18 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _ikp908ax.SocialException.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_ik2g3ai8.AppStats?>()) {
+      return (data != null ? _ik2g3ai8.AppStats.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i18nwtju.CohortStat?>()) {
+      return (data != null ? _i18nwtju.CohortStat.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i9qzddn1.DailyStat?>()) {
+      return (data != null ? _i9qzddn1.DailyStat.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iwf1mei7.StatBucket?>()) {
+      return (data != null ? _iwf1mei7.StatBucket.fromJson(data) : null) as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
@@ -974,6 +1021,24 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_i12nr32a.LeaderboardEntry>) {
       return (data as List)
               .map((e) => deserialize<_i12nr32a.LeaderboardEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i9qzddn1.DailyStat>) {
+      return (data as List)
+              .map((e) => deserialize<_i9qzddn1.DailyStat>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i18nwtju.CohortStat>) {
+      return (data as List)
+              .map((e) => deserialize<_i18nwtju.CohortStat>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iwf1mei7.StatBucket>) {
+      return (data as List)
+              .map((e) => deserialize<_iwf1mei7.StatBucket>(e))
               .toList()
           as T;
     }
@@ -1127,6 +1192,10 @@ class Protocol extends _isc.SerializationManager
       _i12nr32a.LeaderboardEntry => 'LeaderboardEntry',
       _i9fi806u.MyProfile => 'MyProfile',
       _ikp908ax.SocialException => 'SocialException',
+      _ik2g3ai8.AppStats => 'AppStats',
+      _i18nwtju.CohortStat => 'CohortStat',
+      _i9qzddn1.DailyStat => 'DailyStat',
+      _iwf1mei7.StatBucket => 'StatBucket',
       _ => null,
     };
   }
@@ -1271,6 +1340,14 @@ class Protocol extends _isc.SerializationManager
         return 'MyProfile';
       case _ikp908ax.SocialException():
         return 'SocialException';
+      case _ik2g3ai8.AppStats():
+        return 'AppStats';
+      case _i18nwtju.CohortStat():
+        return 'CohortStat';
+      case _i9qzddn1.DailyStat():
+        return 'DailyStat';
+      case _iwf1mei7.StatBucket():
+        return 'StatBucket';
     }
     if (data is List<_ihyypura.DuelSummary>) {
       return 'List<DuelSummary>';
@@ -1490,6 +1567,18 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SocialException') {
       return deserialize<_ikp908ax.SocialException>(data['data']);
+    }
+    if (dataClassName == 'AppStats') {
+      return deserialize<_ik2g3ai8.AppStats>(data['data']);
+    }
+    if (dataClassName == 'CohortStat') {
+      return deserialize<_i18nwtju.CohortStat>(data['data']);
+    }
+    if (dataClassName == 'DailyStat') {
+      return deserialize<_i9qzddn1.DailyStat>(data['data']);
+    }
+    if (dataClassName == 'StatBucket') {
+      return deserialize<_iwf1mei7.StatBucket>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

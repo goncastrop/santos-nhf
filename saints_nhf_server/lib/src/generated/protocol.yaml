@@ -42,6 +42,8 @@ adminSaint:
   - revisionSnapshot:
   - restore:
   - uploadIllustration:
+adminStats:
+  - overview:
 adminUsers:
   - listAdmins:
   - grantAdmin:

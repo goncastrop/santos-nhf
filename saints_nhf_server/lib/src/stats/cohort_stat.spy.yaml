@@ -1,0 +1,14 @@
+### Players who signed up in the same week and how many came back.
+###
+### "Back in week 1" is any activity on days 1 to 7 after signing up, and
+### "back later" on days 8 to 30. Only players whose window is already over
+### are measured, so a recent cohort has no figure yet.
+class: CohortStat
+fields:
+  ### Monday of the week, `yyyy-MM-dd`.
+  weekStart: String
+  size: int
+  measured7: int
+  back7: int
+  measured30: int
+  back30: int
