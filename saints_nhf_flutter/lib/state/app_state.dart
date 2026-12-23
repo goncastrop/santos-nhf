@@ -20,6 +20,9 @@ class AppState extends ChangeNotifier {
   List<PatchNoteEntry>? patchNotes;
   List<DuelSummary>? duels;
 
+  /// Physical prizes the player won in the live trivia.
+  MyPrizes? prizes;
+
   /// The kinds of notification the player turned off. Null where the phone
   /// has no notifications (the web) or before it loads.
   PushPreferences? pushPreferences;
@@ -127,6 +130,13 @@ class AppState extends ChangeNotifier {
   CollectedCard? cardFor(int saintId) =>
       overview?.cards.where((c) => c.saint.id == saintId).firstOrNull;
 
+  /// Prizes the player can still claim.
+  List<MyPrize> get prizesToClaim =>
+      prizes?.prizes
+          .where((p) => p.status == LivePrizeStatus.pending && !p.expired)
+          .toList() ??
+      const [];
+
   /// Duels waiting for the player's move.
   int get pendingTurns => duels?.where((d) => d.isMyTurn).length ?? 0;
 
@@ -168,6 +178,7 @@ class AppState extends ChangeNotifier {
         profile = null;
         quiz = null;
         duels = null;
+        prizes = null;
       } else {
         final results = await Future.wait<Object>([
           client.saint.list(),
@@ -207,6 +218,7 @@ class AppState extends ChangeNotifier {
         refreshQuiz(),
         refreshPatchNotes(),
         refreshDuels(),
+        refreshPrizes(),
         refreshPushPreferences(),
       ]);
     } else {
@@ -313,6 +325,18 @@ class AppState extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<void> refreshPrizes() async {
+    try {
+      prizes = await client.livePrize.mine();
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> claimPrize(int prizeId, String email) async {
+    prizes = await client.livePrize.claim(prizeId, email);
+    notifyListeners();
+  }
+
   Future<void> refreshDuels() async {
     try {
       duels = await client.duel.myDuels();
@@ -357,6 +381,7 @@ class AppState extends ChangeNotifier {
     quiz = null;
     patchNotes = null;
     duels = null;
+    prizes = null;
     pushPreferences = null;
     error = null;
     pendingStarterCards = const [];

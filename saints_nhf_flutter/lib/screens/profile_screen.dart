@@ -11,11 +11,13 @@ import '../widgets/common.dart';
 import 'admin/admin_catalog_screen.dart';
 import 'admin/admin_codes_screen.dart';
 import 'admin/admin_live_screen.dart';
+import 'admin/admin_prizes_screen.dart';
 import 'admin/admin_saints_screen.dart';
 import 'admin/admin_stats_screen.dart';
 import 'credits_screen.dart';
 import 'delete_account_screen.dart';
 import 'guide_screen.dart';
+import 'prizes_screen.dart';
 import 'welcome_screen.dart';
 import 'admin/admin_users_screen.dart';
 
@@ -97,6 +99,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             ),
           ),
+          if (state.prizes?.prizes.isNotEmpty ?? false) ...[
+            const SizedBox(height: 24),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.card_giftcard_rounded,
+                  color: Palette.gold,
+                ),
+                title: const Text('Mis premios'),
+                subtitle: Text(
+                  state.prizesToClaim.isEmpty
+                      ? 'Los premios que ganaste en la trivia'
+                      : 'Tenés ${state.prizesToClaim.length} para reclamar',
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => MyPrizesScreen.open(context),
+              ),
+            ),
+          ],
           if (state.signedIn && Notifications.supported) ...[
             const SizedBox(height: 32),
             const Eyebrow('Notificaciones'),
@@ -172,6 +193,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => const AdminLiveScreen(),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.card_giftcard_rounded,
+                      color: Palette.gold,
+                    ),
+                    title: const Text('Premios físicos'),
+                    subtitle: const Text(
+                      'Validar códigos y entregar los premios de la trivia',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const AdminPrizesScreen(),
                       ),
                     ),
                   ),

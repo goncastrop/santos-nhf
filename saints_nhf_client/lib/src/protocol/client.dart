@@ -35,9 +35,13 @@ import 'package:saints_nhf_client/src/protocol/duel/duel_view.dart'
     as _i0xdwvjk;
 import 'package:saints_nhf_client/src/protocol/litany/litany_view.dart'
     as _inkd0p69;
+import 'package:saints_nhf_client/src/protocol/live/admin_prize.dart'
+    as _iweg41r4;
 import 'package:saints_nhf_client/src/protocol/live/live_me.dart' as _iisflcg2;
 import 'package:saints_nhf_client/src/protocol/live/live_view.dart'
     as _i5gbr5f8;
+import 'package:saints_nhf_client/src/protocol/live/my_prizes.dart'
+    as _ince9c5h;
 import 'package:saints_nhf_client/src/protocol/push/push_platform.dart'
     as _iqg6xgr0;
 import 'package:saints_nhf_client/src/protocol/push/push_preferences.dart'
@@ -352,6 +356,46 @@ class EndpointAdminMeeting extends _isc.EndpointRef {
       'otherId': otherId,
     },
   );
+}
+
+/// The physical prizes of the live trivia, for delivering them.
+/// {@category Endpoint}
+class EndpointAdminPrize extends _isc.EndpointRef {
+  EndpointAdminPrize(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'adminPrize';
+
+  _ida.Future<List<_iweg41r4.AdminPrize>> list() =>
+      caller.callServerEndpoint<List<_iweg41r4.AdminPrize>>(
+        'adminPrize',
+        'list',
+        {},
+      );
+
+  /// The prize with [code], for someone who writes to the show with it.
+  /// Null when no prize has that code.
+  _ida.Future<_iweg41r4.AdminPrize?> lookup(String code) =>
+      caller.callServerEndpoint<_iweg41r4.AdminPrize?>(
+        'adminPrize',
+        'lookup',
+        {'code': code},
+      );
+
+  _ida.Future<_iweg41r4.AdminPrize> markDelivered(int prizeId) =>
+      caller.callServerEndpoint<_iweg41r4.AdminPrize>(
+        'adminPrize',
+        'markDelivered',
+        {'prizeId': prizeId},
+      );
+
+  /// Gives an expired, unclaimed prize to the next in the ranking.
+  _ida.Future<_iweg41r4.AdminPrize> passToNext(int prizeId) =>
+      caller.callServerEndpoint<_iweg41r4.AdminPrize>(
+        'adminPrize',
+        'passToNext',
+        {'prizeId': prizeId},
+      );
 }
 
 /// Admin management of the question bank.
@@ -1058,14 +1102,17 @@ class EndpointAdminLive extends _isc.EndpointRef {
   String get name => 'adminLive';
 
   /// Opens the lobby now; the first question opens after [countdownSeconds].
+  /// The [physicalPrizes] best scores also win [physicalPrizeName].
   _ida.Future<_i5gbr5f8.LiveView> announce(
     int saintId,
     List<int> questionIds,
     int countdownSeconds,
     int questionSeconds,
     int fastPrizes,
-    int rafflePrizes,
-  ) => caller.callServerEndpoint<_i5gbr5f8.LiveView>(
+    int rafflePrizes, {
+    int? physicalPrizes,
+    String? physicalPrizeName,
+  }) => caller.callServerEndpoint<_i5gbr5f8.LiveView>(
     'adminLive',
     'announce',
     {
@@ -1075,6 +1122,8 @@ class EndpointAdminLive extends _isc.EndpointRef {
       'questionSeconds': questionSeconds,
       'fastPrizes': fastPrizes,
       'rafflePrizes': rafflePrizes,
+      'physicalPrizes': physicalPrizes,
+      'physicalPrizeName': physicalPrizeName,
     },
   );
 
@@ -1140,6 +1189,35 @@ class EndpointLive extends _isc.EndpointRef {
       'gameId': gameId,
       'questionIndex': questionIndex,
       'chosenIndex': chosenIndex,
+    },
+  );
+}
+
+/// The physical prizes of the live trivia, for the player who won them.
+/// {@category Endpoint}
+class EndpointLivePrize extends _isc.EndpointRef {
+  EndpointLivePrize(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'livePrize';
+
+  _ida.Future<_ince9c5h.MyPrizes> mine() =>
+      caller.callServerEndpoint<_ince9c5h.MyPrizes>(
+        'livePrize',
+        'mine',
+        {},
+      );
+
+  /// Claims the prize, sharing [email] with the team for the delivery.
+  _ida.Future<_ince9c5h.MyPrizes> claim(
+    int prizeId,
+    String email,
+  ) => caller.callServerEndpoint<_ince9c5h.MyPrizes>(
+    'livePrize',
+    'claim',
+    {
+      'prizeId': prizeId,
+      'email': email,
     },
   );
 }
@@ -1386,6 +1464,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAdminMeeting adminMeeting = EndpointAdminMeeting(this);
 
+  late final EndpointAdminPrize adminPrize = EndpointAdminPrize(this);
+
   late final EndpointAdminQuestion adminQuestion = EndpointAdminQuestion(this);
 
   late final EndpointAdminSaint adminSaint = EndpointAdminSaint(this);
@@ -1410,6 +1490,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointLive live = EndpointLive(this);
 
+  late final EndpointLivePrize livePrize = EndpointLivePrize(this);
+
   late final EndpointPush push = EndpointPush(this);
 
   late final EndpointQuiz quiz = EndpointQuiz(this);
@@ -1430,6 +1512,7 @@ class Client extends _isc.ServerpodClientShared {
     'adminCatalog': adminCatalog,
     'adminCodes': adminCodes,
     'adminMeeting': adminMeeting,
+    'adminPrize': adminPrize,
     'adminQuestion': adminQuestion,
     'adminSaint': adminSaint,
     'adminStats': adminStats,
@@ -1442,6 +1525,7 @@ class Client extends _isc.ServerpodClientShared {
     'litany': litany,
     'adminLive': adminLive,
     'live': live,
+    'livePrize': livePrize,
     'push': push,
     'quiz': quiz,
     'saint': saint,

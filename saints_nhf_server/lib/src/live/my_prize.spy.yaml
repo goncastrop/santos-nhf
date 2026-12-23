@@ -1,0 +1,15 @@
+### A physical prize as its winner sees it.
+class: MyPrize
+fields:
+  id: int
+  prizeName: String
+  code: String
+  status: LivePrizeStatus
+  ### The game's saint and when it was played.
+  saintName: String?
+  wonAt: DateTime
+  expiresAt: DateTime
+  ### Pending and past [expiresAt]: it can no longer be claimed.
+  expired: bool
+  ### The email shared when claiming.
+  claimEmail: String?

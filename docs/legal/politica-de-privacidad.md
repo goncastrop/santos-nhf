@@ -42,6 +42,8 @@ No tenemos acceso a tu contraseña de Google ni a nada más de tu cuenta.
   responder, porque de eso dependen los puntos. También guardamos tus rachas, tus récords y
   tus duelos.
 - **Tus amigos,** es decir, las personas que sumaste con su código o que te sumaron con el tuyo.
+- **Tus premios físicos de la trivia,** si ganás uno: el código, si lo reclamaste y si ya se
+  entregó. Si lo reclamás, también el email que elegís compartir para coordinar la entrega.
 - **Qué santos leés.** Qué días abriste la ficha de cada santo y si tocaste el link al programa
   en YouTube. Cuenta una vez por santo y por día, y lo usamos solo para saber qué se lee.
 
@@ -81,7 +83,8 @@ Usamos tus datos para:
 - **Tus amigos** pueden ver tu álbum: qué cartas tenés, pero no sus puntajes, salvo en las
   cartas que ellos también tengan.
 - **Tu email y tu código de amigo** no los ve nadie. Tu código lo compartís vos con quien
-  quieras.
+  quieras. La única excepción: si ganás un premio físico en la trivia y lo reclamás, el equipo
+  del programa ve el email que elegiste para ese reclamo, y lo usa solo para entregártelo.
 
 ## Con quién los compartimos
 

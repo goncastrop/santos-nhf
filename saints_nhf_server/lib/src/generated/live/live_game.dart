@@ -42,6 +42,8 @@ abstract class LiveGame
     int? questionSeconds,
     required this.fastPrizes,
     required this.rafflePrizes,
+    int? physicalPrizes,
+    this.physicalPrizeName,
     this.results,
     required this.createdBy,
     DateTime? createdAt,
@@ -49,6 +51,7 @@ abstract class LiveGame
   }) : phase = phase ?? _i5luu9zi.LivePhase.countdown,
        currentIndex = currentIndex ?? 0,
        questionSeconds = questionSeconds ?? 20,
+       physicalPrizes = physicalPrizes ?? 0,
        createdAt = createdAt ?? DateTime.now();
 
   factory LiveGame({
@@ -64,6 +67,8 @@ abstract class LiveGame
     int? questionSeconds,
     required int fastPrizes,
     required int rafflePrizes,
+    int? physicalPrizes,
+    String? physicalPrizeName,
     _ilkb7raf.LiveResults? results,
     required _is.UuidValue createdBy,
     DateTime? createdAt,
@@ -102,6 +107,8 @@ abstract class LiveGame
       questionSeconds: jsonSerialization['questionSeconds'] as int?,
       fastPrizes: jsonSerialization['fastPrizes'] as int,
       rafflePrizes: jsonSerialization['rafflePrizes'] as int,
+      physicalPrizes: jsonSerialization['physicalPrizes'] as int?,
+      physicalPrizeName: jsonSerialization['physicalPrizeName'] as String?,
       results: jsonSerialization['results'] == null
           ? null
           : _itw3ru38.Protocol().deserialize<_ilkb7raf.LiveResults>(
@@ -153,6 +160,13 @@ abstract class LiveGame
 
   int rafflePrizes;
 
+  /// How many of the best scores also win a physical prize, and what it is.
+  /// Taken from the same ranking as [fastPrizes], so a player can win both.
+  /// See [LivePrize].
+  int physicalPrizes;
+
+  String? physicalPrizeName;
+
   _ilkb7raf.LiveResults? results;
 
   _is.UuidValue createdBy;
@@ -180,6 +194,8 @@ abstract class LiveGame
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
+    int? physicalPrizes,
+    String? physicalPrizeName,
     _ilkb7raf.LiveResults? results = const _UndefinedLiveGame$results(),
     _is.UuidValue? createdBy,
     DateTime? createdAt,
@@ -201,6 +217,8 @@ abstract class LiveGame
       'questionSeconds': questionSeconds,
       'fastPrizes': fastPrizes,
       'rafflePrizes': rafflePrizes,
+      'physicalPrizes': physicalPrizes,
+      if (physicalPrizeName != null) 'physicalPrizeName': physicalPrizeName,
       if (results != null) 'results': results?.toJson(),
       'createdBy': createdBy.toJson(),
       'createdAt': createdAt.toJson(),
@@ -267,6 +285,8 @@ class _LiveGameImpl extends LiveGame {
     int? questionSeconds,
     required int fastPrizes,
     required int rafflePrizes,
+    int? physicalPrizes,
+    String? physicalPrizeName,
     _ilkb7raf.LiveResults? results,
     required _is.UuidValue createdBy,
     DateTime? createdAt,
@@ -284,6 +304,8 @@ class _LiveGameImpl extends LiveGame {
          questionSeconds: questionSeconds,
          fastPrizes: fastPrizes,
          rafflePrizes: rafflePrizes,
+         physicalPrizes: physicalPrizes,
+         physicalPrizeName: physicalPrizeName,
          results: results,
          createdBy: createdBy,
          createdAt: createdAt,
@@ -307,6 +329,8 @@ class _LiveGameImpl extends LiveGame {
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
+    int? physicalPrizes,
+    Object? physicalPrizeName = _Undefined,
     _ilkb7raf.LiveResults? results = const _UndefinedLiveGame$results(),
     _is.UuidValue? createdBy,
     DateTime? createdAt,
@@ -327,6 +351,10 @@ class _LiveGameImpl extends LiveGame {
       questionSeconds: questionSeconds ?? this.questionSeconds,
       fastPrizes: fastPrizes ?? this.fastPrizes,
       rafflePrizes: rafflePrizes ?? this.rafflePrizes,
+      physicalPrizes: physicalPrizes ?? this.physicalPrizes,
+      physicalPrizeName: physicalPrizeName is String?
+          ? physicalPrizeName
+          : this.physicalPrizeName,
       results: results is _is.UndefinedSentinel
           ? this.results?.copyWith()
           : results,
@@ -397,6 +425,17 @@ class LiveGameUpdateTable extends _is.UpdateTable<LiveGameTable> {
     table.rafflePrizes,
     value,
   );
+
+  _is.ColumnValue<int, int> physicalPrizes(int value) => _is.ColumnValue(
+    table.physicalPrizes,
+    value,
+  );
+
+  _is.ColumnValue<String, String> physicalPrizeName(String? value) =>
+      _is.ColumnValue(
+        table.physicalPrizeName,
+        value,
+      );
 
   _is.ColumnValue<_ilkb7raf.LiveResults, _ilkb7raf.LiveResults> results(
     _ilkb7raf.LiveResults? value,
@@ -472,6 +511,15 @@ class LiveGameTable extends _is.Table<int?> {
       'rafflePrizes',
       this,
     );
+    physicalPrizes = _is.ColumnInt(
+      'physicalPrizes',
+      this,
+      hasDefault: true,
+    );
+    physicalPrizeName = _is.ColumnString(
+      'physicalPrizeName',
+      this,
+    );
     results = _is.ColumnSerializable<_ilkb7raf.LiveResults>(
       'results',
       this,
@@ -520,6 +568,13 @@ class LiveGameTable extends _is.Table<int?> {
 
   late final _is.ColumnInt rafflePrizes;
 
+  /// How many of the best scores also win a physical prize, and what it is.
+  /// Taken from the same ranking as [fastPrizes], so a player can win both.
+  /// See [LivePrize].
+  late final _is.ColumnInt physicalPrizes;
+
+  late final _is.ColumnString physicalPrizeName;
+
   late final _is.ColumnSerializable<_ilkb7raf.LiveResults> results;
 
   late final _is.ColumnUuid createdBy;
@@ -554,6 +609,8 @@ class LiveGameTable extends _is.Table<int?> {
     questionSeconds,
     fastPrizes,
     rafflePrizes,
+    physicalPrizes,
+    physicalPrizeName,
     results,
     createdBy,
     createdAt,

@@ -9,6 +9,7 @@ import '../generated/protocol.dart';
 import '../questions/option_order.dart';
 import '../saints/saint_mapper.dart';
 import '../social/profile_service.dart';
+import 'live_prize_service.dart';
 
 /// Rules and state of the live trivia played during the show.
 ///
@@ -67,6 +68,8 @@ class LiveService {
     required int questionSeconds,
     required int fastPrizes,
     required int rafflePrizes,
+    int physicalPrizes = 0,
+    String? physicalPrizeName,
   }) async {
     if (questionIds.isEmpty || questionIds.length > maxQuestions) {
       throw LiveException(
@@ -92,6 +95,10 @@ class LiveService {
     if (fastPrizes < 0 || rafflePrizes < 0) {
       throw LiveException(message: 'Los premios no pueden ser negativos.');
     }
+    final prizeName = LivePrizeService.validate(
+      physicalPrizes,
+      physicalPrizeName,
+    );
     final saint = await Saint.db.findById(session, saintId);
     if (saint == null) throw LiveException(message: 'Santo no encontrado.');
     final questions = await Question.db.find(
@@ -125,6 +132,8 @@ class LiveService {
           questionSeconds: questionSeconds,
           fastPrizes: fastPrizes,
           rafflePrizes: rafflePrizes,
+          physicalPrizes: physicalPrizes,
+          physicalPrizeName: prizeName,
           createdBy: adminId,
         ),
         transaction: tx,
@@ -300,6 +309,9 @@ class LiveService {
         fast: [for (final s in fast) await award(s)],
         raffle: [for (final s in raffle) await award(s)],
       );
+      await LivePrizeService.award(session, game, [
+        for (final s in scorers.take(game.physicalPrizes)) s.authUserId,
+      ], tx);
       await LiveGame.db.updateRow(
         session,
         game.copyWith(
@@ -628,6 +640,23 @@ class LiveService {
     });
   }
 
+  /// Who scored in [gameId], best first: the order the prizes follow.
+  static Future<List<UuidValue>> ranking(
+    Session session,
+    int gameId, {
+    Transaction? transaction,
+  }) async {
+    final answers = await LiveAnswer.db.find(
+      session,
+      where: (t) => t.gameId.equals(gameId),
+      transaction: transaction,
+    );
+    return [
+      for (final s in _standings(answers))
+        if (s.points > 0) s.authUserId,
+    ];
+  }
+
   /// Players ordered by points, and on a tie by the time their right answers
   /// took in total: the faster one goes first.
   static List<_Standing> _standings(Iterable<LiveAnswer> answers) {
@@ -745,6 +774,8 @@ class _Snapshot {
       questionSeconds: game.questionSeconds,
       fastPrizes: game.fastPrizes,
       rafflePrizes: game.rafflePrizes,
+      physicalPrizes: game.physicalPrizes,
+      physicalPrizeName: game.physicalPrizeName,
       question: question == null
           ? null
           : QuizQuestion(
@@ -800,6 +831,14 @@ class _Snapshot {
       rank: rank,
       players: standings.length,
       wonSaintId: won?.saintId,
+      // The ranking at the end is the one the prizes followed.
+      wonPhysicalPrize:
+          game?.phase == LivePhase.finished &&
+              rank != null &&
+              rank <= game!.physicalPrizes &&
+              (standing?.points ?? 0) > 0
+          ? game.physicalPrizeName
+          : null,
     );
   }
 

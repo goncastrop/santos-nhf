@@ -20,6 +20,9 @@ fields:
   questionSeconds: int?
   fastPrizes: int?
   rafflePrizes: int?
+  ### How many of the best scores win the physical prize, and what it is.
+  physicalPrizes: int?
+  physicalPrizeName: String?
   ### Present from the moment the question opens. The options come in the
   ### same order for everyone, so the host can say "the B".
   question: QuizQuestion?

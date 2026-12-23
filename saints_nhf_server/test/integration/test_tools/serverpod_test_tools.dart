@@ -42,9 +42,13 @@ import 'package:saints_nhf_server/src/generated/future_calls_generated_models/li
     as _ilwmnpvz;
 import 'package:saints_nhf_server/src/generated/litany/litany_view.dart'
     as _i5hnua76;
+import 'package:saints_nhf_server/src/generated/live/admin_prize.dart'
+    as _iyl77q1s;
 import 'package:saints_nhf_server/src/generated/live/live_me.dart' as _ismxl8ti;
 import 'package:saints_nhf_server/src/generated/live/live_view.dart'
     as _ixyzc3t9;
+import 'package:saints_nhf_server/src/generated/live/my_prizes.dart'
+    as _iizww8or;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
 import 'package:saints_nhf_server/src/generated/push/push_platform.dart'
     as _iexjxkxi;
@@ -228,6 +232,8 @@ class TestEndpoints {
 
   late final _AdminMeetingEndpoint adminMeeting;
 
+  late final _AdminPrizeEndpoint adminPrize;
+
   late final _AdminQuestionEndpoint adminQuestion;
 
   late final _AdminSaintEndpoint adminSaint;
@@ -251,6 +257,8 @@ class TestEndpoints {
   late final _AdminLiveEndpoint adminLive;
 
   late final _LiveEndpoint live;
+
+  late final _LivePrizeEndpoint livePrize;
 
   late final _PushEndpoint push;
 
@@ -291,6 +299,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     adminMeeting = _AdminMeetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    adminPrize = _AdminPrizeEndpoint(
       endpoints,
       serializationManager,
     );
@@ -339,6 +351,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     live = _LiveEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    livePrize = _LivePrizeEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1180,6 +1196,140 @@ class _AdminMeetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<List<_i6crwlsp.Saint>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AdminPrizeEndpoint {
+  _AdminPrizeEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_iyl77q1s.AdminPrize>> list(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'adminPrize',
+            method: 'list',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'adminPrize',
+          methodName: 'list',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iyl77q1s.AdminPrize>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iyl77q1s.AdminPrize?> lookup(
+    _ist.TestSessionBuilder sessionBuilder,
+    String code,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'adminPrize',
+            method: 'lookup',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'adminPrize',
+          methodName: 'lookup',
+          parameters: _ist.testObjectToJson({'code': code}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iyl77q1s.AdminPrize?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iyl77q1s.AdminPrize> markDelivered(
+    _ist.TestSessionBuilder sessionBuilder,
+    int prizeId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'adminPrize',
+            method: 'markDelivered',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'adminPrize',
+          methodName: 'markDelivered',
+          parameters: _ist.testObjectToJson({'prizeId': prizeId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iyl77q1s.AdminPrize>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iyl77q1s.AdminPrize> passToNext(
+    _ist.TestSessionBuilder sessionBuilder,
+    int prizeId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'adminPrize',
+            method: 'passToNext',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'adminPrize',
+          methodName: 'passToNext',
+          parameters: _ist.testObjectToJson({'prizeId': prizeId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iyl77q1s.AdminPrize>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -2920,8 +3070,10 @@ class _AdminLiveEndpoint {
     int countdownSeconds,
     int questionSeconds,
     int fastPrizes,
-    int rafflePrizes,
-  ) async {
+    int rafflePrizes, {
+    int? physicalPrizes,
+    String? physicalPrizeName,
+  }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
@@ -2940,6 +3092,8 @@ class _AdminLiveEndpoint {
             'questionSeconds': questionSeconds,
             'fastPrizes': fastPrizes,
             'rafflePrizes': rafflePrizes,
+            'physicalPrizes': physicalPrizes,
+            'physicalPrizeName': physicalPrizeName,
           }),
           serializationManager: _serializationManager,
         );
@@ -3120,6 +3274,82 @@ class _LiveEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ismxl8ti.LiveMe>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _LivePrizeEndpoint {
+  _LivePrizeEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iizww8or.MyPrizes> mine(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'livePrize',
+            method: 'mine',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'livePrize',
+          methodName: 'mine',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iizww8or.MyPrizes>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iizww8or.MyPrizes> claim(
+    _ist.TestSessionBuilder sessionBuilder,
+    int prizeId,
+    String email,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'livePrize',
+            method: 'claim',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'livePrize',
+          methodName: 'claim',
+          parameters: _ist.testObjectToJson({
+            'prizeId': prizeId,
+            'email': email,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iizww8or.MyPrizes>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

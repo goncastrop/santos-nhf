@@ -1,6 +1,6 @@
 # Términos y condiciones de Santos NHF
 
-*Última actualización: 7 de octubre de 2026*
+*Última actualización: 21 de diciembre de 2026*
 
 Estos términos son las reglas para usar Santos NHF, la app de la sección "El santo del día"
 del programa *No Hacemos Fotocopias*. La app la ofrece Gonzalo Castro Peña
@@ -30,9 +30,9 @@ falta una cuenta.
 
 ## Las cartas, los puntos y los premios
 
-- **No tienen valor en dinero.** Las cartas, los puntajes, los puntos de los juegos y los
-  premios de la trivia existen solo dentro de la app. No se pueden vender, cambiar por dinero
-  ni transferir a otra cuenta.
+- **No tienen valor en dinero.** Las cartas, los puntajes, los puntos de los juegos y las
+  cartas que se ganan en la trivia existen solo dentro de la app. No se pueden vender, cambiar
+  por dinero ni transferir a otra cuenta.
 - **Los puntajes pueden cambiar.** Los seis puntajes de cada santo son los del programa, y el
   equipo puede corregirlos o ajustarlos. Los cambios se avisan en las notas del parche, en la
   pestaña Hoy.
@@ -44,6 +44,11 @@ falta una cuenta.
   - **Puntos:** dependen de la hora en que la respuesta llega a nuestro servidor, así que una
     conexión lenta puede costar puntos.
   - **Sorteos:** son al azar entre los que sumaron puntos.
+  - **Premios físicos:** algunas partidas tienen además un premio físico para los mejores
+    puntajes, que se anuncia antes de empezar. El ganador recibe un código en la app y tiene 7
+    días para reclamarlo, desde Perfil → Mis premios o escribiendo al programa con el código.
+    Si no lo reclama a tiempo, el equipo puede dárselo al que sigue en el ranking. La entrega
+    se coordina por email.
   - **Fallas:** si una falla técnica afecta una partida, podemos cancelarla o anular sus
     resultados.
 

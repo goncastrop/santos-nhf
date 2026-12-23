@@ -35,6 +35,7 @@ import '../admin/admin_book_endpoint.dart' as _iv0rqla0;
 import '../admin/admin_catalog_endpoint.dart' as _i3lzez2m;
 import '../admin/admin_codes_endpoint.dart' as _ia59h2uj;
 import '../admin/admin_meeting_endpoint.dart' as _iiy7u386;
+import '../admin/admin_prize_endpoint.dart' as _iopa753e;
 import '../admin/admin_question_endpoint.dart' as _i9hrktio;
 import '../admin/admin_saint_endpoint.dart' as _inuxycqi;
 import '../admin/admin_stats_endpoint.dart' as _i44yxkjk;
@@ -47,6 +48,7 @@ import '../duel/duel_endpoint.dart' as _inwr4dl6;
 import '../litany/litany_endpoint.dart' as _ir5yijij;
 import '../live/admin_live_endpoint.dart' as _ida435ef;
 import '../live/live_endpoint.dart' as _i4k4ewet;
+import '../live/live_prize_endpoint.dart' as _iwm8ww10;
 import '../push/push_endpoint.dart' as _ii21ahkp;
 import '../questions/quiz_endpoint.dart' as _i9pu1r99;
 import '../saints/saint_endpoint.dart' as _i0hn8dfu;
@@ -101,6 +103,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'adminMeeting',
+          null,
+        ),
+      'adminPrize': _iopa753e.AdminPrizeEndpoint()
+        ..initialize(
+          server,
+          'adminPrize',
           null,
         ),
       'adminQuestion': _i9hrktio.AdminQuestionEndpoint()
@@ -173,6 +181,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'live',
+          null,
+        ),
+      'livePrize': _iwm8ww10.LivePrizeEndpoint()
+        ..initialize(
+          server,
+          'livePrize',
           null,
         ),
       'push': _ii21ahkp.PushEndpoint()
@@ -696,6 +710,83 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         params['saintId'],
                         params['otherId'],
+                      ),
+        ),
+      },
+    );
+    connectors['adminPrize'] = _is.EndpointConnector(
+      name: 'adminPrize',
+      endpoint: endpoints['adminPrize']!,
+      methodConnectors: {
+        'list': _is.MethodConnector(
+          name: 'list',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['adminPrize'] as _iopa753e.AdminPrizeEndpoint)
+                      .list(session),
+        ),
+        'lookup': _is.MethodConnector(
+          name: 'lookup',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['adminPrize'] as _iopa753e.AdminPrizeEndpoint)
+                      .lookup(
+                        session,
+                        params['code'],
+                      ),
+        ),
+        'markDelivered': _is.MethodConnector(
+          name: 'markDelivered',
+          params: {
+            'prizeId': _is.ParameterDescription(
+              name: 'prizeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['adminPrize'] as _iopa753e.AdminPrizeEndpoint)
+                      .markDelivered(
+                        session,
+                        params['prizeId'],
+                      ),
+        ),
+        'passToNext': _is.MethodConnector(
+          name: 'passToNext',
+          params: {
+            'prizeId': _is.ParameterDescription(
+              name: 'prizeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['adminPrize'] as _iopa753e.AdminPrizeEndpoint)
+                      .passToNext(
+                        session,
+                        params['prizeId'],
                       ),
         ),
       },
@@ -1743,6 +1834,16 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<int>(),
               nullable: false,
             ),
+            'physicalPrizes': _is.ParameterDescription(
+              name: 'physicalPrizes',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'physicalPrizeName': _is.ParameterDescription(
+              name: 'physicalPrizeName',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
           },
           call:
               (
@@ -1757,6 +1858,8 @@ class Endpoints extends _is.EndpointDispatch {
                     params['questionSeconds'],
                     params['fastPrizes'],
                     params['rafflePrizes'],
+                    physicalPrizes: params['physicalPrizes'],
+                    physicalPrizeName: params['physicalPrizeName'],
                   ),
         ),
         'advance': _is.MethodConnector(
@@ -1854,6 +1957,47 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
                 Map<String, Stream> streamParams,
               ) => (endpoints['live'] as _i4k4ewet.LiveEndpoint).watch(session),
+        ),
+      },
+    );
+    connectors['livePrize'] = _is.EndpointConnector(
+      name: 'livePrize',
+      endpoint: endpoints['livePrize']!,
+      methodConnectors: {
+        'mine': _is.MethodConnector(
+          name: 'mine',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['livePrize'] as _iwm8ww10.LivePrizeEndpoint)
+                  .mine(session),
+        ),
+        'claim': _is.MethodConnector(
+          name: 'claim',
+          params: {
+            'prizeId': _is.ParameterDescription(
+              name: 'prizeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'email': _is.ParameterDescription(
+              name: 'email',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['livePrize'] as _iwm8ww10.LivePrizeEndpoint).claim(
+                    session,
+                    params['prizeId'],
+                    params['email'],
+                  ),
         ),
       },
     );

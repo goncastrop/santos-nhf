@@ -11,6 +11,7 @@ import '../../widgets/card_reveal.dart';
 import '../../widgets/common.dart';
 import '../../widgets/quiz_view.dart';
 import '../../widgets/saint_card.dart';
+import '../prizes_screen.dart';
 import '../sign_in_screen.dart';
 import 'live_widgets.dart';
 
@@ -83,6 +84,7 @@ class _Lobby extends StatelessWidget {
     final saint = view.saint;
     final fast = view.fastPrizes ?? 0;
     final raffle = view.rafflePrizes ?? 0;
+    final physical = view.physicalPrizes ?? 0;
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
       children: [
@@ -138,6 +140,15 @@ class _Lobby extends StatelessWidget {
           textAlign: TextAlign.center,
           style: textTheme.bodySmall?.copyWith(color: Palette.parchmentDim),
         ),
+        if (physical > 0 && view.physicalPrizeName != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            '${physical == 1 ? 'El mejor puntaje se lleva' : 'Los $physical mejores puntajes se llevan'} '
+            'además ${view.physicalPrizeName}${physical == 1 ? '' : ' cada uno'}.',
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(color: Palette.goldLight),
+          ),
+        ],
         if (!signedIn) ...[
           const SizedBox(height: 24),
           const SignInToPlay(),
@@ -394,6 +405,27 @@ class _Podium extends StatelessWidget {
               style: textTheme.bodyLarge,
             ),
           ),
+        if (me?.wonPhysicalPrize != null) ...[
+          const SizedBox(height: 20),
+          Card(
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              leading: const Icon(
+                Icons.card_giftcard_rounded,
+                color: Palette.gold,
+              ),
+              title: Text('¡Ganaste ${me!.wonPhysicalPrize}!'),
+              subtitle: const Text(
+                'Reclamalo desde Mis premios, en tu perfil.',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () {
+                AppState.of(context).refreshPrizes();
+                MyPrizesScreen.open(context);
+              },
+            ),
+          ),
+        ],
         const SizedBox(height: 20),
         const Center(child: Ornament()),
         if (view.fastWinners?.isNotEmpty ?? false) ...[

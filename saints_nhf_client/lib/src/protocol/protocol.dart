@@ -19,6 +19,8 @@ import 'package:saints_nhf_client/src/protocol/codes/unlock_code.dart'
     as _ioe1cpkq;
 import 'package:saints_nhf_client/src/protocol/duel/duel_summary.dart'
     as _ihyypura;
+import 'package:saints_nhf_client/src/protocol/live/admin_prize.dart'
+    as _iweg41r4;
 import 'package:saints_nhf_client/src/protocol/questions/question.dart'
     as _i4pwanzb;
 import 'package:saints_nhf_client/src/protocol/saints/patch_note_entry.dart'
@@ -65,12 +67,16 @@ import 'duel/duel_view.dart' as _inhuti79;
 import 'litany/litany_exception.dart' as _ihfep1t2;
 import 'litany/litany_run.dart' as _i0tq7vpz;
 import 'litany/litany_view.dart' as _iyteid9u;
+import 'live/admin_prize.dart' as _i7wdkpm9;
 import 'live/live_exception.dart' as _iv5amj9z;
 import 'live/live_me.dart' as _i0jiuvf7;
 import 'live/live_phase.dart' as _itq2os4y;
+import 'live/live_prize_status.dart' as _idk5z319;
 import 'live/live_rank_entry.dart' as _ij4wbs4b;
 import 'live/live_view.dart' as _iiwgvz3h;
 import 'live/live_winner_view.dart' as _i0z8s1jl;
+import 'live/my_prize.dart' as _i2yj1bgo;
+import 'live/my_prizes.dart' as _iwhggbfc;
 import 'meetings/saint_meeting.dart' as _idj7zim5;
 import 'push/push_device.dart' as _ip4fw7b0;
 import 'push/push_exception.dart' as _ivukvjjp;
@@ -137,12 +143,16 @@ export 'duel/duel_view.dart';
 export 'litany/litany_exception.dart';
 export 'litany/litany_run.dart';
 export 'litany/litany_view.dart';
+export 'live/admin_prize.dart';
 export 'live/live_exception.dart';
 export 'live/live_me.dart';
 export 'live/live_phase.dart';
+export 'live/live_prize_status.dart';
 export 'live/live_rank_entry.dart';
 export 'live/live_view.dart';
 export 'live/live_winner_view.dart';
+export 'live/my_prize.dart';
+export 'live/my_prizes.dart';
 export 'meetings/saint_meeting.dart';
 export 'push/push_device.dart';
 export 'push/push_exception.dart';
@@ -224,12 +234,16 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ihfep1t2.LitanyException>,
           _isc.getType<_i0tq7vpz.LitanyRun>,
           _isc.getType<_iyteid9u.LitanyView>,
+          _isc.getType<_i7wdkpm9.AdminPrize>,
           _isc.getType<_iv5amj9z.LiveException>,
           _isc.getType<_i0jiuvf7.LiveMe>,
           _isc.getType<_itq2os4y.LivePhase>,
+          _isc.getType<_idk5z319.LivePrizeStatus>,
           _isc.getType<_ij4wbs4b.LiveRankEntry>,
           _isc.getType<_iiwgvz3h.LiveView>,
           _isc.getType<_i0z8s1jl.LiveWinnerView>,
+          _isc.getType<_i2yj1bgo.MyPrize>,
+          _isc.getType<_iwhggbfc.MyPrizes>,
           _isc.getType<_idj7zim5.SaintMeeting>,
           _isc.getType<_ip4fw7b0.PushDevice>,
           _isc.getType<_ivukvjjp.PushException>,
@@ -296,12 +310,16 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ihfep1t2.LitanyException?>,
           _isc.getType<_i0tq7vpz.LitanyRun?>,
           _isc.getType<_iyteid9u.LitanyView?>,
+          _isc.getType<_i7wdkpm9.AdminPrize?>,
           _isc.getType<_iv5amj9z.LiveException?>,
           _isc.getType<_i0jiuvf7.LiveMe?>,
           _isc.getType<_itq2os4y.LivePhase?>,
+          _isc.getType<_idk5z319.LivePrizeStatus?>,
           _isc.getType<_ij4wbs4b.LiveRankEntry?>,
           _isc.getType<_iiwgvz3h.LiveView?>,
           _isc.getType<_i0z8s1jl.LiveWinnerView?>,
+          _isc.getType<_i2yj1bgo.MyPrize?>,
+          _isc.getType<_iwhggbfc.MyPrizes?>,
           _isc.getType<_idj7zim5.SaintMeeting?>,
           _isc.getType<_ip4fw7b0.PushDevice?>,
           _isc.getType<_ivukvjjp.PushException?>,
@@ -352,6 +370,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ij4wbs4b.LiveRankEntry>?>,
           _isc.getType<List<_i0z8s1jl.LiveWinnerView>>,
           _isc.getType<List<_i0z8s1jl.LiveWinnerView>?>,
+          _isc.getType<List<_i2yj1bgo.MyPrize>>,
           _isc.getType<List<_i1mhooeb.ScoreChange>>,
           _isc.getType<List<_i85g2sm6.SaintTitle>>,
           _isc.getType<List<_i85g2sm6.SaintTitle>?>,
@@ -366,6 +385,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<int>>,
           _isc.getType<List<_ioe1cpkq.UnlockCode>>,
           _isc.getType<List<_i3ylg3gz.Saint>>,
+          _isc.getType<List<_iweg41r4.AdminPrize>>,
           _isc.getType<List<_i4pwanzb.Question>>,
           _isc.getType<List<_i97ohlx9.SaintRevision>>,
           _isc.getType<List<_iru27t36.AdminUser>>,
@@ -409,12 +429,16 @@ class Protocol extends _isc.SerializationManager
           'LitanyException',
           'LitanyRun',
           'LitanyView',
+          'AdminPrize',
           'LiveException',
           'LiveMe',
           'LivePhase',
+          'LivePrizeStatus',
           'LiveRankEntry',
           'LiveView',
           'LiveWinnerView',
+          'MyPrize',
+          'MyPrizes',
           'SaintMeeting',
           'PushDevice',
           'PushException',
@@ -569,6 +593,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _iyteid9u.LitanyView) {
       return _iyteid9u.LitanyView.fromJson(data) as T;
     }
+    if (t == _i7wdkpm9.AdminPrize) {
+      return _i7wdkpm9.AdminPrize.fromJson(data) as T;
+    }
     if (t == _iv5amj9z.LiveException) {
       return _iv5amj9z.LiveException.fromJson(data) as T;
     }
@@ -578,6 +605,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _itq2os4y.LivePhase) {
       return _itq2os4y.LivePhase.fromJson(data) as T;
     }
+    if (t == _idk5z319.LivePrizeStatus) {
+      return _idk5z319.LivePrizeStatus.fromJson(data) as T;
+    }
     if (t == _ij4wbs4b.LiveRankEntry) {
       return _ij4wbs4b.LiveRankEntry.fromJson(data) as T;
     }
@@ -586,6 +616,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _i0z8s1jl.LiveWinnerView) {
       return _i0z8s1jl.LiveWinnerView.fromJson(data) as T;
+    }
+    if (t == _i2yj1bgo.MyPrize) {
+      return _i2yj1bgo.MyPrize.fromJson(data) as T;
+    }
+    if (t == _iwhggbfc.MyPrizes) {
+      return _iwhggbfc.MyPrizes.fromJson(data) as T;
     }
     if (t == _idj7zim5.SaintMeeting) {
       return _idj7zim5.SaintMeeting.fromJson(data) as T;
@@ -803,6 +839,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_iyteid9u.LitanyView?>()) {
       return (data != null ? _iyteid9u.LitanyView.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_i7wdkpm9.AdminPrize?>()) {
+      return (data != null ? _i7wdkpm9.AdminPrize.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_iv5amj9z.LiveException?>()) {
       return (data != null ? _iv5amj9z.LiveException.fromJson(data) : null)
           as T;
@@ -812,6 +851,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_itq2os4y.LivePhase?>()) {
       return (data != null ? _itq2os4y.LivePhase.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_idk5z319.LivePrizeStatus?>()) {
+      return (data != null ? _idk5z319.LivePrizeStatus.fromJson(data) : null)
+          as T;
     }
     if (t == _isc.getType<_ij4wbs4b.LiveRankEntry?>()) {
       return (data != null ? _ij4wbs4b.LiveRankEntry.fromJson(data) : null)
@@ -823,6 +866,12 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_i0z8s1jl.LiveWinnerView?>()) {
       return (data != null ? _i0z8s1jl.LiveWinnerView.fromJson(data) : null)
           as T;
+    }
+    if (t == _isc.getType<_i2yj1bgo.MyPrize?>()) {
+      return (data != null ? _i2yj1bgo.MyPrize.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iwhggbfc.MyPrizes?>()) {
+      return (data != null ? _iwhggbfc.MyPrizes.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_idj7zim5.SaintMeeting?>()) {
       return (data != null ? _idj7zim5.SaintMeeting.fromJson(data) : null) as T;
@@ -1027,6 +1076,12 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
+    if (t == List<_i2yj1bgo.MyPrize>) {
+      return (data as List)
+              .map((e) => deserialize<_i2yj1bgo.MyPrize>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i1mhooeb.ScoreChange>) {
       return (data as List)
               .map((e) => deserialize<_i1mhooeb.ScoreChange>(e))
@@ -1109,6 +1164,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == List<_i3ylg3gz.Saint>) {
       return (data as List).map((e) => deserialize<_i3ylg3gz.Saint>(e)).toList()
+          as T;
+    }
+    if (t == List<_iweg41r4.AdminPrize>) {
+      return (data as List)
+              .map((e) => deserialize<_iweg41r4.AdminPrize>(e))
+              .toList()
           as T;
     }
     if (t == List<_i4pwanzb.Question>) {
@@ -1198,12 +1259,16 @@ class Protocol extends _isc.SerializationManager
       _ihfep1t2.LitanyException => 'LitanyException',
       _i0tq7vpz.LitanyRun => 'LitanyRun',
       _iyteid9u.LitanyView => 'LitanyView',
+      _i7wdkpm9.AdminPrize => 'AdminPrize',
       _iv5amj9z.LiveException => 'LiveException',
       _i0jiuvf7.LiveMe => 'LiveMe',
       _itq2os4y.LivePhase => 'LivePhase',
+      _idk5z319.LivePrizeStatus => 'LivePrizeStatus',
       _ij4wbs4b.LiveRankEntry => 'LiveRankEntry',
       _iiwgvz3h.LiveView => 'LiveView',
       _i0z8s1jl.LiveWinnerView => 'LiveWinnerView',
+      _i2yj1bgo.MyPrize => 'MyPrize',
+      _iwhggbfc.MyPrizes => 'MyPrizes',
       _idj7zim5.SaintMeeting => 'SaintMeeting',
       _ip4fw7b0.PushDevice => 'PushDevice',
       _ivukvjjp.PushException => 'PushException',
@@ -1314,18 +1379,26 @@ class Protocol extends _isc.SerializationManager
         return 'LitanyRun';
       case _iyteid9u.LitanyView():
         return 'LitanyView';
+      case _i7wdkpm9.AdminPrize():
+        return 'AdminPrize';
       case _iv5amj9z.LiveException():
         return 'LiveException';
       case _i0jiuvf7.LiveMe():
         return 'LiveMe';
       case _itq2os4y.LivePhase():
         return 'LivePhase';
+      case _idk5z319.LivePrizeStatus():
+        return 'LivePrizeStatus';
       case _ij4wbs4b.LiveRankEntry():
         return 'LiveRankEntry';
       case _iiwgvz3h.LiveView():
         return 'LiveView';
       case _i0z8s1jl.LiveWinnerView():
         return 'LiveWinnerView';
+      case _i2yj1bgo.MyPrize():
+        return 'MyPrize';
+      case _iwhggbfc.MyPrizes():
+        return 'MyPrizes';
       case _idj7zim5.SaintMeeting():
         return 'SaintMeeting';
       case _ip4fw7b0.PushDevice():
@@ -1513,6 +1586,9 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'LitanyView') {
       return deserialize<_iyteid9u.LitanyView>(data['data']);
     }
+    if (dataClassName == 'AdminPrize') {
+      return deserialize<_i7wdkpm9.AdminPrize>(data['data']);
+    }
     if (dataClassName == 'LiveException') {
       return deserialize<_iv5amj9z.LiveException>(data['data']);
     }
@@ -1522,6 +1598,9 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'LivePhase') {
       return deserialize<_itq2os4y.LivePhase>(data['data']);
     }
+    if (dataClassName == 'LivePrizeStatus') {
+      return deserialize<_idk5z319.LivePrizeStatus>(data['data']);
+    }
     if (dataClassName == 'LiveRankEntry') {
       return deserialize<_ij4wbs4b.LiveRankEntry>(data['data']);
     }
@@ -1530,6 +1609,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'LiveWinnerView') {
       return deserialize<_i0z8s1jl.LiveWinnerView>(data['data']);
+    }
+    if (dataClassName == 'MyPrize') {
+      return deserialize<_i2yj1bgo.MyPrize>(data['data']);
+    }
+    if (dataClassName == 'MyPrizes') {
+      return deserialize<_iwhggbfc.MyPrizes>(data['data']);
     }
     if (dataClassName == 'SaintMeeting') {
       return deserialize<_idj7zim5.SaintMeeting>(data['data']);

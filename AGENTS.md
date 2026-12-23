@@ -60,6 +60,17 @@ Build for multiple users, use Serverpod's built-in authentication, which is alre
   `live.watch` manda la vista entera en cada cambio. Las vistas salen de una sola foto en
   memoria por cambio y los avisos van por `session.messages` con alcance local: anda porque
   producción es un solo servidor; con dos haría falta Redis. Reglas en `ROADMAP.md`.
+- `live/live_prize_service.dart`: los premios físicos de la trivia (`LivePrize` en la tabla
+  `live_prize`, `LivePrizeEndpoint` para el ganador y `AdminPrizeEndpoint`). Cada partida puede
+  tener `physicalPrizes` para los mejores puntajes, del mismo ranking que las cartas (el primero
+  puede llevarse las dos cosas). Al terminar, cada ganador recibe un código `NHF-XXXXXX` y
+  `claimWindow` (7 días) para reclamarlo en Mis premios, donde elige compartir un email: es el
+  único lugar donde un admin ve un email de jugador, y solo después del reclamo. Quien escribe
+  al programa con el código se valida en el panel (`lookup` acepta el código escrito de
+  cualquier forma). Vencido sin reclamar, el admin lo pasa al siguiente del ranking que no haya
+  tenido premio en esa partida (`passToNext`, con código y plazo nuevos). Borrar la cuenta borra
+  sus premios. Los 7 días también están escritos en la ayuda, los términos y el formulario de
+  la trivia: si cambia el plazo, cambian esos textos.
 - `duel/duel_events.dart`: cada jugada avisa por el canal del duelo y por el de cada jugador,
   y los streams `duel.watch` y `duel.watchMine` mandan el tablero y la lista actualizados.
   Los tests de streams que reaccionan a otra llamada en curso van en un grupo con

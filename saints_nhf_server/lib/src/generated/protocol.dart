@@ -19,6 +19,8 @@ import 'package:saints_nhf_server/src/generated/codes/unlock_code.dart'
     as _igemr9nl;
 import 'package:saints_nhf_server/src/generated/duel/duel_summary.dart'
     as _i55m6l7d;
+import 'package:saints_nhf_server/src/generated/live/admin_prize.dart'
+    as _iyl77q1s;
 import 'package:saints_nhf_server/src/generated/questions/question.dart'
     as _i00r6ooi;
 import 'package:saints_nhf_server/src/generated/saints/patch_note_entry.dart'
@@ -71,17 +73,22 @@ import 'future_calls_generated_models/live_future_call_open_question_model.dart'
 import 'litany/litany_exception.dart' as _ihfep1t2;
 import 'litany/litany_run.dart' as _i0tq7vpz;
 import 'litany/litany_view.dart' as _iyteid9u;
+import 'live/admin_prize.dart' as _i7wdkpm9;
 import 'live/live_answer.dart' as _is6i5ayg;
 import 'live/live_exception.dart' as _iv5amj9z;
 import 'live/live_game.dart' as _idyo08hd;
 import 'live/live_me.dart' as _i0jiuvf7;
 import 'live/live_phase.dart' as _itq2os4y;
+import 'live/live_prize.dart' as _iv8cznwq;
+import 'live/live_prize_status.dart' as _idk5z319;
 import 'live/live_rank_entry.dart' as _ij4wbs4b;
 import 'live/live_results.dart' as _i3ku2kox;
 import 'live/live_signal.dart' as _inzp8g3i;
 import 'live/live_view.dart' as _iiwgvz3h;
 import 'live/live_winner.dart' as _ijb4qkzu;
 import 'live/live_winner_view.dart' as _i0z8s1jl;
+import 'live/my_prize.dart' as _i2yj1bgo;
+import 'live/my_prizes.dart' as _iwhggbfc;
 import 'meetings/saint_meeting.dart' as _idj7zim5;
 import 'push/push_device.dart' as _ip4fw7b0;
 import 'push/push_exception.dart' as _ivukvjjp;
@@ -149,17 +156,22 @@ export 'duel/duel_view.dart';
 export 'litany/litany_exception.dart';
 export 'litany/litany_run.dart';
 export 'litany/litany_view.dart';
+export 'live/admin_prize.dart';
 export 'live/live_answer.dart';
 export 'live/live_exception.dart';
 export 'live/live_game.dart';
 export 'live/live_me.dart';
 export 'live/live_phase.dart';
+export 'live/live_prize.dart';
+export 'live/live_prize_status.dart';
 export 'live/live_rank_entry.dart';
 export 'live/live_results.dart';
 export 'live/live_signal.dart';
 export 'live/live_view.dart';
 export 'live/live_winner.dart';
 export 'live/live_winner_view.dart';
+export 'live/my_prize.dart';
+export 'live/my_prizes.dart';
 export 'meetings/saint_meeting.dart';
 export 'push/push_device.dart';
 export 'push/push_exception.dart';
@@ -243,17 +255,22 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ihfep1t2.LitanyException>,
           _is.getType<_i0tq7vpz.LitanyRun>,
           _is.getType<_iyteid9u.LitanyView>,
+          _is.getType<_i7wdkpm9.AdminPrize>,
           _is.getType<_is6i5ayg.LiveAnswer>,
           _is.getType<_iv5amj9z.LiveException>,
           _is.getType<_idyo08hd.LiveGame>,
           _is.getType<_i0jiuvf7.LiveMe>,
           _is.getType<_itq2os4y.LivePhase>,
+          _is.getType<_iv8cznwq.LivePrize>,
+          _is.getType<_idk5z319.LivePrizeStatus>,
           _is.getType<_ij4wbs4b.LiveRankEntry>,
           _is.getType<_i3ku2kox.LiveResults>,
           _is.getType<_inzp8g3i.LiveSignal>,
           _is.getType<_iiwgvz3h.LiveView>,
           _is.getType<_ijb4qkzu.LiveWinner>,
           _is.getType<_i0z8s1jl.LiveWinnerView>,
+          _is.getType<_i2yj1bgo.MyPrize>,
+          _is.getType<_iwhggbfc.MyPrizes>,
           _is.getType<_idj7zim5.SaintMeeting>,
           _is.getType<_ip4fw7b0.PushDevice>,
           _is.getType<_ivukvjjp.PushException>,
@@ -323,17 +340,22 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ihfep1t2.LitanyException?>,
           _is.getType<_i0tq7vpz.LitanyRun?>,
           _is.getType<_iyteid9u.LitanyView?>,
+          _is.getType<_i7wdkpm9.AdminPrize?>,
           _is.getType<_is6i5ayg.LiveAnswer?>,
           _is.getType<_iv5amj9z.LiveException?>,
           _is.getType<_idyo08hd.LiveGame?>,
           _is.getType<_i0jiuvf7.LiveMe?>,
           _is.getType<_itq2os4y.LivePhase?>,
+          _is.getType<_iv8cznwq.LivePrize?>,
+          _is.getType<_idk5z319.LivePrizeStatus?>,
           _is.getType<_ij4wbs4b.LiveRankEntry?>,
           _is.getType<_i3ku2kox.LiveResults?>,
           _is.getType<_inzp8g3i.LiveSignal?>,
           _is.getType<_iiwgvz3h.LiveView?>,
           _is.getType<_ijb4qkzu.LiveWinner?>,
           _is.getType<_i0z8s1jl.LiveWinnerView?>,
+          _is.getType<_i2yj1bgo.MyPrize?>,
+          _is.getType<_iwhggbfc.MyPrizes?>,
           _is.getType<_idj7zim5.SaintMeeting?>,
           _is.getType<_ip4fw7b0.PushDevice?>,
           _is.getType<_ivukvjjp.PushException?>,
@@ -385,6 +407,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_ij4wbs4b.LiveRankEntry>?>,
           _is.getType<List<_i0z8s1jl.LiveWinnerView>>,
           _is.getType<List<_i0z8s1jl.LiveWinnerView>?>,
+          _is.getType<List<_i2yj1bgo.MyPrize>>,
           _is.getType<List<_i1mhooeb.ScoreChange>>,
           _is.getType<List<_i85g2sm6.SaintTitle>>,
           _is.getType<List<_i85g2sm6.SaintTitle>?>,
@@ -399,6 +422,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<int>>,
           _is.getType<List<_igemr9nl.UnlockCode>>,
           _is.getType<List<_i6crwlsp.Saint>>,
+          _is.getType<List<_iyl77q1s.AdminPrize>>,
           _is.getType<List<_i00r6ooi.Question>>,
           _is.getType<List<_i6idv2va.SaintRevision>>,
           _is.getType<List<_ixvhhjbu.AdminUser>>,
@@ -446,17 +470,22 @@ class Protocol extends _is.DatabaseSerializationManager
           'LitanyException',
           'LitanyRun',
           'LitanyView',
+          'AdminPrize',
           'LiveAnswer',
           'LiveException',
           'LiveGame',
           'LiveMe',
           'LivePhase',
+          'LivePrize',
+          'LivePrizeStatus',
           'LiveRankEntry',
           'LiveResults',
           'LiveSignal',
           'LiveView',
           'LiveWinner',
           'LiveWinnerView',
+          'MyPrize',
+          'MyPrizes',
           'SaintMeeting',
           'PushDevice',
           'PushException',
@@ -1233,6 +1262,19 @@ class Protocol extends _is.DatabaseSerializationManager
           dartType: 'int',
         ),
         _isp.ColumnDefinition(
+          name: 'physicalPrizes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'physicalPrizeName',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
           name: 'results',
           columnType: _isp.ColumnType.json,
           isNullable: true,
@@ -1278,6 +1320,130 @@ class Protocol extends _is.DatabaseSerializationManager
             _isp.IndexElementDefinition(
               type: _isp.IndexElementDefinitionType.column,
               definition: 'phase',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'live_prize',
+      dartName: 'LivePrize',
+      schema: 'public',
+      module: 'saints_nhf',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gameId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'authUserId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'rank',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'prizeName',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'code',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:LivePrizeStatus',
+          columnDefault: '\'pending\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'claimEmail',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'claimedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'deliveredAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'live_prize_fk_0',
+          columns: ['gameId'],
+          referenceTable: 'live_game',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'live_prize_code_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'code',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'live_prize_user_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'authUserId',
             ),
           ],
           type: 'btree',
@@ -2717,6 +2883,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iyteid9u.LitanyView) {
       return _iyteid9u.LitanyView.fromJson(data) as T;
     }
+    if (t == _i7wdkpm9.AdminPrize) {
+      return _i7wdkpm9.AdminPrize.fromJson(data) as T;
+    }
     if (t == _is6i5ayg.LiveAnswer) {
       return _is6i5ayg.LiveAnswer.fromJson(data) as T;
     }
@@ -2731,6 +2900,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _itq2os4y.LivePhase) {
       return _itq2os4y.LivePhase.fromJson(data) as T;
+    }
+    if (t == _iv8cznwq.LivePrize) {
+      return _iv8cznwq.LivePrize.fromJson(data) as T;
+    }
+    if (t == _idk5z319.LivePrizeStatus) {
+      return _idk5z319.LivePrizeStatus.fromJson(data) as T;
     }
     if (t == _ij4wbs4b.LiveRankEntry) {
       return _ij4wbs4b.LiveRankEntry.fromJson(data) as T;
@@ -2749,6 +2924,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _i0z8s1jl.LiveWinnerView) {
       return _i0z8s1jl.LiveWinnerView.fromJson(data) as T;
+    }
+    if (t == _i2yj1bgo.MyPrize) {
+      return _i2yj1bgo.MyPrize.fromJson(data) as T;
+    }
+    if (t == _iwhggbfc.MyPrizes) {
+      return _iwhggbfc.MyPrizes.fromJson(data) as T;
     }
     if (t == _idj7zim5.SaintMeeting) {
       return _idj7zim5.SaintMeeting.fromJson(data) as T;
@@ -2981,6 +3162,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_iyteid9u.LitanyView?>()) {
       return (data != null ? _iyteid9u.LitanyView.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_i7wdkpm9.AdminPrize?>()) {
+      return (data != null ? _i7wdkpm9.AdminPrize.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_is6i5ayg.LiveAnswer?>()) {
       return (data != null ? _is6i5ayg.LiveAnswer.fromJson(data) : null) as T;
     }
@@ -2996,6 +3180,13 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_itq2os4y.LivePhase?>()) {
       return (data != null ? _itq2os4y.LivePhase.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iv8cznwq.LivePrize?>()) {
+      return (data != null ? _iv8cznwq.LivePrize.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_idk5z319.LivePrizeStatus?>()) {
+      return (data != null ? _idk5z319.LivePrizeStatus.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_ij4wbs4b.LiveRankEntry?>()) {
       return (data != null ? _ij4wbs4b.LiveRankEntry.fromJson(data) : null)
@@ -3016,6 +3207,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_i0z8s1jl.LiveWinnerView?>()) {
       return (data != null ? _i0z8s1jl.LiveWinnerView.fromJson(data) : null)
           as T;
+    }
+    if (t == _is.getType<_i2yj1bgo.MyPrize?>()) {
+      return (data != null ? _i2yj1bgo.MyPrize.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iwhggbfc.MyPrizes?>()) {
+      return (data != null ? _iwhggbfc.MyPrizes.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_idj7zim5.SaintMeeting?>()) {
       return (data != null ? _idj7zim5.SaintMeeting.fromJson(data) : null) as T;
@@ -3226,6 +3423,12 @@ class Protocol extends _is.DatabaseSerializationManager
               : null)
           as T;
     }
+    if (t == List<_i2yj1bgo.MyPrize>) {
+      return (data as List)
+              .map((e) => deserialize<_i2yj1bgo.MyPrize>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i1mhooeb.ScoreChange>) {
       return (data as List)
               .map((e) => deserialize<_i1mhooeb.ScoreChange>(e))
@@ -3308,6 +3511,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == List<_i6crwlsp.Saint>) {
       return (data as List).map((e) => deserialize<_i6crwlsp.Saint>(e)).toList()
+          as T;
+    }
+    if (t == List<_iyl77q1s.AdminPrize>) {
+      return (data as List)
+              .map((e) => deserialize<_iyl77q1s.AdminPrize>(e))
+              .toList()
           as T;
     }
     if (t == List<_i00r6ooi.Question>) {
@@ -3402,17 +3611,22 @@ class Protocol extends _is.DatabaseSerializationManager
       _ihfep1t2.LitanyException => 'LitanyException',
       _i0tq7vpz.LitanyRun => 'LitanyRun',
       _iyteid9u.LitanyView => 'LitanyView',
+      _i7wdkpm9.AdminPrize => 'AdminPrize',
       _is6i5ayg.LiveAnswer => 'LiveAnswer',
       _iv5amj9z.LiveException => 'LiveException',
       _idyo08hd.LiveGame => 'LiveGame',
       _i0jiuvf7.LiveMe => 'LiveMe',
       _itq2os4y.LivePhase => 'LivePhase',
+      _iv8cznwq.LivePrize => 'LivePrize',
+      _idk5z319.LivePrizeStatus => 'LivePrizeStatus',
       _ij4wbs4b.LiveRankEntry => 'LiveRankEntry',
       _i3ku2kox.LiveResults => 'LiveResults',
       _inzp8g3i.LiveSignal => 'LiveSignal',
       _iiwgvz3h.LiveView => 'LiveView',
       _ijb4qkzu.LiveWinner => 'LiveWinner',
       _i0z8s1jl.LiveWinnerView => 'LiveWinnerView',
+      _i2yj1bgo.MyPrize => 'MyPrize',
+      _iwhggbfc.MyPrizes => 'MyPrizes',
       _idj7zim5.SaintMeeting => 'SaintMeeting',
       _ip4fw7b0.PushDevice => 'PushDevice',
       _ivukvjjp.PushException => 'PushException',
@@ -3529,6 +3743,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'LitanyRun';
       case _iyteid9u.LitanyView():
         return 'LitanyView';
+      case _i7wdkpm9.AdminPrize():
+        return 'AdminPrize';
       case _is6i5ayg.LiveAnswer():
         return 'LiveAnswer';
       case _iv5amj9z.LiveException():
@@ -3539,6 +3755,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'LiveMe';
       case _itq2os4y.LivePhase():
         return 'LivePhase';
+      case _iv8cznwq.LivePrize():
+        return 'LivePrize';
+      case _idk5z319.LivePrizeStatus():
+        return 'LivePrizeStatus';
       case _ij4wbs4b.LiveRankEntry():
         return 'LiveRankEntry';
       case _i3ku2kox.LiveResults():
@@ -3551,6 +3771,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'LiveWinner';
       case _i0z8s1jl.LiveWinnerView():
         return 'LiveWinnerView';
+      case _i2yj1bgo.MyPrize():
+        return 'MyPrize';
+      case _iwhggbfc.MyPrizes():
+        return 'MyPrizes';
       case _idj7zim5.SaintMeeting():
         return 'SaintMeeting';
       case _ip4fw7b0.PushDevice():
@@ -3755,6 +3979,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'LitanyView') {
       return deserialize<_iyteid9u.LitanyView>(data['data']);
     }
+    if (dataClassName == 'AdminPrize') {
+      return deserialize<_i7wdkpm9.AdminPrize>(data['data']);
+    }
     if (dataClassName == 'LiveAnswer') {
       return deserialize<_is6i5ayg.LiveAnswer>(data['data']);
     }
@@ -3769,6 +3996,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'LivePhase') {
       return deserialize<_itq2os4y.LivePhase>(data['data']);
+    }
+    if (dataClassName == 'LivePrize') {
+      return deserialize<_iv8cznwq.LivePrize>(data['data']);
+    }
+    if (dataClassName == 'LivePrizeStatus') {
+      return deserialize<_idk5z319.LivePrizeStatus>(data['data']);
     }
     if (dataClassName == 'LiveRankEntry') {
       return deserialize<_ij4wbs4b.LiveRankEntry>(data['data']);
@@ -3787,6 +4020,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'LiveWinnerView') {
       return deserialize<_i0z8s1jl.LiveWinnerView>(data['data']);
+    }
+    if (dataClassName == 'MyPrize') {
+      return deserialize<_i2yj1bgo.MyPrize>(data['data']);
+    }
+    if (dataClassName == 'MyPrizes') {
+      return deserialize<_iwhggbfc.MyPrizes>(data['data']);
     }
     if (dataClassName == 'SaintMeeting') {
       return deserialize<_idj7zim5.SaintMeeting>(data['data']);
@@ -3968,6 +4207,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _is6i5ayg.LiveAnswer.t;
       case _idyo08hd.LiveGame:
         return _idyo08hd.LiveGame.t;
+      case _iv8cznwq.LivePrize:
+        return _iv8cznwq.LivePrize.t;
       case _idj7zim5.SaintMeeting:
         return _idj7zim5.SaintMeeting.t;
       case _ip4fw7b0.PushDevice:

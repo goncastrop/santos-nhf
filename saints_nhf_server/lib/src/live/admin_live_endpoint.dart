@@ -14,6 +14,7 @@ class AdminLiveEndpoint extends Endpoint {
   Set<Scope> get requiredScopes => {AppScope.admin};
 
   /// Opens the lobby now; the first question opens after [countdownSeconds].
+  /// The [physicalPrizes] best scores also win [physicalPrizeName].
   Future<LiveView> announce(
     Session session,
     int saintId,
@@ -21,8 +22,10 @@ class AdminLiveEndpoint extends Endpoint {
     int countdownSeconds,
     int questionSeconds,
     int fastPrizes,
-    int rafflePrizes,
-  ) async {
+    int rafflePrizes, {
+    int? physicalPrizes,
+    String? physicalPrizeName,
+  }) async {
     final adminId = session.authenticated!.authUserId;
     await LiveService.announce(
       session,
@@ -33,6 +36,8 @@ class AdminLiveEndpoint extends Endpoint {
       questionSeconds: questionSeconds,
       fastPrizes: fastPrizes,
       rafflePrizes: rafflePrizes,
+      physicalPrizes: physicalPrizes ?? 0,
+      physicalPrizeName: physicalPrizeName,
     );
     return LiveService.view(session, adminId);
   }

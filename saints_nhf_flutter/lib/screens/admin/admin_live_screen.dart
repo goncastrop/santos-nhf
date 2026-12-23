@@ -231,6 +231,15 @@ class _SetupState extends State<_Setup> {
   int _seconds = 20;
   int _fast = 3;
   int _raffle = 2;
+  int _physical = 0;
+  final _prizeName = TextEditingController();
+
+  @override
+  void dispose() {
+    _prizeName.dispose();
+    super.dispose();
+  }
+
   bool _busy = false;
 
   @override
@@ -297,6 +306,8 @@ class _SetupState extends State<_Setup> {
         _seconds,
         _fast,
         _raffle,
+        physicalPrizes: _physical,
+        physicalPrizeName: _physical == 0 ? null : _prizeName.text,
       );
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(e), error: true);
@@ -412,9 +423,34 @@ class _SetupState extends State<_Setup> {
           value: _raffle,
           onChanged: (v) => setState(() => _raffle = v),
         ),
+        _Counter(
+          label: 'Premios físicos a los mejores puntajes',
+          value: _physical,
+          onChanged: (v) => setState(() => _physical = v),
+        ),
+        if (_physical > 0) ...[
+          const SizedBox(height: 4),
+          TextField(
+            controller: _prizeName,
+            maxLength: 80,
+            decoration: const InputDecoration(
+              labelText: '¿Qué premio es?',
+              hintText: 'Un libro de San Agustín',
+              helperText:
+                  'Salen del mismo ranking que las cartas: el primero puede '
+                  'llevarse las dos cosas. Tienen 7 días para reclamarlo.',
+              helperMaxLines: 3,
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
         const SizedBox(height: 24),
         FilledButton.icon(
-          onPressed: _busy || _saint == null || _picked.isEmpty
+          onPressed:
+              _busy ||
+                  _saint == null ||
+                  _picked.isEmpty ||
+                  (_physical > 0 && _prizeName.text.trim().isEmpty)
               ? null
               : _announce,
           icon: const Icon(Icons.podcasts_rounded),

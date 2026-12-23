@@ -1,0 +1,6 @@
+### The viewer's physical prizes, newest first, and the email to offer when
+### claiming one.
+class: MyPrizes
+fields:
+  prizes: List<MyPrize>
+  accountEmail: String?

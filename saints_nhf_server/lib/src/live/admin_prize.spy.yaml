@@ -1,0 +1,22 @@
+### A physical prize as the admin panel shows it.
+class: AdminPrize
+fields:
+  id: int
+  gameId: int
+  saintName: String?
+  wonAt: DateTime
+  prizeName: String
+  rank: int
+  ### The winner's public name.
+  winnerName: String
+  code: String
+  status: LivePrizeStatus
+  expiresAt: DateTime
+  expired: bool
+  ### Only once the winner claimed it.
+  claimEmail: String?
+  claimedAt: DateTime?
+  deliveredAt: DateTime?
+  ### For an expired one: who would get it next, and their place.
+  nextName: String?
+  nextRank: int?

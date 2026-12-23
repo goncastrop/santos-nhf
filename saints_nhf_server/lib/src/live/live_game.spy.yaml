@@ -26,6 +26,11 @@ fields:
   questionSeconds: int, default=20
   fastPrizes: int
   rafflePrizes: int
+  ### How many of the best scores also win a physical prize, and what it is.
+  ### Taken from the same ranking as [fastPrizes], so a player can win both.
+  ### See [LivePrize].
+  physicalPrizes: int, default=0
+  physicalPrizeName: String?
   results: LiveResults?
   createdBy: UuidValue
   createdAt: DateTime, default=now

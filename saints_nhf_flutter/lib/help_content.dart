@@ -172,7 +172,10 @@ const helpChapters = <HelpChapter>[
           'sobre el santo del día y te aparece un aviso arriba en la app. '
           'Acertar vale entre 500 y 1000 puntos, más cuanto más rápido. Los '
           'mejores puntajes y algunos sorteados entre los que sumaron se '
-          'llevan la carta del santo, o una que les falte si ya la tenían.',
+          'llevan la carta del santo, o una que les falte si ya la tenían. '
+          'Algunas partidas tienen además un premio físico para los mejores '
+          'puntajes: te llega un código y tenés 7 días para reclamarlo desde '
+          'Perfil → Mis premios.',
     ],
   ),
   HelpChapter(

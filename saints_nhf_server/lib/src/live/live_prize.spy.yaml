@@ -1,0 +1,29 @@
+### A physical prize of a live trivia game, won by one of the best scores.
+###
+### The winner gets [code] in the app and has [LivePrizeService.claimWindow]
+### to claim it, sharing an email for the delivery if they want. The email is
+### stored only when they claim, and only the admins see it. Someone who
+### writes to the show instead can give the code, and an admin checks it.
+class: LivePrize
+serverOnly: true
+table: live_prize
+fields:
+  game: LiveGame?, relation(onDelete=Cascade)
+  authUserId: UuidValue
+  ### Position in the final ranking.
+  rank: int
+  prizeName: String
+  ### `NHF-` and six letters or digits, without the ones that look alike.
+  code: String
+  status: LivePrizeStatus, default=pending
+  expiresAt: DateTime
+  claimEmail: String?
+  claimedAt: DateTime?
+  deliveredAt: DateTime?
+  createdAt: DateTime, default=now
+indexes:
+  live_prize_code_idx:
+    fields: code
+    unique: true
+  live_prize_user_idx:
+    fields: authUserId

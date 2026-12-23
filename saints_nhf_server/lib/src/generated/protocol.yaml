@@ -27,6 +27,11 @@ adminMeeting:
   - listFor:
   - add:
   - remove:
+adminPrize:
+  - list:
+  - lookup:
+  - markDelivered:
+  - passToNext:
 adminQuestion:
   - listFor:
   - counts:
@@ -95,6 +100,9 @@ live:
   - state:
   - watch:
   - answer:
+livePrize:
+  - mine:
+  - claim:
 push:
   - registerDevice:
   - unregisterDevice:

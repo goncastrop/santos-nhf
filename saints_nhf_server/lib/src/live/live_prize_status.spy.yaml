@@ -1,0 +1,11 @@
+### Where a physical prize of the live trivia stands.
+enum: LivePrizeStatus
+values:
+  ### Won and waiting for the winner to claim it.
+  - pending
+  ### The winner shared an email so the team can arrange the delivery.
+  - claimed
+  ### The team handed it over.
+  - delivered
+  ### Not claimed in time; the admin passed it to the next in the ranking.
+  - forfeited

@@ -29,8 +29,29 @@ class _SantosAppState extends State<SantosApp> {
   final _state = AppState();
   final _live = LiveState();
 
+  /// The game whose physical prize was already fetched.
+  int? _prizeGameId;
+
+  @override
+  void initState() {
+    super.initState();
+    _live.addListener(_onLiveChanged);
+  }
+
+  /// A physical prize just won: fetches it, so Hoy and Perfil offer to claim
+  /// it without waiting for a reload.
+  void _onLiveChanged() {
+    final view = _live.view;
+    if (view?.me?.wonPhysicalPrize == null || view!.gameId == _prizeGameId) {
+      return;
+    }
+    _prizeGameId = view.gameId;
+    unawaited(_state.refreshPrizes());
+  }
+
   @override
   void dispose() {
+    _live.removeListener(_onLiveChanged);
     _state.dispose();
     _live.dispose();
     super.dispose();

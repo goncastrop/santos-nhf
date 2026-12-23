@@ -24,6 +24,7 @@ abstract class LiveMe
     this.rank,
     required this.players,
     this.wonSaintId,
+    this.wonPhysicalPrize,
   });
 
   factory LiveMe({
@@ -35,6 +36,7 @@ abstract class LiveMe
     int? rank,
     required int players,
     int? wonSaintId,
+    String? wonPhysicalPrize,
   }) = _LiveMeImpl;
 
   factory LiveMe.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -49,6 +51,7 @@ abstract class LiveMe
       rank: jsonSerialization['rank'] as int?,
       players: jsonSerialization['players'] as int,
       wonSaintId: jsonSerialization['wonSaintId'] as int?,
+      wonPhysicalPrize: jsonSerialization['wonPhysicalPrize'] as String?,
     );
   }
 
@@ -73,6 +76,10 @@ abstract class LiveMe
   /// At the end: the card this viewer won, if any.
   int? wonSaintId;
 
+  /// At the end: the physical prize this viewer won, if any. They claim it
+  /// from their profile.
+  String? wonPhysicalPrize;
+
   /// Returns a shallow copy of this [LiveMe]
   /// with some or all fields replaced by the given arguments.
   @_is.useResult
@@ -85,6 +92,7 @@ abstract class LiveMe
     int? rank,
     int? players,
     int? wonSaintId,
+    String? wonPhysicalPrize,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -98,6 +106,7 @@ abstract class LiveMe
       if (rank != null) 'rank': rank,
       'players': players,
       if (wonSaintId != null) 'wonSaintId': wonSaintId,
+      if (wonPhysicalPrize != null) 'wonPhysicalPrize': wonPhysicalPrize,
     };
   }
 
@@ -113,6 +122,7 @@ abstract class LiveMe
       if (rank != null) 'rank': rank,
       'players': players,
       if (wonSaintId != null) 'wonSaintId': wonSaintId,
+      if (wonPhysicalPrize != null) 'wonPhysicalPrize': wonPhysicalPrize,
     };
   }
 
@@ -134,6 +144,7 @@ class _LiveMeImpl extends LiveMe {
     int? rank,
     required int players,
     int? wonSaintId,
+    String? wonPhysicalPrize,
   }) : super._(
          answered: answered,
          chosenIndex: chosenIndex,
@@ -143,6 +154,7 @@ class _LiveMeImpl extends LiveMe {
          rank: rank,
          players: players,
          wonSaintId: wonSaintId,
+         wonPhysicalPrize: wonPhysicalPrize,
        );
 
   /// Returns a shallow copy of this [LiveMe]
@@ -158,6 +170,7 @@ class _LiveMeImpl extends LiveMe {
     Object? rank = _Undefined,
     int? players,
     Object? wonSaintId = _Undefined,
+    Object? wonPhysicalPrize = _Undefined,
   }) {
     return LiveMe(
       answered: answered ?? this.answered,
@@ -168,6 +181,9 @@ class _LiveMeImpl extends LiveMe {
       rank: rank is int? ? rank : this.rank,
       players: players ?? this.players,
       wonSaintId: wonSaintId is int? ? wonSaintId : this.wonSaintId,
+      wonPhysicalPrize: wonPhysicalPrize is String?
+          ? wonPhysicalPrize
+          : this.wonPhysicalPrize,
     );
   }
 }

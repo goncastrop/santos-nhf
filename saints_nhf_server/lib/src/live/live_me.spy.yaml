@@ -14,3 +14,6 @@ fields:
   players: int
   ### At the end: the card this viewer won, if any.
   wonSaintId: int?
+  ### At the end: the physical prize this viewer won, if any. They claim it
+  ### from their profile.
+  wonPhysicalPrize: String?

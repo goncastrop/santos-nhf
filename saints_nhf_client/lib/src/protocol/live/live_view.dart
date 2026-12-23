@@ -35,6 +35,8 @@ abstract class LiveView
     this.questionSeconds,
     this.fastPrizes,
     this.rafflePrizes,
+    this.physicalPrizes,
+    this.physicalPrizeName,
     this.question,
     this.closesAt,
     this.answeredCount,
@@ -59,6 +61,8 @@ abstract class LiveView
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
+    int? physicalPrizes,
+    String? physicalPrizeName,
     _i2z4qq3v.QuizQuestion? question,
     DateTime? closesAt,
     int? answeredCount,
@@ -100,6 +104,8 @@ abstract class LiveView
       questionSeconds: jsonSerialization['questionSeconds'] as int?,
       fastPrizes: jsonSerialization['fastPrizes'] as int?,
       rafflePrizes: jsonSerialization['rafflePrizes'] as int?,
+      physicalPrizes: jsonSerialization['physicalPrizes'] as int?,
+      physicalPrizeName: jsonSerialization['physicalPrizeName'] as String?,
       question: jsonSerialization['question'] == null
           ? null
           : _ipd1p8hh.Protocol().deserialize<_i2z4qq3v.QuizQuestion>(
@@ -168,6 +174,11 @@ abstract class LiveView
 
   int? rafflePrizes;
 
+  /// How many of the best scores win the physical prize, and what it is.
+  int? physicalPrizes;
+
+  String? physicalPrizeName;
+
   /// Present from the moment the question opens. The options come in the
   /// same order for everyone, so the host can say "the B".
   _i2z4qq3v.QuizQuestion? question;
@@ -212,6 +223,8 @@ abstract class LiveView
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
+    int? physicalPrizes,
+    String? physicalPrizeName,
     _i2z4qq3v.QuizQuestion? question = const _UndefinedLiveView$question(),
     DateTime? closesAt = const _isc.$UndefinedDateTime(),
     int? answeredCount,
@@ -241,6 +254,8 @@ abstract class LiveView
       if (questionSeconds != null) 'questionSeconds': questionSeconds,
       if (fastPrizes != null) 'fastPrizes': fastPrizes,
       if (rafflePrizes != null) 'rafflePrizes': rafflePrizes,
+      if (physicalPrizes != null) 'physicalPrizes': physicalPrizes,
+      if (physicalPrizeName != null) 'physicalPrizeName': physicalPrizeName,
       if (question != null) 'question': question?.toJson(),
       if (closesAt != null) 'closesAt': closesAt?.toJson(),
       if (answeredCount != null) 'answeredCount': answeredCount,
@@ -272,6 +287,8 @@ abstract class LiveView
       if (questionSeconds != null) 'questionSeconds': questionSeconds,
       if (fastPrizes != null) 'fastPrizes': fastPrizes,
       if (rafflePrizes != null) 'rafflePrizes': rafflePrizes,
+      if (physicalPrizes != null) 'physicalPrizes': physicalPrizes,
+      if (physicalPrizeName != null) 'physicalPrizeName': physicalPrizeName,
       if (question != null) 'question': question?.toJsonForProtocol(),
       if (closesAt != null) 'closesAt': closesAt?.toJson(),
       if (answeredCount != null) 'answeredCount': answeredCount,
@@ -330,6 +347,8 @@ class _LiveViewImpl extends LiveView {
     int? questionSeconds,
     int? fastPrizes,
     int? rafflePrizes,
+    int? physicalPrizes,
+    String? physicalPrizeName,
     _i2z4qq3v.QuizQuestion? question,
     DateTime? closesAt,
     int? answeredCount,
@@ -352,6 +371,8 @@ class _LiveViewImpl extends LiveView {
          questionSeconds: questionSeconds,
          fastPrizes: fastPrizes,
          rafflePrizes: rafflePrizes,
+         physicalPrizes: physicalPrizes,
+         physicalPrizeName: physicalPrizeName,
          question: question,
          closesAt: closesAt,
          answeredCount: answeredCount,
@@ -380,6 +401,8 @@ class _LiveViewImpl extends LiveView {
     Object? questionSeconds = _Undefined,
     Object? fastPrizes = _Undefined,
     Object? rafflePrizes = _Undefined,
+    Object? physicalPrizes = _Undefined,
+    Object? physicalPrizeName = _Undefined,
     _i2z4qq3v.QuizQuestion? question = const _UndefinedLiveView$question(),
     DateTime? closesAt = const _isc.$UndefinedDateTime(),
     Object? answeredCount = _Undefined,
@@ -414,6 +437,12 @@ class _LiveViewImpl extends LiveView {
           : this.questionSeconds,
       fastPrizes: fastPrizes is int? ? fastPrizes : this.fastPrizes,
       rafflePrizes: rafflePrizes is int? ? rafflePrizes : this.rafflePrizes,
+      physicalPrizes: physicalPrizes is int?
+          ? physicalPrizes
+          : this.physicalPrizes,
+      physicalPrizeName: physicalPrizeName is String?
+          ? physicalPrizeName
+          : this.physicalPrizeName,
       question: question is _isc.UndefinedSentinel
           ? this.question?.copyWith()
           : question,

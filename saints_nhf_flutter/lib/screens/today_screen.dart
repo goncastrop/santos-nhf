@@ -17,6 +17,7 @@ import '../widgets/holiness_card.dart';
 import '../widgets/patch_notes.dart';
 import '../widgets/saint_card.dart';
 import '../widgets/share_card.dart';
+import 'prizes_screen.dart';
 import 'saint_detail_screen.dart';
 
 /// The daily card: claim it, see it, and glance at the collection.
@@ -193,6 +194,10 @@ class _TodayScreenState extends State<TodayScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
         children: [
+          if (state.prizesToClaim.isNotEmpty) ...[
+            PrizeBanner(prizes: state.prizesToClaim),
+            const SizedBox(height: 16),
+          ],
           Center(child: Text(todayLong(), style: textTheme.bodyMedium)),
           const SizedBox(height: 6),
           if (saintsOfToday.isNotEmpty) ...[
