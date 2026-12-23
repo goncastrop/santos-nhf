@@ -14,6 +14,7 @@ import 'package:saints_nhf_client/src/protocol/protocol.dart' as _ipd1p8hh;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import '../stats/cohort_stat.dart' as _i5op7geg;
 import '../stats/daily_stat.dart' as _iclnemex;
+import '../stats/saint_reads.dart' as _icqax35r;
 import '../stats/stat_bucket.dart' as _ikewdxdf;
 
 /// Snapshot of how the app is being used, for the admin metrics screen.
@@ -21,8 +22,8 @@ import '../stats/stat_bucket.dart' as _ikewdxdf;
 /// Nothing here is stored: it is computed from the tables the game already
 /// writes. A player counts as active on a day when they left any trace that
 /// day: a card, a question seen (daily question, duel, Litany), a Litany run,
-/// a duel started, a live trivia answer or a redeemed code. Days are calendar
-/// days in Argentina.
+/// a duel started, a live trivia answer, a redeemed code or a saint page read.
+/// Days are calendar days in Argentina.
 abstract class AppStats
     implements _isc.SerializableModel, _isc.ProtocolSerialization {
   AppStats._({
@@ -41,6 +42,9 @@ abstract class AppStats
     required this.publishedSaints,
     required this.albumsComplete,
     required this.cardBuckets,
+    required this.views30d,
+    required this.youtube30d,
+    required this.topSaints,
     required this.quizAnswered,
     required this.quizCorrect,
     required this.liveStreaks,
@@ -79,6 +83,9 @@ abstract class AppStats
     required int publishedSaints,
     required int albumsComplete,
     required List<_ikewdxdf.StatBucket> cardBuckets,
+    required int views30d,
+    required int youtube30d,
+    required List<_icqax35r.SaintReads> topSaints,
     required int quizAnswered,
     required int quizCorrect,
     required int liveStreaks,
@@ -125,6 +132,11 @@ abstract class AppStats
       albumsComplete: jsonSerialization['albumsComplete'] as int,
       cardBuckets: _ipd1p8hh.Protocol().deserialize<List<_ikewdxdf.StatBucket>>(
         jsonSerialization['cardBuckets'],
+      ),
+      views30d: jsonSerialization['views30d'] as int,
+      youtube30d: jsonSerialization['youtube30d'] as int,
+      topSaints: _ipd1p8hh.Protocol().deserialize<List<_icqax35r.SaintReads>>(
+        jsonSerialization['topSaints'],
       ),
       quizAnswered: jsonSerialization['quizAnswered'] as int,
       quizCorrect: jsonSerialization['quizCorrect'] as int,
@@ -184,6 +196,15 @@ abstract class AppStats
 
   /// Players by number of cards, in ranges.
   List<_ikewdxdf.StatBucket> cardBuckets;
+
+  /// Saint pages read and YouTube taps in the last 30 days (see
+  /// [SaintEvent] for what counts once).
+  int views30d;
+
+  int youtube30d;
+
+  /// Most read saints in the last 30 days.
+  List<_icqax35r.SaintReads> topSaints;
 
   int quizAnswered;
 
@@ -249,6 +270,9 @@ abstract class AppStats
     int? publishedSaints,
     int? albumsComplete,
     List<_ikewdxdf.StatBucket>? cardBuckets,
+    int? views30d,
+    int? youtube30d,
+    List<_icqax35r.SaintReads>? topSaints,
     int? quizAnswered,
     int? quizCorrect,
     int? liveStreaks,
@@ -289,6 +313,9 @@ abstract class AppStats
       'publishedSaints': publishedSaints,
       'albumsComplete': albumsComplete,
       'cardBuckets': cardBuckets.toJson(valueToJson: (v) => v.toJson()),
+      'views30d': views30d,
+      'youtube30d': youtube30d,
+      'topSaints': topSaints.toJson(valueToJson: (v) => v.toJson()),
       'quizAnswered': quizAnswered,
       'quizCorrect': quizCorrect,
       'liveStreaks': liveStreaks,
@@ -333,6 +360,9 @@ abstract class AppStats
       'cardBuckets': cardBuckets.toJson(
         valueToJson: (v) => v.toJsonForProtocol(),
       ),
+      'views30d': views30d,
+      'youtube30d': youtube30d,
+      'topSaints': topSaints.toJson(valueToJson: (v) => v.toJsonForProtocol()),
       'quizAnswered': quizAnswered,
       'quizCorrect': quizCorrect,
       'liveStreaks': liveStreaks,
@@ -379,6 +409,9 @@ class _AppStatsImpl extends AppStats {
     required int publishedSaints,
     required int albumsComplete,
     required List<_ikewdxdf.StatBucket> cardBuckets,
+    required int views30d,
+    required int youtube30d,
+    required List<_icqax35r.SaintReads> topSaints,
     required int quizAnswered,
     required int quizCorrect,
     required int liveStreaks,
@@ -415,6 +448,9 @@ class _AppStatsImpl extends AppStats {
          publishedSaints: publishedSaints,
          albumsComplete: albumsComplete,
          cardBuckets: cardBuckets,
+         views30d: views30d,
+         youtube30d: youtube30d,
+         topSaints: topSaints,
          quizAnswered: quizAnswered,
          quizCorrect: quizCorrect,
          liveStreaks: liveStreaks,
@@ -457,6 +493,9 @@ class _AppStatsImpl extends AppStats {
     int? publishedSaints,
     int? albumsComplete,
     List<_ikewdxdf.StatBucket>? cardBuckets,
+    int? views30d,
+    int? youtube30d,
+    List<_icqax35r.SaintReads>? topSaints,
     int? quizAnswered,
     int? quizCorrect,
     int? liveStreaks,
@@ -495,6 +534,10 @@ class _AppStatsImpl extends AppStats {
       albumsComplete: albumsComplete ?? this.albumsComplete,
       cardBuckets:
           cardBuckets ?? this.cardBuckets.map((e0) => e0.copyWith()).toList(),
+      views30d: views30d ?? this.views30d,
+      youtube30d: youtube30d ?? this.youtube30d,
+      topSaints:
+          topSaints ?? this.topSaints.map((e0) => e0.copyWith()).toList(),
       quizAnswered: quizAnswered ?? this.quizAnswered,
       quizCorrect: quizCorrect ?? this.quizCorrect,
       liveStreaks: liveStreaks ?? this.liveStreaks,

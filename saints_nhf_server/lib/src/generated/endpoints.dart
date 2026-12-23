@@ -2014,6 +2014,25 @@ class Endpoints extends _is.EndpointDispatch {
                 params['saintId'],
               ),
         ),
+        'trackYoutube': _is.MethodConnector(
+          name: 'trackYoutube',
+          params: {
+            'saintId': _is.ParameterDescription(
+              name: 'saintId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['saint'] as _i0hn8dfu.SaintEndpoint).trackYoutube(
+                    session,
+                    params['saintId'],
+                  ),
+        ),
         'recentChanges': _is.MethodConnector(
           name: 'recentChanges',
           params: {},

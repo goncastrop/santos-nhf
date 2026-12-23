@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../client.dart';
 import '../credits.dart';
 import '../theme.dart';
 
@@ -180,6 +181,14 @@ Future<void> openLink(BuildContext context, String url, {String? what}) async {
     'en el navegador.',
     error: true,
   );
+}
+
+/// Opens the saint's moment in the show on YouTube, and tells the server
+/// about the tap for the admin metrics without waiting for it: a lost count
+/// must never hold back the link.
+Future<void> openShowLink(BuildContext context, int saintId, String url) {
+  client.saint.trackYoutube(saintId).ignore();
+  return openLink(context, url, what: 'YouTube');
 }
 
 void showMessage(BuildContext context, String message, {bool error = false}) {

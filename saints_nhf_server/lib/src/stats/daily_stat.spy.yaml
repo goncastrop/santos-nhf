@@ -9,3 +9,5 @@ fields:
   duels: int
   litanyRuns: int
   liveAnswers: int
+  views: int
+  youtube: int

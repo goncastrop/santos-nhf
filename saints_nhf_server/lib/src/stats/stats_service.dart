@@ -16,6 +16,9 @@ class StatsService {
   /// Weekly cohorts in [AppStats.cohorts].
   static const cohortWeeks = 8;
 
+  /// Saints in [AppStats.topSaints].
+  static const topSaintsCount = 10;
+
   /// An unfinished duel without a move for this long counts as stale.
   static const staleDuelAfter = Duration(days: 7);
 
@@ -39,6 +42,9 @@ class StatsService {
     SELECT "authUserId", ${_day('"createdAt"')} FROM unlock_redemption
     UNION ALL
     SELECT "authUserId", ${_day('"createdAt"')} FROM player_profile
+      WHERE "authUserId" IS NOT NULL
+    UNION ALL
+    SELECT "authUserId", day::date FROM saint_event
       WHERE "authUserId" IS NOT NULL
   ''';
 
@@ -118,6 +124,14 @@ class StatsService {
     final duelsByDay = await countByDay('duel', 'createdAt');
     final litanyByDay = await countByDay('litany_run', 'startedAt');
     final liveByDay = await countByDay('live_answer', 'answeredAt');
+    // Saint events keep their Argentina day already.
+    Future<Map<String, int>> eventsByDay(SaintEventKind kind) => perDay('''
+      SELECT day, COUNT(*)::int FROM saint_event
+      WHERE kind = '${kind.name}' AND day::date BETWEEN $from AND $t
+      GROUP BY day
+    ''');
+    final viewsByDay = await eventsByDay(SaintEventKind.view);
+    final youtubeByDay = await eventsByDay(SaintEventKind.youtube);
     final days = <DailyStat>[
       for (var i = seriesDays - 1; i >= 0; i--)
         () {
@@ -130,6 +144,8 @@ class StatsService {
             duels: duelsByDay[key] ?? 0,
             litanyRuns: litanyByDay[key] ?? 0,
             liveAnswers: liveByDay[key] ?? 0,
+            views: viewsByDay[key] ?? 0,
+            youtube: youtubeByDay[key] ?? 0,
           );
         }(),
     ];
@@ -208,6 +224,26 @@ class StatsService {
       '''))
         n(r[0]),
     ];
+    // Most read saints in the series window.
+    final topSaints = [
+      for (final r in await q('''
+        SELECT s.id, s.name,
+          COUNT(*) FILTER (WHERE e.kind = 'view')::int AS v,
+          COUNT(*) FILTER (WHERE e.kind = 'youtube')::int AS y
+        FROM saint_event e JOIN saint s ON s.id = e."saintId"
+        WHERE e.day::date BETWEEN $from AND $t
+        GROUP BY s.id, s.name
+        ORDER BY v DESC, y DESC, s.name
+        LIMIT $topSaintsCount
+      '''))
+        SaintReads(
+          saintId: n(r[0]),
+          name: r[1].toString(),
+          views: n(r[2]),
+          youtube: n(r[3]),
+        ),
+    ];
+
     final social = (await q('''
       SELECT (SELECT COUNT(*) FROM friendship)::int,
         (SELECT COUNT(DISTINCT x) FROM (
@@ -235,6 +271,9 @@ class StatsService {
       publishedSaints: published,
       albumsComplete: complete,
       cardBuckets: cardBuckets(cardCounts, published),
+      views30d: days.fold(0, (a, d) => a + d.views),
+      youtube30d: days.fold(0, (a, d) => a + d.youtube),
+      topSaints: topSaints,
       quizAnswered: n(players[4]),
       quizCorrect: n(players[5]),
       liveStreaks: n(players[6]),

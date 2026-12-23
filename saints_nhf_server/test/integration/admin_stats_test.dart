@@ -1,4 +1,5 @@
 import 'package:saints_nhf_server/src/generated/protocol.dart';
+import 'package:saints_nhf_server/src/account/account_service.dart';
 import 'package:saints_nhf_server/src/stats/stats_service.dart';
 import 'package:serverpod/serverpod.dart';
 import 'package:serverpod_auth_idp_server/core.dart';
@@ -130,6 +131,82 @@ void main() {
       final admin = await signedInUser(sessionBuilder, scopes: {Scope.admin});
       final stats = await endpoints.adminStats.overview(admin);
       expect(stats.totalPlayers, 2);
+    });
+  });
+
+  withServerpod('Given a published saint with a YouTube link', (
+    sessionBuilder,
+    endpoints,
+  ) {
+    final session = sessionBuilder.build();
+    late Saint saint;
+    final anonymous = sessionBuilder.copyWith(
+      authentication: AuthenticationOverride.unauthenticated(),
+    );
+
+    setUp(() async {
+      saint = await Saint.db.insertRow(
+        session,
+        Saint(
+          name: 'Santo leído',
+          slug: 'santo-leido',
+          bio: 'Bio',
+          status: SaintStatus.published,
+          youtubeUrl: 'https://youtube.com/watch?v=x',
+        ),
+      );
+    });
+
+    test('when a player opens the page twice the same day then it counts '
+        'once, and every anonymous read counts', () async {
+      final reader = await signedInUser(sessionBuilder);
+      await endpoints.saint.detail(reader, saint.id!);
+      await endpoints.saint.detail(reader, saint.id!);
+      await endpoints.saint.detail(anonymous, saint.id!);
+      await endpoints.saint.detail(anonymous, saint.id!);
+      await endpoints.saint.trackYoutube(reader, saint.id!);
+      await endpoints.saint.trackYoutube(anonymous, saint.id!);
+
+      final stats = await StatsService.compute(session);
+      expect(stats.days.last.views, 3);
+      expect(stats.days.last.youtube, 2);
+      expect(stats.views30d, 3);
+      expect(stats.topSaints.single.name, 'Santo leído');
+      expect(stats.topSaints.single.views, 3);
+      expect(stats.topSaints.single.youtube, 2);
+      // Reading counts as being active.
+      expect(stats.activeToday, 1);
+    });
+
+    test('when an admin opens the page then it is not counted', () async {
+      final admin = await signedInUser(sessionBuilder, scopes: {Scope.admin});
+      await endpoints.saint.detail(admin, saint.id!);
+      await endpoints.saint.trackYoutube(admin, saint.id!);
+
+      expect(await SaintEvent.db.count(session), 0);
+    });
+
+    test('when the YouTube tap names a saint that does not exist then '
+        'nothing breaks and nothing is counted', () async {
+      await endpoints.saint.trackYoutube(anonymous, saint.id! + 999);
+
+      expect(await SaintEvent.db.count(session), 0);
+    });
+
+    test('when the player deletes the account then their reads go with it, '
+        'and anonymous ones stay', () async {
+      final reader = await signedInUser(sessionBuilder);
+      await endpoints.saint.detail(reader, saint.id!);
+      await endpoints.saint.detail(anonymous, saint.id!);
+
+      await AccountService.delete(
+        session,
+        reader.build().authenticated!.authUserId,
+        confirmation: AccountService.confirmationWord,
+      );
+
+      final left = await SaintEvent.db.find(session);
+      expect(left.single.authUserId, isNull);
     });
   });
 }

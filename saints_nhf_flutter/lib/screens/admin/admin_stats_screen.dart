@@ -87,8 +87,8 @@ class _StatsBody extends StatelessWidget {
         Text(
           'Calculado a las $time con lo que guarda el juego. Alguien está '
           'activo un día si ese día recibió una carta, vio una pregunta, '
-          'jugó un duelo o La Letanía, respondió en la trivia o canjeó un '
-          'código. Los días son de Argentina.',
+          'jugó un duelo o La Letanía, respondió en la trivia, canjeó un '
+          'código o leyó una ficha. Los días son de Argentina.',
           style: textTheme.bodySmall?.copyWith(color: Palette.parchmentDim),
         ),
         const SizedBox(height: 24),
@@ -134,6 +134,28 @@ class _StatsBody extends StatelessWidget {
               '${s.albumsComplete} con el álbum completo de '
               '${s.publishedSaints} santos',
         ),
+        const SizedBox(height: 32),
+        const Eyebrow('Lecturas'),
+        const SizedBox(height: 8),
+        Text(
+          'Fichas abiertas y clics a YouTube en los últimos 30 días. Con '
+          'cuenta, cada jugador suma una vez por santo y por día; sin cuenta '
+          'suma cada visita. Los admins no cuentan.',
+          style: textTheme.bodySmall?.copyWith(color: Palette.parchmentDim),
+        ),
+        const SizedBox(height: 12),
+        _TileGrid(
+          tiles: [
+            _Tile('Fichas leídas', s.views30d),
+            _Tile(
+              'Clics a YouTube',
+              s.youtube30d,
+              note: _percent(s.youtube30d, s.views30d),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        _TopSaints(saints: s.topSaints),
         const SizedBox(height: 32),
         const Eyebrow('Juegos'),
         const SizedBox(height: 12),
@@ -289,7 +311,9 @@ enum _Series {
   dailyCards('Cartas del día'),
   duels('Duelos'),
   litany('Letanía'),
-  live('Trivia');
+  live('Trivia'),
+  views('Fichas leídas'),
+  youtube('Clics a YouTube');
 
   const _Series(this.label);
 
@@ -302,7 +326,40 @@ enum _Series {
     _Series.duels => d.duels,
     _Series.litany => d.litanyRuns,
     _Series.live => d.liveAnswers,
+    _Series.views => d.views,
+    _Series.youtube => d.youtube,
   };
+}
+
+const _axisWidth = 34.0;
+
+/// A Y axis with round steps: 0 and up to four more ticks, the last one at
+/// or above the highest bar.
+class _Axis {
+  const _Axis(this.top, this.ticks);
+
+  factory _Axis.forMax(int max) {
+    if (max <= 4) {
+      final top = max < 1 ? 1 : max;
+      return _Axis(top, [for (var t = 0; t <= top; t++) t]);
+    }
+    // Smallest step among 1, 2, 5, 10, 20, 50… that fits in four ticks.
+    var magnitude = 1;
+    while (magnitude * 10 <= max / 4) {
+      magnitude *= 10;
+    }
+    final step = [
+      1,
+      2,
+      5,
+      10,
+    ].map((f) => f * magnitude).firstWhere((s) => s * 4 >= max);
+    final top = (max / step).ceil() * step;
+    return _Axis(top, [for (var t = 0; t <= top; t += step) t]);
+  }
+
+  final int top;
+  final List<int> ticks;
 }
 
 /// Bars for one series over the last days, with a chooser and the value of
@@ -331,6 +388,7 @@ class _DailyChartState extends State<_DailyChart> {
         ? null
         : _selected!;
     const chartHeight = 140.0;
+    final axis = _Axis.forMax(max);
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -365,62 +423,119 @@ class _DailyChartState extends State<_DailyChart> {
             const SizedBox(height: 10),
             SizedBox(
               height: chartHeight,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final slot = constraints.maxWidth / days.length;
-                  void pick(Offset p) {
-                    final i = (p.dx / slot).floor().clamp(0, days.length - 1);
-                    if (i != _selected) setState(() => _selected = i);
-                  }
-
-                  return GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTapDown: (d) => pick(d.localPosition),
-                    onHorizontalDragUpdate: (d) => pick(d.localPosition),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Y axis: the tick values, right-aligned on their line.
+                  SizedBox(
+                    width: _axisWidth,
+                    child: Stack(
+                      clipBehavior: Clip.none,
                       children: [
-                        for (var i = 0; i < days.length; i++)
-                          SizedBox(
-                            width: slot,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: slot > 8 ? 1.5 : 0.5,
-                              ),
-                              child: Container(
-                                height: max == 0
-                                    ? 2
-                                    : 2 + (chartHeight - 2) * values[i] / max,
-                                decoration: BoxDecoration(
-                                  color: i == selected
-                                      ? Palette.goldLight
-                                      : values[i] == 0
-                                      ? Palette.inkLine
-                                      : Palette.gold,
-                                  borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(2),
-                                  ),
-                                ),
+                        for (final tick in axis.ticks)
+                          Positioned(
+                            right: 6,
+                            bottom: chartHeight * tick / axis.top - 7,
+                            child: Text(
+                              '$tick',
+                              style: textTheme.bodySmall?.copyWith(
+                                color: Palette.parchmentDim,
+                                fontSize: 10,
+                                height: 1.2,
                               ),
                             ),
                           ),
                       ],
                     ),
-                  );
-                },
+                  ),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final slot = constraints.maxWidth / days.length;
+                        void pick(Offset p) {
+                          final i = (p.dx / slot).floor().clamp(
+                            0,
+                            days.length - 1,
+                          );
+                          if (i != _selected) setState(() => _selected = i);
+                        }
+
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTapDown: (d) => pick(d.localPosition),
+                          onHorizontalDragUpdate: (d) => pick(d.localPosition),
+                          child: Stack(
+                            children: [
+                              for (final tick in axis.ticks)
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: chartHeight * tick / axis.top,
+                                  child: Container(
+                                    height: 1,
+                                    color: tick == 0
+                                        ? Palette.goldDark
+                                        : Palette.inkLine,
+                                  ),
+                                ),
+                              // Fill the stack so the bars stand on the zero line.
+                              Positioned.fill(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    for (var i = 0; i < days.length; i++)
+                                      SizedBox(
+                                        width: slot,
+                                        child: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: slot > 8 ? 1.5 : 0.5,
+                                          ),
+                                          child: Container(
+                                            height:
+                                                chartHeight *
+                                                values[i] /
+                                                axis.top,
+                                            decoration: BoxDecoration(
+                                              color: i == selected
+                                                  ? Palette.goldLight
+                                                  : Palette.gold,
+                                              borderRadius:
+                                                  const BorderRadius.vertical(
+                                                    top: Radius.circular(2),
+                                                  ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 6),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // Dates start where the bars do, past the Y axis.
               children: [
-                for (final key in [days.first.day, days.last.day])
+                const SizedBox(width: _axisWidth),
+                for (final (n, key) in [
+                  days.first.day,
+                  days.last.day,
+                ].indexed) ...[
+                  if (n > 0) const Spacer(),
                   Text(
                     _shortDay(key),
                     style: textTheme.bodySmall?.copyWith(
                       color: Palette.parchmentDim,
                     ),
                   ),
+                ],
               ],
             ),
           ],
@@ -592,6 +707,75 @@ class _Facts extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _TopSaints extends StatelessWidget {
+  const _TopSaints({required this.saints});
+
+  final List<SaintReads> saints;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final dim = textTheme.bodySmall?.copyWith(color: Palette.parchmentDim);
+    if (saints.isEmpty) {
+      return Text('Todavía nadie abrió una ficha.', style: dim);
+    }
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Table(
+          columnWidths: const {
+            0: FlexColumnWidth(),
+            1: FixedColumnWidth(64),
+            2: FixedColumnWidth(72),
+          },
+          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+          children: [
+            TableRow(
+              children: [
+                for (final (h, align) in [
+                  ('Más leídos', TextAlign.left),
+                  ('Fichas', TextAlign.right),
+                  ('YouTube', TextAlign.right),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Text(h, style: dim, textAlign: align),
+                  ),
+              ],
+            ),
+            for (final r in saints)
+              TableRow(
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Palette.inkLine)),
+                ),
+                children: [
+                  for (final (text, align) in [
+                    (r.name, TextAlign.left),
+                    ('${r.views}', TextAlign.right),
+                    ('${r.youtube}', TextAlign.right),
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        text,
+                        textAlign: align,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: Palette.parchment,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }

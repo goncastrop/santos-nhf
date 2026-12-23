@@ -460,7 +460,7 @@ class _AlbumComplete extends StatelessWidget {
             if (saint.youtubeUrl != null)
               FilledButton.icon(
                 onPressed: () =>
-                    openLink(context, saint.youtubeUrl!, what: 'YouTube'),
+                    openShowLink(context, saint.id, saint.youtubeUrl!),
                 icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
                 label: const Text('VER EN EL PROGRAMA'),
               ),

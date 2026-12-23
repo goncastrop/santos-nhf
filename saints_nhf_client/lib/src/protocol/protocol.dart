@@ -103,6 +103,9 @@ import 'social/social_exception.dart' as _ikp908ax;
 import 'stats/app_stats.dart' as _ik2g3ai8;
 import 'stats/cohort_stat.dart' as _i18nwtju;
 import 'stats/daily_stat.dart' as _i9qzddn1;
+import 'stats/saint_event.dart' as _imd8e102;
+import 'stats/saint_event_kind.dart' as _i0d8mx35;
+import 'stats/saint_reads.dart' as _iah0ityc;
 import 'stats/stat_bucket.dart' as _iwf1mei7;
 export 'account/account_exception.dart';
 export 'admin/admin_access.dart';
@@ -172,6 +175,9 @@ export 'social/social_exception.dart';
 export 'stats/app_stats.dart';
 export 'stats/cohort_stat.dart';
 export 'stats/daily_stat.dart';
+export 'stats/saint_event.dart';
+export 'stats/saint_event_kind.dart';
+export 'stats/saint_reads.dart';
 export 'stats/stat_bucket.dart';
 export 'client.dart';
 
@@ -256,6 +262,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ik2g3ai8.AppStats>,
           _isc.getType<_i18nwtju.CohortStat>,
           _isc.getType<_i9qzddn1.DailyStat>,
+          _isc.getType<_imd8e102.SaintEvent>,
+          _isc.getType<_i0d8mx35.SaintEventKind>,
+          _isc.getType<_iah0ityc.SaintReads>,
           _isc.getType<_iwf1mei7.StatBucket>,
           _isc.getType<_iq1w2r6r.AccountException?>,
           _isc.getType<_ihuj30ec.AdminAccess?>,
@@ -325,6 +334,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ik2g3ai8.AppStats?>,
           _isc.getType<_i18nwtju.CohortStat?>,
           _isc.getType<_i9qzddn1.DailyStat?>,
+          _isc.getType<_imd8e102.SaintEvent?>,
+          _isc.getType<_i0d8mx35.SaintEventKind?>,
+          _isc.getType<_iah0ityc.SaintReads?>,
           _isc.getType<_iwf1mei7.StatBucket?>,
           _isc.getType<List<String>>,
           _isc.getType<List<_i7vp20ao.CollectedCard>>,
@@ -348,6 +360,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_i9qzddn1.DailyStat>>,
           _isc.getType<List<_i18nwtju.CohortStat>>,
           _isc.getType<List<_iwf1mei7.StatBucket>>,
+          _isc.getType<List<_iah0ityc.SaintReads>>,
           _isc.getType<List<_iufuvubm.SaintBook>>,
           _isc.getType<Map<int, int>>,
           _isc.getType<List<int>>,
@@ -434,6 +447,9 @@ class Protocol extends _isc.SerializationManager
           'AppStats',
           'CohortStat',
           'DailyStat',
+          'SaintEvent',
+          'SaintEventKind',
+          'SaintReads',
           'StatBucket',
           'List<DuelSummary>',
         ],
@@ -666,6 +682,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _i9qzddn1.DailyStat) {
       return _i9qzddn1.DailyStat.fromJson(data) as T;
+    }
+    if (t == _imd8e102.SaintEvent) {
+      return _imd8e102.SaintEvent.fromJson(data) as T;
+    }
+    if (t == _i0d8mx35.SaintEventKind) {
+      return _i0d8mx35.SaintEventKind.fromJson(data) as T;
+    }
+    if (t == _iah0ityc.SaintReads) {
+      return _iah0ityc.SaintReads.fromJson(data) as T;
     }
     if (t == _iwf1mei7.StatBucket) {
       return _iwf1mei7.StatBucket.fromJson(data) as T;
@@ -905,6 +930,16 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_i9qzddn1.DailyStat?>()) {
       return (data != null ? _i9qzddn1.DailyStat.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_imd8e102.SaintEvent?>()) {
+      return (data != null ? _imd8e102.SaintEvent.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i0d8mx35.SaintEventKind?>()) {
+      return (data != null ? _i0d8mx35.SaintEventKind.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iah0ityc.SaintReads?>()) {
+      return (data != null ? _iah0ityc.SaintReads.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_iwf1mei7.StatBucket?>()) {
       return (data != null ? _iwf1mei7.StatBucket.fromJson(data) : null) as T;
     }
@@ -1039,6 +1074,12 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_iwf1mei7.StatBucket>) {
       return (data as List)
               .map((e) => deserialize<_iwf1mei7.StatBucket>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iah0ityc.SaintReads>) {
+      return (data as List)
+              .map((e) => deserialize<_iah0ityc.SaintReads>(e))
               .toList()
           as T;
     }
@@ -1195,6 +1236,9 @@ class Protocol extends _isc.SerializationManager
       _ik2g3ai8.AppStats => 'AppStats',
       _i18nwtju.CohortStat => 'CohortStat',
       _i9qzddn1.DailyStat => 'DailyStat',
+      _imd8e102.SaintEvent => 'SaintEvent',
+      _i0d8mx35.SaintEventKind => 'SaintEventKind',
+      _iah0ityc.SaintReads => 'SaintReads',
       _iwf1mei7.StatBucket => 'StatBucket',
       _ => null,
     };
@@ -1346,6 +1390,12 @@ class Protocol extends _isc.SerializationManager
         return 'CohortStat';
       case _i9qzddn1.DailyStat():
         return 'DailyStat';
+      case _imd8e102.SaintEvent():
+        return 'SaintEvent';
+      case _i0d8mx35.SaintEventKind():
+        return 'SaintEventKind';
+      case _iah0ityc.SaintReads():
+        return 'SaintReads';
       case _iwf1mei7.StatBucket():
         return 'StatBucket';
     }
@@ -1576,6 +1626,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'DailyStat') {
       return deserialize<_i9qzddn1.DailyStat>(data['data']);
+    }
+    if (dataClassName == 'SaintEvent') {
+      return deserialize<_imd8e102.SaintEvent>(data['data']);
+    }
+    if (dataClassName == 'SaintEventKind') {
+      return deserialize<_i0d8mx35.SaintEventKind>(data['data']);
+    }
+    if (dataClassName == 'SaintReads') {
+      return deserialize<_iah0ityc.SaintReads>(data['data']);
     }
     if (dataClassName == 'StatBucket') {
       return deserialize<_iwf1mei7.StatBucket>(data['data']);

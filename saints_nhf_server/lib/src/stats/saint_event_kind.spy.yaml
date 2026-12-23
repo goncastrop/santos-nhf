@@ -1,0 +1,7 @@
+### What a reader did with a saint.
+enum: SaintEventKind
+values:
+  ### Opened the saint's page.
+  - view
+  ### Tapped the link to the show on YouTube.
+  - youtube

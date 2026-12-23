@@ -42,6 +42,11 @@ class AccountService {
         where: (t) => t.authUserId.equals(authUserId),
         transaction: tx,
       );
+      await SaintEvent.db.deleteWhere(
+        session,
+        where: (t) => t.authUserId.equals(authUserId),
+        transaction: tx,
+      );
       await LitanyRun.db.deleteWhere(
         session,
         where: (t) => t.authUserId.equals(authUserId),

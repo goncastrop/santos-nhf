@@ -114,6 +114,9 @@ import 'social/social_exception.dart' as _ikp908ax;
 import 'stats/app_stats.dart' as _ik2g3ai8;
 import 'stats/cohort_stat.dart' as _i18nwtju;
 import 'stats/daily_stat.dart' as _i9qzddn1;
+import 'stats/saint_event.dart' as _imd8e102;
+import 'stats/saint_event_kind.dart' as _i0d8mx35;
+import 'stats/saint_reads.dart' as _iah0ityc;
 import 'stats/stat_bucket.dart' as _iwf1mei7;
 export 'account/account_exception.dart';
 export 'admin/admin_access.dart';
@@ -189,6 +192,9 @@ export 'social/social_exception.dart';
 export 'stats/app_stats.dart';
 export 'stats/cohort_stat.dart';
 export 'stats/daily_stat.dart';
+export 'stats/saint_event.dart';
+export 'stats/saint_event_kind.dart';
+export 'stats/saint_reads.dart';
 export 'stats/stat_bucket.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
@@ -280,6 +286,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ik2g3ai8.AppStats>,
           _is.getType<_i18nwtju.CohortStat>,
           _is.getType<_i9qzddn1.DailyStat>,
+          _is.getType<_imd8e102.SaintEvent>,
+          _is.getType<_i0d8mx35.SaintEventKind>,
+          _is.getType<_iah0ityc.SaintReads>,
           _is.getType<_iwf1mei7.StatBucket>,
           _is.getType<_iq1w2r6r.AccountException?>,
           _is.getType<_ihuj30ec.AdminAccess?>,
@@ -357,6 +366,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ik2g3ai8.AppStats?>,
           _is.getType<_i18nwtju.CohortStat?>,
           _is.getType<_i9qzddn1.DailyStat?>,
+          _is.getType<_imd8e102.SaintEvent?>,
+          _is.getType<_i0d8mx35.SaintEventKind?>,
+          _is.getType<_iah0ityc.SaintReads?>,
           _is.getType<_iwf1mei7.StatBucket?>,
           _is.getType<List<String>>,
           _is.getType<List<_i7vp20ao.CollectedCard>>,
@@ -381,6 +393,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_i9qzddn1.DailyStat>>,
           _is.getType<List<_i18nwtju.CohortStat>>,
           _is.getType<List<_iwf1mei7.StatBucket>>,
+          _is.getType<List<_iah0ityc.SaintReads>>,
           _is.getType<List<_i3dacp34.SaintBook>>,
           _is.getType<Map<int, int>>,
           _is.getType<List<int>>,
@@ -476,6 +489,9 @@ class Protocol extends _is.DatabaseSerializationManager
           'AppStats',
           'CohortStat',
           'DailyStat',
+          'SaintEvent',
+          'SaintEventKind',
+          'SaintReads',
           'StatBucket',
           'List<DuelSummary>',
         ],
@@ -2077,6 +2093,105 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'saint_event',
+      dartName: 'SaintEvent',
+      schema: 'public',
+      module: 'saints_nhf',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'saintId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kind',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:SaintEventKind',
+        ),
+        _isp.ColumnDefinition(
+          name: 'authUserId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'day',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'saint_event_fk_0',
+          columns: ['saintId'],
+          referenceTable: 'saint',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'saint_event_unique_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'authUserId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'saintId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'kind',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'day',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'saint_event_day_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'day',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'saint_meeting',
       dartName: 'SaintMeeting',
       schema: 'public',
@@ -2731,6 +2846,15 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i9qzddn1.DailyStat) {
       return _i9qzddn1.DailyStat.fromJson(data) as T;
     }
+    if (t == _imd8e102.SaintEvent) {
+      return _imd8e102.SaintEvent.fromJson(data) as T;
+    }
+    if (t == _i0d8mx35.SaintEventKind) {
+      return _i0d8mx35.SaintEventKind.fromJson(data) as T;
+    }
+    if (t == _iah0ityc.SaintReads) {
+      return _iah0ityc.SaintReads.fromJson(data) as T;
+    }
     if (t == _iwf1mei7.StatBucket) {
       return _iwf1mei7.StatBucket.fromJson(data) as T;
     }
@@ -2999,6 +3123,16 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_i9qzddn1.DailyStat?>()) {
       return (data != null ? _i9qzddn1.DailyStat.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_imd8e102.SaintEvent?>()) {
+      return (data != null ? _imd8e102.SaintEvent.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i0d8mx35.SaintEventKind?>()) {
+      return (data != null ? _i0d8mx35.SaintEventKind.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iah0ityc.SaintReads?>()) {
+      return (data != null ? _iah0ityc.SaintReads.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_iwf1mei7.StatBucket?>()) {
       return (data != null ? _iwf1mei7.StatBucket.fromJson(data) : null) as T;
     }
@@ -3139,6 +3273,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_iwf1mei7.StatBucket>) {
       return (data as List)
               .map((e) => deserialize<_iwf1mei7.StatBucket>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iah0ityc.SaintReads>) {
+      return (data as List)
+              .map((e) => deserialize<_iah0ityc.SaintReads>(e))
               .toList()
           as T;
     }
@@ -3305,6 +3445,9 @@ class Protocol extends _is.DatabaseSerializationManager
       _ik2g3ai8.AppStats => 'AppStats',
       _i18nwtju.CohortStat => 'CohortStat',
       _i9qzddn1.DailyStat => 'DailyStat',
+      _imd8e102.SaintEvent => 'SaintEvent',
+      _i0d8mx35.SaintEventKind => 'SaintEventKind',
+      _iah0ityc.SaintReads => 'SaintReads',
       _iwf1mei7.StatBucket => 'StatBucket',
       _ => null,
     };
@@ -3472,6 +3615,12 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'CohortStat';
       case _i9qzddn1.DailyStat():
         return 'DailyStat';
+      case _imd8e102.SaintEvent():
+        return 'SaintEvent';
+      case _i0d8mx35.SaintEventKind():
+        return 'SaintEventKind';
+      case _iah0ityc.SaintReads():
+        return 'SaintReads';
       case _iwf1mei7.StatBucket():
         return 'StatBucket';
     }
@@ -3735,6 +3884,15 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'DailyStat') {
       return deserialize<_i9qzddn1.DailyStat>(data['data']);
     }
+    if (dataClassName == 'SaintEvent') {
+      return deserialize<_imd8e102.SaintEvent>(data['data']);
+    }
+    if (dataClassName == 'SaintEventKind') {
+      return deserialize<_i0d8mx35.SaintEventKind>(data['data']);
+    }
+    if (dataClassName == 'SaintReads') {
+      return deserialize<_iah0ityc.SaintReads>(data['data']);
+    }
     if (dataClassName == 'StatBucket') {
       return deserialize<_iwf1mei7.StatBucket>(data['data']);
     }
@@ -3824,6 +3982,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _igrhtj8i.SaintRevision.t;
       case _i76eh3vl.Friendship:
         return _i76eh3vl.Friendship.t;
+      case _imd8e102.SaintEvent:
+        return _imd8e102.SaintEvent.t;
     }
     return null;
   }

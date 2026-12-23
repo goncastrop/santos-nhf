@@ -3,8 +3,8 @@
 ### Nothing here is stored: it is computed from the tables the game already
 ### writes. A player counts as active on a day when they left any trace that
 ### day: a card, a question seen (daily question, duel, Litany), a Litany run,
-### a duel started, a live trivia answer or a redeemed code. Days are calendar
-### days in Argentina.
+### a duel started, a live trivia answer, a redeemed code or a saint page read.
+### Days are calendar days in Argentina.
 class: AppStats
 fields:
   generatedAt: DateTime
@@ -28,6 +28,12 @@ fields:
   albumsComplete: int
   ### Players by number of cards, in ranges.
   cardBuckets: List<StatBucket>
+  ### Saint pages read and YouTube taps in the last 30 days (see
+  ### [SaintEvent] for what counts once).
+  views30d: int
+  youtube30d: int
+  ### Most read saints in the last 30 days.
+  topSaints: List<SaintReads>
   quizAnswered: int
   quizCorrect: int
   ### Players whose daily question streak is still alive (right answer today

@@ -1,6 +1,6 @@
 # Política de privacidad de Santos NHF
 
-*Última actualización: 7 de octubre de 2026*
+*Última actualización: 21 de diciembre de 2026*
 
 Santos NHF es la app de la sección "El santo del día" del programa *No Hacemos Fotocopias*.
 Acá contamos qué datos guarda la app, para qué los usa y qué podés hacer con ellos. La
@@ -13,7 +13,9 @@ en la Ciudad Autónoma de Buenos Aires, Argentina. Para cualquier consulta sobre
 
 ## Qué datos guardamos
 
-**Si solo mirás el catálogo, sin cuenta,** no guardamos nada que te identifique.
+**Si solo mirás el catálogo, sin cuenta,** no guardamos nada que te identifique. Sí contamos
+cuántas veces se abre la ficha de cada santo y cuántas se toca el link al programa, sin saber
+quién fue.
 
 **Si creás una cuenta con tu email:**
 
@@ -40,6 +42,8 @@ No tenemos acceso a tu contraseña de Google ni a nada más de tu cuenta.
   responder, porque de eso dependen los puntos. También guardamos tus rachas, tus récords y
   tus duelos.
 - **Tus amigos,** es decir, las personas que sumaste con su código o que te sumaron con el tuyo.
+- **Qué santos leés.** Qué días abriste la ficha de cada santo y si tocaste el link al programa
+  en YouTube. Cuenta una vez por santo y por día, y lo usamos solo para saber qué se lee.
 
 **Datos técnicos:**
 
@@ -51,7 +55,9 @@ No tenemos acceso a tu contraseña de Google ni a nada más de tu cuenta.
   para poder abrirse sin conexión, y los datos de tu sesión, para que no tengas que ingresar
   cada vez. Si cerrás la sesión, se borran.
 
-No usamos herramientas de analítica, publicidad ni seguimiento. No hay cookies de terceros.
+No usamos herramientas de analítica, publicidad ni seguimiento de terceros. No hay cookies de
+terceros. Lo que medimos sobre el uso de la app lo calculamos nosotros con los datos de esta
+lista, y queda en nuestro servidor.
 
 ## Para qué los usamos
 
@@ -62,6 +68,8 @@ Usamos tus datos para:
 - Hacer funcionar el juego: tu álbum, las preguntas, los duelos, la trivia, los rankings y los
   amigos.
 - Entregar los premios de la trivia en vivo.
+- Saber cuánta gente usa la app, si vuelve y qué juega o lee, para decidir qué mejorar. Para
+  eso miramos números totales, no lo que hace cada persona.
 - Mantener la app andando y segura.
 
 **No vendemos ni alquilamos tus datos.** Tampoco los usamos para mandarte publicidad.
@@ -103,7 +111,7 @@ a la ley.
 Guardamos tus datos mientras tengas la cuenta. Podés borrarla cuando quieras desde la app, en
 Perfil → Borrar mi cuenta (los pasos, también sin la app, están en
 [Cómo borrar tu cuenta](/borrar-cuenta)): se eliminan en el momento tu cuenta, tu perfil, tu álbum, tus juegos,
-tus amigos y tus duelos. En los resultados de las trivias que hayas ganado, tu nombre pasa a
+tus lecturas, tus amigos y tus duelos. En los resultados de las trivias que hayas ganado, tu nombre pasa a
 decir "Cuenta borrada". Por un tiempo pueden seguir en las copias de seguridad de la
 base de datos, que guardamos 14 días y después se borran solas.
 

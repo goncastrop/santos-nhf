@@ -1,0 +1,21 @@
+### A saint page opened, or its YouTube link tapped, for the admin metrics.
+###
+### With an account it is counted once per player, saint, kind and Argentina
+### day (the unique index), so reopening a page does not inflate it. Without
+### an account there is nothing to tell readers apart and every one counts;
+### nothing that identifies the reader is stored. Admins are not counted.
+class: SaintEvent
+table: saint_event
+fields:
+  saint: Saint?, relation(onDelete=Cascade)
+  kind: SaintEventKind
+  authUserId: UuidValue?
+  ### Argentina day, `yyyy-MM-dd`.
+  day: String
+  createdAt: DateTime, default=now
+indexes:
+  saint_event_unique_idx:
+    fields: authUserId, saintId, kind, day
+    unique: true
+  saint_event_day_idx:
+    fields: day

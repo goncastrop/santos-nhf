@@ -119,7 +119,13 @@ Build for multiple users, use Serverpod's built-in authentication, which is alre
   eventos: `StatsService` las calcula con SQL crudo sobre las fechas que ya guardan las tablas, y
   "activo un día" es haber dejado cualquier rastro ese día (carta, pregunta vista, corrida de
   Letanía, duelo creado, respuesta de trivia, canje o alta de la cuenta). Lo que no deja rastro,
-  como abrir una ficha, no se puede medir. La pantalla es `screens/admin/admin_stats_screen.dart`.
+  como entrar a la app sin hacer nada, no se puede medir. La pantalla es
+  `screens/admin/admin_stats_screen.dart`. Las fichas leídas y los clics a YouTube sí se
+  registran a propósito (`SaintEvent` en la tabla `saint_event`, `saint_events.dart`):
+  `saint.detail` cuenta la lectura y la app llama a `saint.trackYoutube` sin esperar
+  (`openShowLink`). Con cuenta, una vez por jugador, santo, tipo y día (índice único con
+  `ON CONFLICT DO NOTHING`); sin cuenta, cada visita y sin nada que identifique; los admins no
+  cuentan. Borrar la cuenta borra sus lecturas, y la política de privacidad lo dice.
 - `util/argentina_day.dart`: el "día" del juego es el día calendario en Argentina.
 
 Los puntajes solo viajan al cliente dentro de `CollectedCard` (santo ya coleccionado) o

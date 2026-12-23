@@ -1246,6 +1246,15 @@ class EndpointSaint extends _isc.EndpointRef {
         {'saintId': saintId},
       );
 
+  /// Counts a tap on the saint's YouTube link, for the admin metrics. The
+  /// app calls it without waiting, right before opening the link.
+  _ida.Future<void> trackYoutube(int saintId) =>
+      caller.callServerEndpoint<void>(
+        'saint',
+        'trackYoutube',
+        {'saintId': saintId},
+      );
+
   /// Recent score changes of published saints ("notas del parche"). Exact
   /// values are only included for cards the caller owns.
   _ida.Future<List<_i03rie5r.PatchNoteEntry>> recentChanges() =>

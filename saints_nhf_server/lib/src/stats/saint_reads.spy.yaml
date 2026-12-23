@@ -1,0 +1,7 @@
+### A saint and how much it was read in the last 30 days.
+class: SaintReads
+fields:
+  saintId: int
+  name: String
+  views: int
+  youtube: int

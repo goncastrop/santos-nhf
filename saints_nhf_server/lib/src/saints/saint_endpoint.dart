@@ -7,6 +7,7 @@ import '../books/book_service.dart';
 import '../collection/collection_service.dart';
 import '../generated/protocol.dart';
 import '../meetings/meeting_service.dart';
+import '../stats/saint_events.dart';
 import 'saint_mapper.dart';
 import 'score_category_x.dart';
 
@@ -43,6 +44,7 @@ class SaintEndpoint extends Endpoint {
     }
     final books = await BookService.listFor(session, saint.id!);
     final metSaints = await MeetingService.publicFor(session, saint.id!);
+    await SaintEvents.record(session, saint.id!, SaintEventKind.view);
     return SaintDetail(
       saint: info,
       card: card,
@@ -50,6 +52,11 @@ class SaintEndpoint extends Endpoint {
       metSaints: metSaints,
     );
   }
+
+  /// Counts a tap on the saint's YouTube link, for the admin metrics. The
+  /// app calls it without waiting, right before opening the link.
+  Future<void> trackYoutube(Session session, int saintId) =>
+      SaintEvents.record(session, saintId, SaintEventKind.youtube);
 
   /// Recent score changes of published saints ("notas del parche"). Exact
   /// values are only included for cards the caller owns.

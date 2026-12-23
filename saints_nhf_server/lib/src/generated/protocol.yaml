@@ -106,6 +106,7 @@ quiz:
 saint:
   - list:
   - detail:
+  - trackYoutube:
   - recentChanges:
 friends:
   - me:

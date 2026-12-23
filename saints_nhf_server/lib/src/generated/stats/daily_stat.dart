@@ -23,6 +23,8 @@ abstract class DailyStat
     required this.duels,
     required this.litanyRuns,
     required this.liveAnswers,
+    required this.views,
+    required this.youtube,
   });
 
   factory DailyStat({
@@ -33,6 +35,8 @@ abstract class DailyStat
     required int duels,
     required int litanyRuns,
     required int liveAnswers,
+    required int views,
+    required int youtube,
   }) = _DailyStatImpl;
 
   factory DailyStat.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -44,6 +48,8 @@ abstract class DailyStat
       duels: jsonSerialization['duels'] as int,
       litanyRuns: jsonSerialization['litanyRuns'] as int,
       liveAnswers: jsonSerialization['liveAnswers'] as int,
+      views: jsonSerialization['views'] as int,
+      youtube: jsonSerialization['youtube'] as int,
     );
   }
 
@@ -62,6 +68,10 @@ abstract class DailyStat
 
   int liveAnswers;
 
+  int views;
+
+  int youtube;
+
   /// Returns a shallow copy of this [DailyStat]
   /// with some or all fields replaced by the given arguments.
   @_is.useResult
@@ -73,6 +83,8 @@ abstract class DailyStat
     int? duels,
     int? litanyRuns,
     int? liveAnswers,
+    int? views,
+    int? youtube,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -85,6 +97,8 @@ abstract class DailyStat
       'duels': duels,
       'litanyRuns': litanyRuns,
       'liveAnswers': liveAnswers,
+      'views': views,
+      'youtube': youtube,
     };
   }
 
@@ -99,6 +113,8 @@ abstract class DailyStat
       'duels': duels,
       'litanyRuns': litanyRuns,
       'liveAnswers': liveAnswers,
+      'views': views,
+      'youtube': youtube,
     };
   }
 
@@ -117,6 +133,8 @@ class _DailyStatImpl extends DailyStat {
     required int duels,
     required int litanyRuns,
     required int liveAnswers,
+    required int views,
+    required int youtube,
   }) : super._(
          day: day,
          active: active,
@@ -125,6 +143,8 @@ class _DailyStatImpl extends DailyStat {
          duels: duels,
          litanyRuns: litanyRuns,
          liveAnswers: liveAnswers,
+         views: views,
+         youtube: youtube,
        );
 
   /// Returns a shallow copy of this [DailyStat]
@@ -139,6 +159,8 @@ class _DailyStatImpl extends DailyStat {
     int? duels,
     int? litanyRuns,
     int? liveAnswers,
+    int? views,
+    int? youtube,
   }) {
     return DailyStat(
       day: day ?? this.day,
@@ -148,6 +170,8 @@ class _DailyStatImpl extends DailyStat {
       duels: duels ?? this.duels,
       litanyRuns: litanyRuns ?? this.litanyRuns,
       liveAnswers: liveAnswers ?? this.liveAnswers,
+      views: views ?? this.views,
+      youtube: youtube ?? this.youtube,
     );
   }
 }

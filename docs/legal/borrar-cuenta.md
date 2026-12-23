@@ -32,6 +32,7 @@ Se borra todo lo que está asociado a tu cuenta:
 - Tu álbum, con todas las tarjetas.
 - Tus rachas, tus puntajes y tus respuestas en la pregunta del día, La Letanía y la trivia en
   vivo.
+- Qué fichas de santos abriste y si tocaste el link al programa.
 - Tus amigos y los códigos de desbloqueo que canjeaste.
 - Tus duelos, también los que estaban en curso. Desaparecen también para el otro jugador,
   porque no se puede mostrar medio duelo.
