@@ -331,7 +331,10 @@ Google Play: tiene que servir sin instalar la app) y con `docs/legal/acerca.md` 
 consentimiento de Google: sus revisores no ejecutan la app de Flutter. Lo
 que afirman tiene que ser verdad en el código, igual que la ayuda: si cambia qué datos se guardan
 o con quién se comparten, cambian estos textos. La app las abre desde Perfil y desde la casilla de
-aceptación del registro (`privacyUrl` y `termsUrl` en `credits.dart`).
+aceptación del registro (`privacyUrl` y `termsUrl` en `credits.dart`). La política promete avisar en
+la app los cambios importantes: lo hace `widgets/policy_notice.dart`, un cartel en Hoy que queda
+hasta que se cierra, una vez por cuenta y dispositivo, y que no ven las cuentas recién creadas. Con
+un cambio importante, además de la fecha del `.md`, hay que cambiar `policyVersion` y el texto.
 
 **Android y Google Play**: el package es `ar.com.nhf.santos` y no se puede cambiar una vez
 publicado. El release se firma con la clave de subida que describe `android/key.properties` (fuera

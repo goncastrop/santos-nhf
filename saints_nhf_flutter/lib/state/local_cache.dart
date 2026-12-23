@@ -79,6 +79,30 @@ class LocalCache {
     }
   }
 
+  static const _policySeenKey = 'santos_nhf.policy_seen.v1';
+
+  /// La última versión de la política de privacidad cuyo aviso cerró [user]
+  /// en este dispositivo. Ante la duda dice que ninguna: es mejor avisar dos
+  /// veces que no avisar.
+  Future<String?> policySeen(String user) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString('$_policySeenKey.$user');
+    } catch (e) {
+      debugPrint('LocalCache.policySeen failed: $e');
+      return null;
+    }
+  }
+
+  Future<void> markPolicySeen(String user, String version) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('$_policySeenKey.$user', version);
+    } catch (e) {
+      debugPrint('LocalCache.markPolicySeen failed: $e');
+    }
+  }
+
   Future<void> markWelcomeSeen() async {
     try {
       final prefs = await SharedPreferences.getInstance();
