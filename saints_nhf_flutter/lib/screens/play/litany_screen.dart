@@ -3,6 +3,7 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 
 import '../../client.dart';
 import '../../theme.dart';
+import '../../utils/app_paths.dart';
 import '../../widgets/common.dart';
 import '../../widgets/quiz_view.dart';
 import '../saint_detail_screen.dart';
@@ -14,7 +15,10 @@ class LitanyScreen extends StatefulWidget {
 
   static Future<void> open(BuildContext context) {
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const LitanyScreen()),
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: AppPaths.litany),
+        builder: (_) => const LitanyScreen(),
+      ),
     );
   }
 

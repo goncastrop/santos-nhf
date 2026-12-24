@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../help_content.dart';
 import '../holiness.dart';
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import '../widgets/common.dart';
 
 /// "Cómo funciona": qué es la app, qué hace cada pestaña, por qué los santos
@@ -21,7 +22,10 @@ class GuideScreen extends StatefulWidget {
     HelpSection section = HelpSection.app,
   }) {
     return Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => GuideScreen(initial: section)),
+      MaterialPageRoute(
+        settings: const RouteSettings(name: AppPaths.guide),
+        builder: (_) => GuideScreen(initial: section),
+      ),
     );
   }
 

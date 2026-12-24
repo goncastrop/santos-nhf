@@ -1,9 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
+import 'package:saints_nhf_flutter/patron_content.dart';
+import 'package:saints_nhf_flutter/screens/patron_screen.dart';
+import 'package:saints_nhf_flutter/screens/saint_detail_screen.dart';
+import 'package:saints_nhf_flutter/state/app_state.dart';
 import 'package:saints_nhf_flutter/theme.dart';
 import 'package:saints_nhf_flutter/utils/patron.dart';
 import 'package:saints_nhf_flutter/widgets/patron_card.dart';
+import 'package:saints_nhf_flutter/widgets/saint_card.dart';
 import 'package:saints_nhf_flutter/widgets/share_card.dart';
 
 SaintInfo _saint(int id, String name) => SaintInfo(
@@ -106,4 +111,50 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('MI SANTA PATRONA 2027'), findsOneWidget);
   });
+
+  for (final (size, wide) in [
+    (const Size(1440, 900), true),
+    (const Size(840, 900), true),
+    (const Size(700, 900), false),
+    (const Size(320, 700), false),
+  ]) {
+    testWidgets('las pantallas entran a ${size.width.round()} px', (
+      tester,
+    ) async {
+      final patron = _patron(2027, name: 'Santa Teresa Benedicta de la Cruz');
+      final state = AppState()
+        ..patrons = PatronStatus(
+          patrons: [
+            patron.copyWith(
+              saint: patron.saint.copyWith(prayer: 'Rogá por nosotros.'),
+            ),
+            _patron(2026, id: 2),
+          ],
+        );
+      await _pump(
+        tester,
+        AppStateScope(state: state, child: const PatronScreen(year: 2027)),
+        size: size,
+      );
+      expect(tester.takeException(), isNull);
+      final card = tester.getRect(find.byType(SaintCard));
+      final prayer = tester.getRect(find.byType(PrayerBlock));
+      // Con lugar, la oración va al lado de la carta; si no, debajo.
+      expect(prayer.left > card.right, wide);
+      expect(prayer.top > card.bottom, !wide);
+
+      await _pump(
+        tester,
+        AppStateScope(
+          state: state,
+          child: const ReceivePatronScreen(year: 2028),
+        ),
+        size: size,
+      );
+      expect(tester.takeException(), isNull);
+      final tradition = tester.getRect(find.text(patronTradition));
+      final text = tester.getRect(find.text(patronPrayer));
+      expect(text.left > tradition.right, wide);
+    });
+  }
 }

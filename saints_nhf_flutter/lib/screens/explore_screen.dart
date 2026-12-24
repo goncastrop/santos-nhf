@@ -1,22 +1,29 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import 'catalog_screen.dart';
 import 'map_screen.dart';
 import 'timeline_screen.dart';
 
-/// The Santos tab: the ways of exploring the catalog, behind one switcher.
-class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+enum ExploreView {
+  list('/santos'),
+  timeline(AppPaths.timeline),
+  map(AppPaths.map);
 
-  @override
-  State<ExploreScreen> createState() => _ExploreScreenState();
+  const ExploreView(this.path);
+
+  /// Its web address.
+  final String path;
 }
 
-enum _View { list, timeline, map }
+/// The Santos tab: the ways of exploring the catalog, behind one switcher.
+/// The shell holds which one is on, because it is part of the web address.
+class ExploreScreen extends StatelessWidget {
+  const ExploreScreen({super.key, required this.view, required this.onChanged});
 
-class _ExploreScreenState extends State<ExploreScreen> {
-  _View _view = _View.list;
+  final ExploreView view;
+  final ValueChanged<ExploreView> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -24,20 +31,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-          child: SegmentedButton<_View>(
+          child: SegmentedButton<ExploreView>(
             segments: const [
               // No icons: with them "LÍNEA DE TIEMPO" wraps to two lines on
               // a phone.
-              ButtonSegment(value: _View.list, label: Text('LISTA')),
+              ButtonSegment(value: ExploreView.list, label: Text('LISTA')),
               ButtonSegment(
-                value: _View.timeline,
+                value: ExploreView.timeline,
                 label: Text('LÍNEA DE TIEMPO'),
               ),
-              ButtonSegment(value: _View.map, label: Text('MAPA')),
+              ButtonSegment(value: ExploreView.map, label: Text('MAPA')),
             ],
-            selected: {_view},
+            selected: {view},
             showSelectedIcon: false,
-            onSelectionChanged: (s) => setState(() => _view = s.first),
+            onSelectionChanged: (s) => onChanged(s.first),
             style: ButtonStyle(
               textStyle: WidgetStatePropertyAll(
                 Theme.of(context).textTheme.labelSmall,
@@ -55,7 +62,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ),
         Expanded(
           child: IndexedStack(
-            index: _view.index,
+            index: view.index,
             children: const [CatalogScreen(), TimelineScreen(), MapScreen()],
           ),
         ),

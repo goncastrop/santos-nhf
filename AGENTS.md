@@ -164,6 +164,17 @@ por los endpoints admin. El catálogo público nunca los incluye.
   `serverpod_auth_idp_flutter` lo pida; cuando Serverpod migre, se sube a 9 y se quitan el puente y
   `_withFont`. Un `dart fix --apply --code=migrate_design_widgets` hace la migración de imports, pero
   además mueve `flutter_driver` a `dependencies` como paquete de pub: hay que devolverlo.
+- Direcciones web (sin `#`, `usePathUrlStrategy`): `utils/app_paths.dart` las define (`/hoy`,
+  `/santos`, `/santos/<slug>`, `/patrono/2027`, `/jugar/letania`…) y `routes.dart`
+  (`AppLocation.parse`) dice qué abre cada una: una pestaña y, encima, una página. Las pantallas se
+  siguen abriendo con `Navigator.push`; para que una tenga dirección, su ruta lleva
+  `RouteSettings(name: AppPaths.x)` y `parse` la reconoce. `url_reporter.dart` mantiene la barra del
+  navegador al día, también con las pestañas, que no son rutas. `screens/linked_pages.dart` son las
+  envolturas para entrar directo desde un link, antes de que estén el catálogo y la sesión. No hay
+  historial de pestañas: atrás cierra la pantalla de arriba, como en el teléfono. No cambiar una
+  dirección publicada, ni usar una que ya sirve el servidor (`/privacidad`, `/terminos`, `/acerca`,
+  `/borrar-cuenta`, `/auth`, `/assets`). Las del panel admin y el álbum de un amigo no tienen. Un
+  slug no puede ser `mapa` ni `linea-de-tiempo`, y cambiar el de un santo rompe sus links.
 - `state/app_state.dart`: `AppState` (ChangeNotifier con catálogo, colección y acceso
   admin) expuesto con `AppStateScope`; se lee con `AppState.of(context)`. `signedIn` decide
   el modo: sin cuenta solo se carga el catálogo, y `widgets/account_gate.dart` tapa las
@@ -190,7 +201,8 @@ por los endpoints admin. El catálogo público nunca los incluye.
   fijo de 1080 × 1350 (`shareImageSize`), `captureShareCard` lo dibuja en el overlay fuera de
   la pantalla y saca el PNG con `RepaintBoundary.toImage` (fuera del overlay no se pinta y no
   hay foto), y `ShareCardButton` lo pasa a `share_plus`. El botón sale en la ficha solo para
-  las cartas que ya tenés. `captureShareImage` y `ShareImageButton` sirven para cualquier
+  las cartas que ya tenés. Junto con la imagen va el link a la ficha (`saintUrl`), y si el navegador
+  no comparte archivos se descarga la imagen y se copia el link. `captureShareImage` y `ShareImageButton` sirven para cualquier
   lienzo de ese tamaño; el otro es `AlbumCompleteShareImage`, con tres cartas en abanico
   (`CardFan`).
 - Álbum completo (`utils/album.dart`): sin cartas por recibir, el lugar de la carta en Hoy
@@ -242,6 +254,8 @@ por los endpoints admin. El catálogo público nunca los incluye.
 - `widgets/common.dart`: además de los ladrillos compartidos (`Eyebrow`, `Ornament`, `InfoChip`,
   `ErrorView`, `showMessage`), `openLink` abre un link afuera de la app y, si el navegador lo
   bloquea por popup, lo copia al portapapeles.
+- `widgets/two_column_body.dart`: el cuerpo de las pantallas de lectura (patrono, ficha), una
+  columna en el teléfono y dos desde 840 px.
 - `widgets/waiting_view.dart`: pantalla de espera con un santo para leer, usada al crear un duelo.
 - `widgets/card_reveal.dart`: animación de carta nueva (`CardReveal`), usada en Hoy y en el
   mazo inicial. `credits.dart`: datos de la pantalla de créditos, para editar a mano.

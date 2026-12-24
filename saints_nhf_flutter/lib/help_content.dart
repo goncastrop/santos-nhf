@@ -137,7 +137,7 @@ const helpChapters = <HelpChapter>[
           'a haber para buscar.',
       'Tocando una carta se abre la ficha del santo.',
       'Desde la ficha de una carta tuya se puede compartir la tarjeta como '
-          'imagen.',
+          'imagen, con el link a su ficha.',
     ],
   ),
   HelpChapter(

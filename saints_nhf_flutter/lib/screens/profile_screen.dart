@@ -7,6 +7,7 @@ import '../credits.dart';
 import '../notifications.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import '../widgets/common.dart';
 import 'admin/admin_catalog_screen.dart';
 import 'admin/admin_codes_screen.dart';
@@ -319,7 +320,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const CreditsScreen()),
+                    MaterialPageRoute(
+                      settings: const RouteSettings(name: AppPaths.credits),
+                      builder: (_) => const CreditsScreen(),
+                    ),
                   ),
                 ),
                 const Divider(height: 1),

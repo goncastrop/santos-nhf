@@ -7,6 +7,7 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 import '../../state/app_state.dart';
 import '../../state/live_state.dart';
 import '../../theme.dart';
+import '../../utils/app_paths.dart';
 import '../../widgets/card_reveal.dart';
 import '../../widgets/common.dart';
 import '../../widgets/quiz_view.dart';
@@ -22,7 +23,10 @@ class LiveScreen extends StatelessWidget {
 
   static Future<void> open(BuildContext context) {
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const LiveScreen()),
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: AppPaths.live),
+        builder: (_) => const LiveScreen(),
+      ),
     );
   }
 

@@ -4,6 +4,7 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 import '../../client.dart';
 import '../../state/app_state.dart';
 import '../../theme.dart';
+import '../../utils/app_paths.dart';
 import '../../utils/feast.dart';
 import '../../widgets/common.dart';
 import 'deck_picker_screen.dart';
@@ -104,7 +105,10 @@ class _PlayScreenState extends State<PlayScreen> {
                 'Te mostramos una carta tapada y tenés que decir cuál es '
                 'su categoría más alta.',
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const GuessScoreScreen()),
+              MaterialPageRoute(
+                settings: const RouteSettings(name: AppPaths.guess),
+                builder: (_) => const GuessScoreScreen(),
+              ),
             ),
           ),
           const SizedBox(height: 28),

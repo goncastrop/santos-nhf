@@ -7,6 +7,7 @@ import '../../client.dart';
 import '../../notifications.dart';
 import '../../state/app_state.dart';
 import '../../theme.dart';
+import '../../utils/app_paths.dart';
 import '../../utils/duel_outcome.dart';
 import '../../utils/scores.dart';
 import '../../widgets/common.dart';
@@ -43,6 +44,7 @@ class DuelScreen extends StatefulWidget {
   }) {
     return Navigator.of(context).push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppPaths.duel(duelId)),
         builder: (_) => DuelScreen(duelId: duelId, initial: initial),
       ),
     );

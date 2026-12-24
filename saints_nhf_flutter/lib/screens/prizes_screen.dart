@@ -4,6 +4,7 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import '../utils/feast.dart';
 import '../widgets/common.dart';
 
@@ -12,9 +13,15 @@ import '../widgets/common.dart';
 class MyPrizesScreen extends StatefulWidget {
   const MyPrizesScreen({super.key});
 
-  static Future<void> open(BuildContext context) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute(builder: (_) => const MyPrizesScreen()));
+  static Future<void> open(BuildContext context) =>
+      Navigator.of(
+        context,
+      ).push(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: AppPaths.prizes),
+          builder: (_) => const MyPrizesScreen(),
+        ),
+      );
 
   @override
   State<MyPrizesScreen> createState() => _MyPrizesScreenState();

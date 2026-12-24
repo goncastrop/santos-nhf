@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../client.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import '../utils/books.dart';
 import '../utils/feast.dart';
 import '../utils/meetings.dart';
@@ -16,6 +17,7 @@ import '../widgets/common.dart';
 import '../widgets/saint_card.dart';
 import '../widgets/saint_illustration.dart';
 import '../widgets/share_card.dart';
+import '../widgets/two_column_body.dart';
 
 /// Full page of a saint: illustration, card, life, prayer and stream link.
 class SaintDetailScreen extends StatefulWidget {
@@ -24,8 +26,17 @@ class SaintDetailScreen extends StatefulWidget {
   final int saintId;
 
   static Future<void> open(BuildContext context, int saintId) {
+    // A draft opened by an admin is not in the catalog and has no address.
+    final slug = AppState.of(
+      context,
+    ).catalog?.where((s) => s.id == saintId).firstOrNull?.slug;
     return Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => SaintDetailScreen(saintId: saintId)),
+      MaterialPageRoute(
+        settings: RouteSettings(
+          name: slug == null ? null : AppPaths.saint(slug),
+        ),
+        builder: (_) => SaintDetailScreen(saintId: saintId),
+      ),
     );
   }
 
@@ -81,27 +92,159 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                       metSaints: const [],
                     ));
           if (detail == null) return const LoadingView();
-          return _DetailBody(detail: detail);
+          return SaintDetailBody(detail: detail);
         },
       ),
     );
   }
 }
 
-class _DetailBody extends StatelessWidget {
-  const _DetailBody({required this.detail});
+/// What [SaintDetailScreen] shows once it has the saint.
+class SaintDetailBody extends StatelessWidget {
+  const SaintDetailBody({super.key, required this.detail});
 
   final SaintDetail detail;
 
   @override
   Widget build(BuildContext context) {
     final saint = detail.saint;
-    final card = detail.card;
+    // Opened from a link, the detail is asked for before the saved session is
+    // restored and comes without the card: the album has it.
+    final card = detail.card ?? AppState.of(context).cardFor(saint.id);
     final textTheme = Theme.of(context).textTheme;
     final feast = feastLong(saint.feastMonth, saint.feastDay);
     final width = MediaQuery.sizeOf(context).width;
-    final cardWidth = (width - 48).clamp(200.0, 240.0);
+    final cardWidth = width >= TwoColumnBody.wideFrom
+        ? 300.0
+        : (width - 48).clamp(200.0, 240.0);
 
+    final heading = <Widget>[
+      if (saint.title != null) Eyebrow(saint.title!),
+      const SizedBox(height: 6),
+      Text(saint.name, style: textTheme.headlineMedium),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final t in sortedTitles(saint.titles))
+            InfoChip(
+              icon: t.icon,
+              label: t.labelFor(saint.name),
+              color: t.color,
+              borderColor: t.color.withValues(alpha: 0.5),
+            ),
+          if (feast != null)
+            InfoChip(icon: Icons.church_outlined, label: feast),
+          if (lifespanLabel(saint) case final years?)
+            InfoChip(
+              icon: Icons.hourglass_empty_rounded,
+              label: years,
+            ),
+          if (saint.birthPlace case final place?)
+            InfoChip(
+              icon: Icons.location_on_outlined,
+              label: 'n. $place',
+            ),
+          if (saint.deathPlace case final place?)
+            InfoChip(
+              icon: Icons.local_florist_outlined,
+              label: '† $place',
+            ),
+          if (saint.season != null && saint.episode != null)
+            InfoChip(
+              icon: Icons.live_tv_rounded,
+              label: 'T${saint.season} · Cap. ${saint.episode}',
+            ),
+        ],
+      ),
+    ];
+    final cardBlock = Center(
+      child: Column(
+        children: [
+          SaintCard(
+            saint: saint,
+            scores: card?.scores,
+            width: cardWidth,
+          ),
+          const SizedBox(height: 14),
+          if (card == null)
+            Text(
+              'Todavía no tenés esta carta.\n'
+              'Puede aparecer como tu carta del día.',
+              textAlign: TextAlign.center,
+              style: textTheme.bodySmall?.copyWith(
+                color: Palette.parchmentDim,
+              ),
+            )
+          else ...[
+            Text(
+              'En tu álbum desde el '
+              '${dateTimeShort(card.obtainedAt).split(',').first}',
+              style: textTheme.bodySmall?.copyWith(
+                color: Palette.parchmentDim,
+              ),
+            ),
+            const SizedBox(height: 16),
+            // Solo las que ya tenés: la carta con sus puntajes es
+            // lo que hay para mostrar.
+            ShareCardButton(saint: saint, scores: card.scores),
+          ],
+        ],
+      ),
+    );
+    final watch = saint.youtubeUrl == null
+        ? null
+        : FilledButton.icon(
+            onPressed: () => openShowLink(context, saint.id, saint.youtubeUrl!),
+            icon: const Icon(Icons.play_circle_outline_rounded),
+            label: const Text('VER EN EL PROGRAMA'),
+          );
+    final reading = <Widget>[
+      const Eyebrow('Su vida'),
+      const SizedBox(height: 10),
+      Text(
+        saint.bio,
+        style: textTheme.bodyLarge?.copyWith(height: 1.6),
+      ),
+      if (detail.metSaints.isNotEmpty) ...[
+        const SizedBox(height: 32),
+        _MetSaintsSection(saints: detail.metSaints),
+      ],
+      if (saint.prayer != null && saint.prayer!.trim().isNotEmpty) ...[
+        const SizedBox(height: 32),
+        PrayerBlock(prayer: saint.prayer!),
+      ],
+      if (detail.books.isNotEmpty) ...[
+        const SizedBox(height: 32),
+        _BooksSection(name: saint.name, books: detail.books),
+      ],
+    ];
+
+    // The banner is a strip across the window: on a desktop it would show a
+    // forehead. There the card carries the illustration.
+    if (width >= TwoColumnBody.wideFrom) {
+      return Column(
+        children: [
+          AppBar(),
+          Expanded(
+            child: TwoColumnBody(
+              startFlex: 2,
+              endFlex: 3,
+              start: [
+                cardBlock,
+                if (watch != null) ...[const SizedBox(height: 16), watch],
+              ],
+              end: [...heading, const SizedBox(height: 32), ...reading],
+            ),
+          ),
+        ],
+      );
+    }
+
+    // On a tablet the text keeps a width one can read.
+    final side = ((width - 640) / 2).clamp(24.0, double.infinity);
     return CustomScrollView(
       slivers: [
         SliverAppBar(
@@ -138,112 +281,15 @@ class _DetailBody extends StatelessWidget {
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+          padding: EdgeInsets.fromLTRB(side, 0, side, 40),
           sliver: SliverList.list(
             children: [
-              if (saint.title != null) Eyebrow(saint.title!),
-              const SizedBox(height: 6),
-              Text(saint.name, style: textTheme.headlineMedium),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  for (final t in sortedTitles(saint.titles))
-                    InfoChip(
-                      icon: t.icon,
-                      label: t.labelFor(saint.name),
-                      color: t.color,
-                      borderColor: t.color.withValues(alpha: 0.5),
-                    ),
-                  if (feast != null)
-                    InfoChip(icon: Icons.church_outlined, label: feast),
-                  if (lifespanLabel(saint) case final years?)
-                    InfoChip(
-                      icon: Icons.hourglass_empty_rounded,
-                      label: years,
-                    ),
-                  if (saint.birthPlace case final place?)
-                    InfoChip(
-                      icon: Icons.location_on_outlined,
-                      label: 'n. $place',
-                    ),
-                  if (saint.deathPlace case final place?)
-                    InfoChip(
-                      icon: Icons.local_florist_outlined,
-                      label: '† $place',
-                    ),
-                  if (saint.season != null && saint.episode != null)
-                    InfoChip(
-                      icon: Icons.live_tv_rounded,
-                      label: 'T${saint.season} · Cap. ${saint.episode}',
-                    ),
-                ],
-              ),
+              ...heading,
               const SizedBox(height: 28),
-              Center(
-                child: Column(
-                  children: [
-                    SaintCard(
-                      saint: saint,
-                      scores: card?.scores,
-                      width: cardWidth,
-                    ),
-                    const SizedBox(height: 14),
-                    if (card == null)
-                      Text(
-                        'Todavía no tenés esta carta.\n'
-                        'Puede aparecer como tu carta del día.',
-                        textAlign: TextAlign.center,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: Palette.parchmentDim,
-                        ),
-                      )
-                    else ...[
-                      Text(
-                        'En tu álbum desde el '
-                        '${dateTimeShort(card.obtainedAt).split(',').first}',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: Palette.parchmentDim,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      // Solo las que ya tenés: la carta con sus puntajes es
-                      // lo que hay para mostrar.
-                      ShareCardButton(saint: saint, scores: card.scores),
-                    ],
-                  ],
-                ),
-              ),
+              cardBlock,
               const SizedBox(height: 32),
-              if (saint.youtubeUrl != null) ...[
-                FilledButton.icon(
-                  onPressed: () =>
-                      openShowLink(context, saint.id, saint.youtubeUrl!),
-                  icon: const Icon(Icons.play_circle_outline_rounded),
-                  label: const Text('VER EN EL PROGRAMA'),
-                ),
-                const SizedBox(height: 32),
-              ],
-              const Eyebrow('Su vida'),
-              const SizedBox(height: 10),
-              Text(
-                saint.bio,
-                style: textTheme.bodyLarge?.copyWith(height: 1.6),
-              ),
-              if (detail.metSaints.isNotEmpty) ...[
-                const SizedBox(height: 32),
-                _MetSaintsSection(saints: detail.metSaints),
-              ],
-              if (saint.prayer != null && saint.prayer!.trim().isNotEmpty) ...[
-                const SizedBox(height: 32),
-                PrayerBlock(prayer: saint.prayer!),
-              ],
-              if (detail.books.isNotEmpty) ...[
-                const SizedBox(height: 32),
-                _BooksSection(name: saint.name, books: detail.books),
-              ],
+              if (watch != null) ...[watch, const SizedBox(height: 32)],
+              ...reading,
             ],
           ),
         ),

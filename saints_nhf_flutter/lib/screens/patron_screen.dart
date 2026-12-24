@@ -6,12 +6,14 @@ import 'package:saints_nhf_client/saints_nhf_client.dart';
 import '../patron_content.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import '../utils/feast.dart';
 import '../utils/patron.dart';
 import '../widgets/card_reveal.dart';
 import '../widgets/common.dart';
 import '../widgets/saint_card.dart';
 import '../widgets/share_card.dart';
+import '../widgets/two_column_body.dart';
 import 'saint_detail_screen.dart';
 
 /// Recibir el santo patrono de [year]: la costumbre, una oración y el sorteo.
@@ -22,7 +24,10 @@ class ReceivePatronScreen extends StatefulWidget {
 
   static Future<void> open(BuildContext context, int year) =>
       Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => ReceivePatronScreen(year: year)),
+        MaterialPageRoute(
+          settings: const RouteSettings(name: AppPaths.patron),
+          builder: (_) => ReceivePatronScreen(year: year),
+        ),
       );
 
   @override
@@ -103,84 +108,87 @@ class _ReceivePatronScreenState extends State<ReceivePatronScreen> {
     final result = _result;
     return Scaffold(
       appBar: AppBar(title: const Text('SANTO PATRONO')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: ListView(
-            controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
-            children: result == null
-                ? _invitation(context)
-                : _received(context, result),
-          ),
-        ),
-      ),
+      body: result == null
+          ? _invitation(context)
+          : TwoColumnBody(
+              controller: _scroll,
+              start: _received(context, result),
+            ),
     );
   }
 
-  List<Widget> _invitation(BuildContext context) {
+  Widget _invitation(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final keepable = AppState.of(context).patrons?.keepable;
-    return [
-      Text(
-        'Un santo para ${widget.year}',
-        textAlign: TextAlign.center,
-        style: textTheme.headlineSmall?.copyWith(color: Palette.goldLight),
-      ),
-      const SizedBox(height: 14),
-      const Center(child: Ornament()),
-      const SizedBox(height: 20),
-      Text(patronTradition, style: textTheme.bodyLarge?.copyWith(height: 1.55)),
-      const SizedBox(height: 24),
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Eyebrow('Antes de recibirlo, rezá'),
-              const SizedBox(height: 10),
-              Text(
-                patronPrayer,
-                style: textTheme.bodyLarge?.copyWith(
-                  color: Palette.parchment,
-                  fontStyle: FontStyle.italic,
-                  height: 1.55,
-                ),
-              ),
-            ],
-          ),
+    return TwoColumnBody(
+      controller: _scroll,
+      header: [
+        Text(
+          'Un santo para ${widget.year}',
+          textAlign: TextAlign.center,
+          style: textTheme.headlineSmall?.copyWith(color: Palette.goldLight),
         ),
-      ),
-      const SizedBox(height: 28),
-      FilledButton.icon(
-        onPressed: _working ? null : () => _receive(_state.receivePatron),
-        icon: _working
-            ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : const Icon(Icons.auto_awesome_rounded),
-        label: const Text('RECIBIR MI SANTO PATRONO'),
-      ),
-      if (keepable != null) ...[
-        const SizedBox(height: 10),
-        OutlinedButton(
-          onPressed: _working ? null : () => _keep(keepable),
-          child: Text(
-            'Seguir otro año con ${keepable.name}',
-            textAlign: TextAlign.center,
-          ),
+        const SizedBox(height: 14),
+        const Center(child: Ornament()),
+        const SizedBox(height: 20),
+      ],
+      start: [
+        Text(
+          patronTradition,
+          style: textTheme.bodyLarge?.copyWith(height: 1.55),
         ),
       ],
-      const SizedBox(height: 16),
-      Text(
-        '$patronCaveat Se recibe uno por año y no se vuelve a sortear.',
-        textAlign: TextAlign.center,
-        style: textTheme.bodySmall?.copyWith(color: Palette.parchmentDim),
-      ),
-    ];
+      end: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Eyebrow('Antes de recibirlo, rezá'),
+                const SizedBox(height: 10),
+                Text(
+                  patronPrayer,
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: Palette.parchment,
+                    fontStyle: FontStyle.italic,
+                    height: 1.55,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 28),
+        FilledButton.icon(
+          onPressed: _working ? null : () => _receive(_state.receivePatron),
+          icon: _working
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.auto_awesome_rounded),
+          label: const Text('RECIBIR MI SANTO PATRONO'),
+        ),
+        if (keepable != null) ...[
+          const SizedBox(height: 10),
+          OutlinedButton(
+            onPressed: _working ? null : () => _keep(keepable),
+            child: Text(
+              'Seguir otro año con ${keepable.name}',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+        const SizedBox(height: 16),
+        Text(
+          '$patronCaveat Se recibe uno por año y no se vuelve a sortear.',
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall?.copyWith(color: Palette.parchmentDim),
+        ),
+      ],
+    );
   }
 
   List<Widget> _received(BuildContext context, PatronResult result) {
@@ -230,6 +238,9 @@ class _ReceivePatronScreenState extends State<ReceivePatronScreen> {
                 FilledButton(
                   onPressed: () => Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
+                      settings: RouteSettings(
+                        name: AppPaths.patronOf(result.year),
+                      ),
                       builder: (_) => PatronScreen(year: result.year),
                     ),
                   ),
@@ -250,9 +261,15 @@ class PatronScreen extends StatelessWidget {
 
   final int year;
 
-  static Future<void> open(BuildContext context, int year) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute(builder: (_) => PatronScreen(year: year)));
+  static Future<void> open(BuildContext context, int year) =>
+      Navigator.of(
+        context,
+      ).push(
+        MaterialPageRoute(
+          settings: RouteSettings(name: AppPaths.patronOf(year)),
+          builder: (_) => PatronScreen(year: year),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -263,22 +280,14 @@ class PatronScreen extends StatelessWidget {
       appBar: AppBar(title: Text('PATRONO $year')),
       body: patron == null
           ? const LoadingView()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
-                  children: _content(context, state, patron, [
-                    for (final p in patrons)
-                      if (p.year < year) p,
-                  ]),
-                ),
-              ),
-            ),
+          : _content(context, state, patron, [
+              for (final p in patrons)
+                if (p.year < year) p,
+            ]),
     );
   }
 
-  List<Widget> _content(
+  Widget _content(
     BuildContext context,
     AppState state,
     PatronView patron,
@@ -289,78 +298,85 @@ class PatronScreen extends StatelessWidget {
     final scores = state.cardFor(saint.id)?.scores;
     final feast = feastLong(saint.feastMonth, saint.feastDay);
     final prayer = saint.prayer?.trim() ?? '';
-    return [
-      Center(
-        child: GestureDetector(
-          onTap: () => SaintDetailScreen.open(context, saint.id),
-          child: SaintCard(saint: saint, scores: scores, width: 220),
+    return TwoColumnBody(
+      startFlex: 2,
+      endFlex: 3,
+      start: [
+        Center(
+          child: GestureDetector(
+            onTap: () => SaintDetailScreen.open(context, saint.id),
+            child: SaintCard(saint: saint, scores: scores, width: 220),
+          ),
         ),
-      ),
-      const SizedBox(height: 20),
-      Text(
-        patronInvocation(saint.name),
-        textAlign: TextAlign.center,
-        style: textTheme.titleLarge?.copyWith(color: Palette.goldLight),
-      ),
-      if (feast != null) ...[
-        const SizedBox(height: 6),
+        const SizedBox(height: 20),
         Text(
-          isFeastOn(saint, nowInArgentina())
-              ? '¡Hoy es su fiesta!'
-              : 'Su fiesta es el $feast',
+          patronInvocation(saint.name),
           textAlign: TextAlign.center,
-          style: textTheme.bodyMedium,
+          style: textTheme.titleLarge?.copyWith(color: Palette.goldLight),
+        ),
+        if (feast != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            isFeastOn(saint, nowInArgentina())
+                ? '¡Hoy es su fiesta!'
+                : 'Su fiesta es el $feast',
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium,
+          ),
+        ],
+        const SizedBox(height: 20),
+        OutlinedButton.icon(
+          onPressed: () => SaintDetailScreen.open(context, saint.id),
+          icon: const Icon(Icons.auto_stories_rounded),
+          label: const Text('LEER SU VIDA'),
+        ),
+        const SizedBox(height: 10),
+        ShareImageButton(
+          capture: (context) => capturePatron(
+            context,
+            saint: saint,
+            scores: scores,
+            year: patron.year,
+          ),
+          fileName: 'patrono-${patron.year}-${saint.slug}',
+          text:
+              'Mi ${patronWord(saint.name)} para ${patron.year}: ${saint.name}',
+          subject: 'Mi ${patronWord(saint.name)}',
+          link: saintUrl(saint),
+          label: 'COMPARTIR',
         ),
       ],
-      const SizedBox(height: 20),
-      OutlinedButton.icon(
-        onPressed: () => SaintDetailScreen.open(context, saint.id),
-        icon: const Icon(Icons.auto_stories_rounded),
-        label: const Text('LEER SU VIDA'),
-      ),
-      const SizedBox(height: 10),
-      ShareImageButton(
-        capture: (context) => capturePatron(
-          context,
-          saint: saint,
-          scores: scores,
-          year: patron.year,
-        ),
-        fileName: 'patrono-${patron.year}-${saint.slug}',
-        text: 'Mi ${patronWord(saint.name)} para ${patron.year}: ${saint.name}',
-        subject: 'Mi ${patronWord(saint.name)}',
-        label: 'COMPARTIR',
-      ),
-      if (prayer.isNotEmpty) ...[
-        const SizedBox(height: 28),
-        PrayerBlock(prayer: prayer),
-      ],
-      const SizedBox(height: 32),
-      const Eyebrow('Cómo caminar juntos este año'),
-      const SizedBox(height: 8),
-      for (final step in patronSteps)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: Icon(step.icon, color: Palette.gold),
-          title: Text(step.title),
-          subtitle: Text(step.text),
-        ),
-      if (earlier.isNotEmpty) ...[
-        const SizedBox(height: 24),
-        const Eyebrow('Te acompañaron antes'),
+      end: [
+        if (prayer.isNotEmpty) ...[
+          PrayerBlock(prayer: prayer),
+          const SizedBox(height: 32),
+        ],
+        const Eyebrow('Cómo caminar juntos este año'),
         const SizedBox(height: 8),
-        for (final p in earlier)
+        for (final step in patronSteps)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Text(
-              '${p.year}',
-              style: textTheme.titleMedium?.copyWith(color: Palette.gold),
-            ),
-            title: Text(p.saint.name),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => SaintDetailScreen.open(context, p.saint.id),
+            leading: Icon(step.icon, color: Palette.gold),
+            title: Text(step.title),
+            subtitle: Text(step.text),
           ),
+        if (earlier.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          const Eyebrow('Te acompañaron antes'),
+          const SizedBox(height: 8),
+          for (final p in earlier)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Text(
+                '${p.year}',
+                style: textTheme.titleMedium?.copyWith(color: Palette.gold),
+              ),
+              title: Text(p.saint.name),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => SaintDetailScreen.open(context, p.saint.id),
+            ),
+        ],
       ],
-    ];
+    );
   }
 }

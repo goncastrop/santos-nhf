@@ -1,19 +1,24 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
 import 'client.dart';
 import 'credits.dart';
 import 'notifications.dart';
+import 'routes.dart';
 import 'screens/home_shell.dart';
 import 'state/app_state.dart';
 import 'state/live_state.dart';
 import 'theme.dart';
+import 'url_reporter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Addresses like /santos/<slug>, without the #. Nothing outside the web.
+  usePathUrlStrategy();
   await initializeClient();
   runApp(const SantosApp());
 }
@@ -25,7 +30,7 @@ class SantosApp extends StatefulWidget {
   State<SantosApp> createState() => _SantosAppState();
 }
 
-class _SantosAppState extends State<SantosApp> {
+class _SantosAppState extends State<SantosApp> with WidgetsBindingObserver {
   final _state = AppState();
   final _live = LiveState();
 
@@ -35,7 +40,22 @@ class _SantosAppState extends State<SantosApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _live.addListener(_onLiveChanged);
+  }
+
+  /// An address typed while the app is open. Registered before MaterialApp, so
+  /// it takes the address before the Navigator, which would stack a second
+  /// shell for a tab.
+  @override
+  Future<bool> didPushRouteInformation(RouteInformation info) async {
+    final navigator = navigatorKey.currentState;
+    if (navigator == null) return false;
+    final location = AppLocation.parse(info.uri.toString());
+    navigator.popUntil((route) => route.isFirst);
+    location.showTab();
+    if (location.route case final route?) unawaited(navigator.push(route));
+    return true;
   }
 
   /// A physical prize just won: fetches it, so Hoy and Perfil offer to claim
@@ -51,6 +71,7 @@ class _SantosAppState extends State<SantosApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _live.removeListener(_onLiveChanged);
     _state.dispose();
     _live.dispose();
@@ -85,7 +106,18 @@ class _SantosAppState extends State<SantosApp> {
             },
           ),
           navigatorKey: navigatorKey,
-          home: const _AuthGate(),
+          navigatorObservers: [urlReporter],
+          // Required next to onGenerateInitialRoutes. Nothing pushes by name:
+          // the first screen and typed addresses go through AppLocation.
+          onGenerateRoute: (_) =>
+              MaterialPageRoute<void>(builder: (_) => const _AuthGate()),
+          onGenerateInitialRoutes: (initial) {
+            final location = AppLocation.parse(initial)..showTab();
+            return [
+              MaterialPageRoute<void>(builder: (_) => const _AuthGate()),
+              ?location.route,
+            ];
+          },
         ),
       ),
     );

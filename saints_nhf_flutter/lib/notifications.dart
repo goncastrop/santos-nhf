@@ -13,6 +13,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'client.dart';
 import 'screens/home_shell.dart';
 import 'screens/play/duel_screen.dart';
+import 'utils/app_paths.dart';
 import 'state/local_cache.dart';
 
 /// Firebase project of the app, passed when building, like the Google client
@@ -307,7 +308,10 @@ class Notifications {
     if (!client.auth.isAuthenticated) return;
     unawaited(
       navigator.push(
-        MaterialPageRoute<void>(builder: (_) => DuelScreen(duelId: duelId)),
+        MaterialPageRoute<void>(
+          settings: RouteSettings(name: AppPaths.duel(duelId)),
+          builder: (_) => DuelScreen(duelId: duelId),
+        ),
       ),
     );
   }

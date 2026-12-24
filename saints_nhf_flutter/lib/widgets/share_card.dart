@@ -5,11 +5,13 @@ import 'package:file_saver/file_saver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:saints_nhf_client/saints_nhf_client.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../credits.dart';
 import '../theme.dart';
+import '../utils/app_paths.dart';
 import '../utils/feast.dart';
 import '../utils/patron.dart';
 import 'common.dart';
@@ -365,6 +367,10 @@ Future<Uint8List> captureShareImage(
   }
 }
 
+/// El link a la ficha de [saint], que se lee sin cuenta ni app. Siempre al
+/// sitio público: el que lo recibe no está en esta máquina ni en este teléfono.
+String saintUrl(SaintInfo saint) => '$siteUrl${AppPaths.saint(saint.slug)}';
+
 /// Botón de compartir de la ficha: arma la imagen y la pasa al menú de
 /// compartir del sistema.
 ///
@@ -386,6 +392,7 @@ class ShareCardButton extends StatelessWidget {
     fileName: saint.slug,
     text: '${saint.name} · El santo del día de $programName',
     subject: saint.name,
+    link: saintUrl(saint),
     label: 'COMPARTIR LA TARJETA',
   );
 }
@@ -400,6 +407,7 @@ class ShareImageButton extends StatefulWidget {
     required this.text,
     required this.subject,
     required this.label,
+    this.link,
   });
 
   final Future<Uint8List> Function(BuildContext context) capture;
@@ -409,6 +417,9 @@ class ShareImageButton extends StatefulWidget {
   final String text;
   final String subject;
   final String label;
+
+  /// Va en un renglón aparte después del texto.
+  final String? link;
 
   @override
   State<ShareImageButton> createState() => _ShareImageButtonState();
@@ -430,7 +441,7 @@ class _ShareImageButtonState extends State<ShareImageButton> {
             // XFile.fromData no tiene ruta y algunas plataformas necesitan el
             // nombre aparte.
             fileNameOverrides: [name],
-            text: widget.text,
+            text: [widget.text, ?widget.link].join('\n'),
             subject: widget.subject,
             // En iPad y en Mac la hoja de compartir sale de acá.
             sharePositionOrigin: _origin(),
@@ -448,11 +459,12 @@ class _ShareImageButtonState extends State<ShareImageButton> {
           fileExtension: 'png',
           mimeType: MimeType.png,
         );
+        final copied = await _copyLink();
         if (mounted) {
           showMessage(
             context,
             'Tu navegador no puede compartir archivos: te descargamos la '
-            'imagen. Desde el celular, el botón abre el menú para compartir.',
+            'imagen${copied ? ' y copiamos el link' : ''}. Desde el celular, el botón abre el menú para compartir.',
           );
         }
       }
@@ -463,6 +475,18 @@ class _ShareImageButtonState extends State<ShareImageButton> {
       }
     } finally {
       if (mounted) setState(() => _working = false);
+    }
+  }
+
+  /// La imagen descargada va sola: el link queda listo para pegar al lado.
+  Future<bool> _copyLink() async {
+    final link = widget.link;
+    if (link == null) return false;
+    try {
+      await Clipboard.setData(ClipboardData(text: link));
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 

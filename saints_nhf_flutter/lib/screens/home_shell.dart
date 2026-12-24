@@ -4,6 +4,8 @@ import '../help_content.dart';
 import '../state/app_state.dart';
 import '../state/local_cache.dart';
 import '../theme.dart';
+import '../url_reporter.dart';
+import '../utils/app_paths.dart';
 import '../utils/feast.dart';
 import '../widgets/common.dart';
 import 'album_screen.dart';
@@ -24,16 +26,20 @@ class HomeShell extends StatefulWidget {
 
   static const todayTab = 0;
   static const catalogTab = 1;
+  static const albumTab = 2;
+  static const playTab = 3;
+  static const friendsTab = 4;
 
-  /// A tab asked for from outside the shell, such as a tapped notification.
+  /// A tab asked for from outside the shell, such as a tapped notification
+  /// or a web address, with the view of the Santos tab when it names one.
   /// Kept until the shell takes it, so it also works when it comes before the
   /// shell is built.
-  static final _requestedTab = ValueNotifier<int?>(null);
+  static final _requestedTab = ValueNotifier<(int, ExploreView?)?>(null);
 
-  static void showTab(int index) {
+  static void showTab(int index, {ExploreView? view}) {
     // Set to null first so asking twice for the same tab still notifies.
     _requestedTab.value = null;
-    _requestedTab.value = index;
+    _requestedTab.value = (index, view);
   }
 
   @override
@@ -42,6 +48,7 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = HomeShell.todayTab;
+  ExploreView _view = ExploreView.list;
 
   /// Whether the account was there on the last build. Null before the first.
   bool? _wasSignedIn;
@@ -71,17 +78,33 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   void _takeRequestedTab() {
-    final tab = HomeShell._requestedTab.value;
-    if (tab == null) return;
+    final requested = HomeShell._requestedTab.value;
+    if (requested == null) return;
     HomeShell._requestedTab.value = null;
-    _chosen = true;
-    if (mounted) setState(() => _index = tab);
+    final (tab, view) = requested;
+    _choose(tab, view: view);
+  }
+
+  void _choose(int tab, {ExploreView? view}) {
+    setState(() {
+      _chosen = true;
+      _index = tab;
+      _view = view ?? _view;
+    });
+    // Until the reader picks a tab the address stays at "/": which tab opens
+    // there depends on having an account.
+    urlReporter.home = tab == HomeShell.catalogTab
+        ? _view.path
+        : AppPaths.tabs[tab];
   }
 
   /// La primera vez que se abre la app en este dispositivo, la bienvenida.
   /// Se marca como vista al mostrarla y no al terminarla: el que la saltea
   /// tampoco quiere verla de nuevo.
   Future<void> _maybeWelcome() async {
+    // Someone who follows a link to a saint came to read about that saint:
+    // the welcome waits for a visit that starts here.
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
     final cache = LocalCache();
     if (await cache.welcomeSeen()) return;
     await cache.markWelcomeSeen();
@@ -129,7 +152,10 @@ class _HomeShellState extends State<HomeShell> {
                 color: Palette.gold,
               ),
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                MaterialPageRoute(
+                  settings: const RouteSettings(name: AppPaths.profile),
+                  builder: (_) => const ProfileScreen(),
+                ),
               ),
             ),
         ],
@@ -147,8 +173,8 @@ class _HomeShellState extends State<HomeShell> {
             Expanded(
               child: IndexedStack(
                 index: _index,
-                children: const [
-                  AccountGate(
+                children: [
+                  const AccountGate(
                     title: 'Tu carta del día',
                     message:
                         'Con una cuenta recibís una carta nueva cada día, '
@@ -156,15 +182,19 @@ class _HomeShellState extends State<HomeShell> {
                     icon: Icons.wb_twilight_rounded,
                     child: TodayScreen(),
                   ),
-                  ExploreScreen(),
-                  AccountGate(
+                  ExploreScreen(
+                    view: _view,
+                    onChanged: (view) =>
+                        _choose(HomeShell.catalogTab, view: view),
+                  ),
+                  const AccountGate(
                     title: 'Tu álbum',
                     message:
                         'Las cartas que vas coleccionando se guardan en tu '
                         'cuenta, con los puntajes de cada santo.',
                     child: AlbumScreen(),
                   ),
-                  AccountGate(
+                  const AccountGate(
                     title: 'Jugar',
                     message:
                         'Los duelos y los juegos usan las cartas de tu '
@@ -172,7 +202,7 @@ class _HomeShellState extends State<HomeShell> {
                     icon: Icons.sports_esports_rounded,
                     child: PlayScreen(),
                   ),
-                  AccountGate(
+                  const AccountGate(
                     title: 'Amigos',
                     message:
                         'Sumá amigos con su código, mirá sus álbumes y '
@@ -188,10 +218,7 @@ class _HomeShellState extends State<HomeShell> {
       },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() {
-          _chosen = true;
-          _index = i;
-        }),
+        onDestinationSelected: _choose,
         destinations: [
           const NavigationDestination(
             icon: Icon(Icons.wb_twilight_outlined),
