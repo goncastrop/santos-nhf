@@ -144,7 +144,7 @@ class PatronService {
           saint: await SaintMapper.toInfo(session, saint),
           scores: SaintMapper.toScores(saint),
           obtainedAt: card.obtainedAt,
-          source: card.source,
+          source: CollectionService.sourceForApp(card.source),
         ),
         cardIsNew: cardIsNew,
         status: await status(session, authUserId, now: now, transaction: tx),

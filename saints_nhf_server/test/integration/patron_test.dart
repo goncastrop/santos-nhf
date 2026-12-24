@@ -55,7 +55,6 @@ void main() {
       final first = await endpoints.patron.receive(user);
       expect(first.year, before.receivableYear);
       expect(first.cardIsNew, isTrue);
-      expect(first.card.source, CardSource.patron);
       expect(first.card.saint.slug, isNot('borrador'));
       expect(first.status.receivableYear, isNull);
 
@@ -64,6 +63,27 @@ void main() {
       expect(second.cardIsNew, isFalse);
       expect(await cards(), 1);
       expect(await YearPatron.db.count(session), 1);
+    });
+
+    test('when the card came with the patron then no call sends the apps a '
+        'source that older builds cannot read', () async {
+      final result = await endpoints.patron.receive(user);
+      final saintId = result.card.saint.id;
+      final row = await UserSaintCard.db.findFirstRow(
+        session,
+        where: (t) => t.authUserId.equals(me) & t.saintId.equals(saintId),
+      );
+      expect(row!.source, CardSource.patron);
+
+      final overview = await endpoints.collection.overview(user);
+      final detail = await endpoints.saint.detail(user, saintId);
+      final sent = [
+        result.card.source,
+        detail.card!.source,
+        for (final c in overview.cards) c.source,
+      ];
+      expect(overview.cards.map((c) => c.saint.id), contains(saintId));
+      expect(sent, isNot(contains(CardSource.patron)));
     });
 
     test('when the card was already in the album then it is not given '

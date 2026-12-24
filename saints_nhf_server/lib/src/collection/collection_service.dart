@@ -21,6 +21,13 @@ class CollectionService {
     Transaction? transaction,
   }) => ProfileService.ensure(session, authUserId, transaction: transaction);
 
+  /// The source of a card as the apps get it. Android builds from before the
+  /// patron saint do not know [CardSource.patron], and one card with it would
+  /// keep them from reading the whole album. No app shows the source, so they
+  /// all get one that every build knows; the table keeps the real one.
+  static CardSource sourceForApp(CardSource source) =>
+      source == CardSource.patron ? CardSource.starter : source;
+
   /// The user's card for [saint], or null when not collected.
   static Future<CollectedCard?> cardFor(
     Session session,
@@ -37,7 +44,7 @@ class CollectionService {
       saint: await SaintMapper.toInfo(session, saint),
       scores: SaintMapper.toScores(saint),
       obtainedAt: row.obtainedAt,
-      source: row.source,
+      source: sourceForApp(row.source),
     );
   }
 
@@ -70,7 +77,7 @@ class CollectionService {
           saint: infos[i],
           scores: SaintMapper.toScores(saints[i]),
           obtainedAt: rows[i].obtainedAt,
-          source: rows[i].source,
+          source: sourceForApp(rows[i].source),
         ),
     ];
   }

@@ -114,7 +114,9 @@ Build for multiple users, use Serverpod's built-in authentication, which is alre
   se recibe: en diciembre, ya el siguiente. Sale al azar entre los publicados que no tuvo en años
   anteriores, no se vuelve a sortear (otra llamada devuelve el mismo) y trae su carta con
   `CardSource.patron` si faltaba. `keep` conserva el del año anterior. Si el santo se despublica,
-  se puede recibir otro. Toma el mismo candado que la carta del día
+  se puede recibir otro. A las apps ese origen les llega como `starter`
+  (`CollectionService.sourceForApp`), porque las versiones de Android anteriores no lo conocen y
+  no podrían leer el álbum. Toma el mismo candado que la carta del día
   (`CollectionService.lockedProfile`).
 - `codes/`: códigos de desbloqueo (`UnlockCode`, `UnlockRedemption`), canje en
   `CollectionService.redeem` y `AdminCodesEndpoint`.
