@@ -13,6 +13,7 @@
 import 'package:saints_nhf_client/src/protocol/protocol.dart' as _ipd1p8hh;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import '../collection/collection_overview.dart' as _ihn5g4it;
+import '../patron/patron_status.dart' as _iyjddlmg;
 import '../questions/daily_quiz.dart' as _i21uyarw;
 import '../saints/patch_note_entry.dart' as _imkvschn;
 import '../saints/saint_info.dart' as _i38p9z6b;
@@ -28,6 +29,7 @@ abstract class LocalSnapshot
     this.profile,
     this.quiz,
     required this.patchNotes,
+    this.patrons,
     required this.savedAt,
   });
 
@@ -37,6 +39,7 @@ abstract class LocalSnapshot
     _icojo0ez.MyProfile? profile,
     _i21uyarw.DailyQuiz? quiz,
     required List<_imkvschn.PatchNoteEntry> patchNotes,
+    _iyjddlmg.PatronStatus? patrons,
     required DateTime savedAt,
   }) = _LocalSnapshotImpl;
 
@@ -64,6 +67,11 @@ abstract class LocalSnapshot
           .deserialize<List<_imkvschn.PatchNoteEntry>>(
             jsonSerialization['patchNotes'],
           ),
+      patrons: jsonSerialization['patrons'] == null
+          ? null
+          : _ipd1p8hh.Protocol().deserialize<_iyjddlmg.PatronStatus>(
+              jsonSerialization['patrons'],
+            ),
       savedAt: _isc.DateTimeJsonExtension.fromJson(
         jsonSerialization['savedAt'],
       ),
@@ -80,6 +88,8 @@ abstract class LocalSnapshot
 
   List<_imkvschn.PatchNoteEntry> patchNotes;
 
+  _iyjddlmg.PatronStatus? patrons;
+
   DateTime savedAt;
 
   /// Returns a shallow copy of this [LocalSnapshot]
@@ -92,6 +102,7 @@ abstract class LocalSnapshot
     _icojo0ez.MyProfile? profile = const _UndefinedLocalSnapshot$profile(),
     _i21uyarw.DailyQuiz? quiz = const _UndefinedLocalSnapshot$quiz(),
     List<_imkvschn.PatchNoteEntry>? patchNotes,
+    _iyjddlmg.PatronStatus? patrons = const _UndefinedLocalSnapshot$patrons(),
     DateTime? savedAt,
   });
   @override
@@ -103,6 +114,7 @@ abstract class LocalSnapshot
       if (profile != null) 'profile': profile?.toJson(),
       if (quiz != null) 'quiz': quiz?.toJson(),
       'patchNotes': patchNotes.toJson(valueToJson: (v) => v.toJson()),
+      if (patrons != null) 'patrons': patrons?.toJson(),
       'savedAt': savedAt.toJson(),
     };
   }
@@ -118,6 +130,7 @@ abstract class LocalSnapshot
       'patchNotes': patchNotes.toJson(
         valueToJson: (v) => v.toJsonForProtocol(),
       ),
+      if (patrons != null) 'patrons': patrons?.toJsonForProtocol(),
       'savedAt': savedAt.toJson(),
     };
   }
@@ -143,6 +156,11 @@ class _UndefinedLocalSnapshot$quiz extends _isc.UndefinedSentinel
   const _UndefinedLocalSnapshot$quiz();
 }
 
+class _UndefinedLocalSnapshot$patrons extends _isc.UndefinedSentinel
+    implements _iyjddlmg.PatronStatus {
+  const _UndefinedLocalSnapshot$patrons();
+}
+
 class _LocalSnapshotImpl extends LocalSnapshot {
   _LocalSnapshotImpl({
     required List<_i38p9z6b.SaintInfo> catalog,
@@ -150,6 +168,7 @@ class _LocalSnapshotImpl extends LocalSnapshot {
     _icojo0ez.MyProfile? profile,
     _i21uyarw.DailyQuiz? quiz,
     required List<_imkvschn.PatchNoteEntry> patchNotes,
+    _iyjddlmg.PatronStatus? patrons,
     required DateTime savedAt,
   }) : super._(
          catalog: catalog,
@@ -157,6 +176,7 @@ class _LocalSnapshotImpl extends LocalSnapshot {
          profile: profile,
          quiz: quiz,
          patchNotes: patchNotes,
+         patrons: patrons,
          savedAt: savedAt,
        );
 
@@ -171,6 +191,7 @@ class _LocalSnapshotImpl extends LocalSnapshot {
     _icojo0ez.MyProfile? profile = const _UndefinedLocalSnapshot$profile(),
     _i21uyarw.DailyQuiz? quiz = const _UndefinedLocalSnapshot$quiz(),
     List<_imkvschn.PatchNoteEntry>? patchNotes,
+    _iyjddlmg.PatronStatus? patrons = const _UndefinedLocalSnapshot$patrons(),
     DateTime? savedAt,
   }) {
     return LocalSnapshot(
@@ -184,6 +205,9 @@ class _LocalSnapshotImpl extends LocalSnapshot {
       quiz: quiz is _isc.UndefinedSentinel ? this.quiz?.copyWith() : quiz,
       patchNotes:
           patchNotes ?? this.patchNotes.map((e0) => e0.copyWith()).toList(),
+      patrons: patrons is _isc.UndefinedSentinel
+          ? this.patrons?.copyWith()
+          : patrons,
       savedAt: savedAt ?? this.savedAt,
     );
   }

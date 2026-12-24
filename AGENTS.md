@@ -109,6 +109,13 @@ Build for multiple users, use Serverpod's built-in authentication, which is alre
   por `PushService.sender`: hoy `LogPushSender`, que lo escribe en el log porque Firebase no está
   configurado; los tests ponen uno que graba. `duel/duel_notifications.dart` decide el aviso de
   cada jugada comparando el duelo antes y después (`DuelMark`), así una ronda suena una sola vez.
+- `patron/`: el santo patrono del año (`YearPatron` en la tabla `year_patron`, uno por jugador y
+  año calendario argentino, `PatronService`, `PatronEndpoint`). `yearOffered` decide para qué año
+  se recibe: en diciembre, ya el siguiente. Sale al azar entre los publicados que no tuvo en años
+  anteriores, no se vuelve a sortear (otra llamada devuelve el mismo) y trae su carta con
+  `CardSource.patron` si faltaba. `keep` conserva el del año anterior. Si el santo se despublica,
+  se puede recibir otro. Toma el mismo candado que la carta del día
+  (`CollectionService.lockedProfile`).
 - `codes/`: códigos de desbloqueo (`UnlockCode`, `UnlockRedemption`), canje en
   `CollectionService.redeem` y `AdminCodesEndpoint`.
 - `admin/csv_catalog.dart` + `AdminCatalogEndpoint`: export/import CSV de santos, preguntas,
@@ -247,6 +254,10 @@ por los endpoints admin. El catálogo público nunca los incluye.
   sola vez según la marca de `LocalCache.welcomeSeen`). Las dos se abren también desde Perfil, y
   la guía desde el signo de pregunta de la barra de arriba. `widgets/holiness_card.dart` es la
   cita del día en la pestaña Hoy.
+- `patron_content.dart`: los textos del santo patrono del año (la costumbre, la oración y cómo
+  caminar con él), también para editar a mano. Las pantallas están en `screens/patron_screen.dart`
+  y la tarjeta de Hoy en `widgets/patron_card.dart`. La colección se recarga recién cuando termina
+  el giro de la carta, para que el festejo del álbum completo no lo tape.
 - `church_events.dart`: los concilios ecuménicos y los hechos grandes de la Iglesia
   (`ChurchEvent`, lista `churchEvents`), también para editar a mano. La línea de tiempo los
   dibuja de fondo; `churchEventsBetween` deja solo los que caen dentro de los años que cubren

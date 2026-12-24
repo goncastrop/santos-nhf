@@ -1,6 +1,6 @@
 # Política de privacidad de Santos NHF
 
-*Última actualización: 21 de diciembre de 2026*
+*Última actualización: 23 de diciembre de 2026*
 
 Santos NHF es la app de la sección "El santo del día" del programa *No Hacemos Fotocopias*.
 Acá contamos qué datos guarda la app, para qué los usa y qué podés hacer con ellos. La
@@ -37,6 +37,7 @@ No tenemos acceso a tu contraseña de Google ni a nada más de tu cuenta.
   podés cambiar, y tu código de amigo.
 - **Tu álbum.** Qué cartas tenés, cuándo y cómo las conseguiste, y los códigos del programa que
   canjeaste.
+- **Tu santo patrono.** Qué santo te tocó cada año y cuándo lo recibiste. Solo lo ves vos.
 - **Tus juegos.** Las preguntas que respondiste y si acertaste: la pregunta del día, La
   Letanía, los duelos y la trivia en vivo. En la trivia también guardamos cuánto tardaste en
   responder, porque de eso dependen los puntos. También guardamos tus rachas, tus récords y
@@ -113,7 +114,7 @@ a la ley.
 
 Guardamos tus datos mientras tengas la cuenta. Podés borrarla cuando quieras desde la app, en
 Perfil → Borrar mi cuenta (los pasos, también sin la app, están en
-[Cómo borrar tu cuenta](/borrar-cuenta)): se eliminan en el momento tu cuenta, tu perfil, tu álbum, tus juegos,
+[Cómo borrar tu cuenta](/borrar-cuenta)): se eliminan en el momento tu cuenta, tu perfil, tu álbum, tus santos patronos, tus juegos,
 tus lecturas, tus amigos y tus duelos. En los resultados de las trivias que hayas ganado, tu nombre pasa a
 decir "Cuenta borrada". Por un tiempo pueden seguir en las copias de seguridad de la
 base de datos, que guardamos 14 días y después se borran solas.

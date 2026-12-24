@@ -17,7 +17,8 @@ enum CardSource implements _is.SerializableModel {
   starter,
   daily,
   code,
-  live;
+  live,
+  patron;
 
   static CardSource fromJson(String name) {
     switch (name) {
@@ -29,6 +30,8 @@ enum CardSource implements _is.SerializableModel {
         return CardSource.code;
       case 'live':
         return CardSource.live;
+      case 'patron':
+        return CardSource.patron;
       default:
         throw ArgumentError(
           'Value "$name" cannot be converted to "CardSource"',

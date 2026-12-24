@@ -78,6 +78,9 @@ import 'live/live_winner_view.dart' as _i0z8s1jl;
 import 'live/my_prize.dart' as _i2yj1bgo;
 import 'live/my_prizes.dart' as _iwhggbfc;
 import 'meetings/saint_meeting.dart' as _idj7zim5;
+import 'patron/patron_result.dart' as _izmdqkw5;
+import 'patron/patron_status.dart' as _ipseg84s;
+import 'patron/patron_view.dart' as _iorlb5od;
 import 'push/push_device.dart' as _ip4fw7b0;
 import 'push/push_exception.dart' as _ivukvjjp;
 import 'push/push_platform.dart' as _i3fbfryv;
@@ -154,6 +157,9 @@ export 'live/live_winner_view.dart';
 export 'live/my_prize.dart';
 export 'live/my_prizes.dart';
 export 'meetings/saint_meeting.dart';
+export 'patron/patron_result.dart';
+export 'patron/patron_status.dart';
+export 'patron/patron_view.dart';
 export 'push/push_device.dart';
 export 'push/push_exception.dart';
 export 'push/push_platform.dart';
@@ -245,6 +251,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2yj1bgo.MyPrize>,
           _isc.getType<_iwhggbfc.MyPrizes>,
           _isc.getType<_idj7zim5.SaintMeeting>,
+          _isc.getType<_izmdqkw5.PatronResult>,
+          _isc.getType<_ipseg84s.PatronStatus>,
+          _isc.getType<_iorlb5od.PatronView>,
           _isc.getType<_ip4fw7b0.PushDevice>,
           _isc.getType<_ivukvjjp.PushException>,
           _isc.getType<_i3fbfryv.PushPlatform>,
@@ -321,6 +330,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2yj1bgo.MyPrize?>,
           _isc.getType<_iwhggbfc.MyPrizes?>,
           _isc.getType<_idj7zim5.SaintMeeting?>,
+          _isc.getType<_izmdqkw5.PatronResult?>,
+          _isc.getType<_ipseg84s.PatronStatus?>,
+          _isc.getType<_iorlb5od.PatronView?>,
           _isc.getType<_ip4fw7b0.PushDevice?>,
           _isc.getType<_ivukvjjp.PushException?>,
           _isc.getType<_i3fbfryv.PushPlatform?>,
@@ -371,6 +383,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_i0z8s1jl.LiveWinnerView>>,
           _isc.getType<List<_i0z8s1jl.LiveWinnerView>?>,
           _isc.getType<List<_i2yj1bgo.MyPrize>>,
+          _isc.getType<List<_iorlb5od.PatronView>>,
           _isc.getType<List<_i1mhooeb.ScoreChange>>,
           _isc.getType<List<_i85g2sm6.SaintTitle>>,
           _isc.getType<List<_i85g2sm6.SaintTitle>?>,
@@ -440,6 +453,9 @@ class Protocol extends _isc.SerializationManager
           'MyPrize',
           'MyPrizes',
           'SaintMeeting',
+          'PatronResult',
+          'PatronStatus',
+          'PatronView',
           'PushDevice',
           'PushException',
           'PushPlatform',
@@ -625,6 +641,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _idj7zim5.SaintMeeting) {
       return _idj7zim5.SaintMeeting.fromJson(data) as T;
+    }
+    if (t == _izmdqkw5.PatronResult) {
+      return _izmdqkw5.PatronResult.fromJson(data) as T;
+    }
+    if (t == _ipseg84s.PatronStatus) {
+      return _ipseg84s.PatronStatus.fromJson(data) as T;
+    }
+    if (t == _iorlb5od.PatronView) {
+      return _iorlb5od.PatronView.fromJson(data) as T;
     }
     if (t == _ip4fw7b0.PushDevice) {
       return _ip4fw7b0.PushDevice.fromJson(data) as T;
@@ -876,6 +901,15 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_idj7zim5.SaintMeeting?>()) {
       return (data != null ? _idj7zim5.SaintMeeting.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_izmdqkw5.PatronResult?>()) {
+      return (data != null ? _izmdqkw5.PatronResult.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ipseg84s.PatronStatus?>()) {
+      return (data != null ? _ipseg84s.PatronStatus.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iorlb5od.PatronView?>()) {
+      return (data != null ? _iorlb5od.PatronView.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_ip4fw7b0.PushDevice?>()) {
       return (data != null ? _ip4fw7b0.PushDevice.fromJson(data) : null) as T;
     }
@@ -1082,6 +1116,12 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_iorlb5od.PatronView>) {
+      return (data as List)
+              .map((e) => deserialize<_iorlb5od.PatronView>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i1mhooeb.ScoreChange>) {
       return (data as List)
               .map((e) => deserialize<_i1mhooeb.ScoreChange>(e))
@@ -1270,6 +1310,9 @@ class Protocol extends _isc.SerializationManager
       _i2yj1bgo.MyPrize => 'MyPrize',
       _iwhggbfc.MyPrizes => 'MyPrizes',
       _idj7zim5.SaintMeeting => 'SaintMeeting',
+      _izmdqkw5.PatronResult => 'PatronResult',
+      _ipseg84s.PatronStatus => 'PatronStatus',
+      _iorlb5od.PatronView => 'PatronView',
       _ip4fw7b0.PushDevice => 'PushDevice',
       _ivukvjjp.PushException => 'PushException',
       _i3fbfryv.PushPlatform => 'PushPlatform',
@@ -1401,6 +1444,12 @@ class Protocol extends _isc.SerializationManager
         return 'MyPrizes';
       case _idj7zim5.SaintMeeting():
         return 'SaintMeeting';
+      case _izmdqkw5.PatronResult():
+        return 'PatronResult';
+      case _ipseg84s.PatronStatus():
+        return 'PatronStatus';
+      case _iorlb5od.PatronView():
+        return 'PatronView';
       case _ip4fw7b0.PushDevice():
         return 'PushDevice';
       case _ivukvjjp.PushException():
@@ -1618,6 +1667,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SaintMeeting') {
       return deserialize<_idj7zim5.SaintMeeting>(data['data']);
+    }
+    if (dataClassName == 'PatronResult') {
+      return deserialize<_izmdqkw5.PatronResult>(data['data']);
+    }
+    if (dataClassName == 'PatronStatus') {
+      return deserialize<_ipseg84s.PatronStatus>(data['data']);
+    }
+    if (dataClassName == 'PatronView') {
+      return deserialize<_iorlb5od.PatronView>(data['data']);
     }
     if (dataClassName == 'PushDevice') {
       return deserialize<_ip4fw7b0.PushDevice>(data['data']);

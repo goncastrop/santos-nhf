@@ -30,6 +30,7 @@ Se borra todo lo que está asociado a tu cuenta:
 - Tu cuenta: el email, la contraseña y la vinculación con Google, si ingresabas con Google.
 - Tu perfil: el nombre público y el código de amigo.
 - Tu álbum, con todas las tarjetas.
+- Tus santos patronos, el de este año y los anteriores.
 - Tus rachas, tus puntajes y tus respuestas en la pregunta del día, La Letanía y la trivia en
   vivo.
 - Qué fichas de santos abriste y si tocaste el link al programa.

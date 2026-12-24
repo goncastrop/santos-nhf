@@ -1,0 +1,9 @@
+### The player's patron saints, and whether one is waiting to be received.
+class: PatronStatus
+fields:
+  ### Newest year first. In December it can start with next year's.
+  patrons: List<PatronView>
+  ### The year a patron can be received for now, null when already received.
+  receivableYear: int?
+  ### Last year's patron, when the player may keep it for [receivableYear].
+  keepable: SaintInfo?

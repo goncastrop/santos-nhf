@@ -7,4 +7,5 @@ fields:
   profile: MyProfile?
   quiz: DailyQuiz?
   patchNotes: List<PatchNoteEntry>
+  patrons: PatronStatus?
   savedAt: DateTime

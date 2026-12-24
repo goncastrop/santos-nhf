@@ -103,6 +103,10 @@ live:
 livePrize:
   - mine:
   - claim:
+patron:
+  - status:
+  - receive:
+  - keep:
 push:
   - registerDevice:
   - unregisterDevice:

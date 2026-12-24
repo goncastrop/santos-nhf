@@ -112,7 +112,7 @@ class CollectionService {
   /// then read the flag it wrote. The profile is created first on purpose:
   /// locking a row that does not exist yet locks nothing, and it is the upsert
   /// in [ProfileService.ensure] that serializes the very first pair of calls.
-  static Future<PlayerProfile> _lockedProfile(
+  static Future<PlayerProfile> lockedProfile(
     Session session,
     UuidValue authUserId,
     Transaction tx,
@@ -134,7 +134,7 @@ class CollectionService {
     UuidValue authUserId,
   ) async {
     return session.db.transaction((tx) async {
-      final profile = await _lockedProfile(session, authUserId, tx);
+      final profile = await lockedProfile(session, authUserId, tx);
       if (profile.starterGranted) return const [];
       final missing = await missingSaints(session, authUserId, transaction: tx);
       missing.shuffle(_random);
@@ -184,7 +184,7 @@ class CollectionService {
       // Same race as the starter pack: without the lock, two taps (or a retry
       // after a slow response) both read a day key that has not been written
       // yet and both grant a card.
-      final profile = await _lockedProfile(session, authUserId, tx);
+      final profile = await lockedProfile(session, authUserId, tx);
       final today = todayKey();
       if (profile.lastDailyClaimDay == today) {
         throw CollectionException(

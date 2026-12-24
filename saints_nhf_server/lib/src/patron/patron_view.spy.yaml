@@ -1,0 +1,6 @@
+### A player's patron saint of one year.
+class: PatronView
+fields:
+  year: int
+  saint: SaintInfo
+  receivedAt: DateTime

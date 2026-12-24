@@ -23,6 +23,9 @@ class AppState extends ChangeNotifier {
   /// Physical prizes the player won in the live trivia.
   MyPrizes? prizes;
 
+  /// The saints that accompany the player, one per year.
+  PatronStatus? patrons;
+
   /// The kinds of notification the player turned off. Null where the phone
   /// has no notifications (the web) or before it loads.
   PushPreferences? pushPreferences;
@@ -164,6 +167,7 @@ class AppState extends ChangeNotifier {
         quiz = signedIn ? cached.quiz : null;
         // Only admins see the patch notes; an older snapshot may hold them.
         patchNotes = signedIn ? cached.patchNotes : null;
+        patrons = signedIn ? cached.patrons : null;
         cachedAt = cached.savedAt;
         notifyListeners();
       }
@@ -179,6 +183,7 @@ class AppState extends ChangeNotifier {
         quiz = null;
         duels = null;
         prizes = null;
+        patrons = null;
       } else {
         final results = await Future.wait<Object>([
           client.saint.list(),
@@ -219,6 +224,7 @@ class AppState extends ChangeNotifier {
         refreshPatchNotes(),
         refreshDuels(),
         refreshPrizes(),
+        refreshPatrons(),
         refreshPushPreferences(),
       ]);
     } else {
@@ -240,6 +246,7 @@ class AppState extends ChangeNotifier {
         profile: profile,
         quiz: quiz,
         patchNotes: patchNotes ?? const [],
+        patrons: patrons,
         savedAt: now,
       ),
     );
@@ -332,6 +339,28 @@ class AppState extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<void> refreshPatrons() async {
+    try {
+      patrons = await client.patron.status();
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  /// Receives this year's patron saint. It does not reload the collection
+  /// when the card is new: the screen does it once the card has turned.
+  Future<PatronResult> receivePatron() => _patron(client.patron.receive());
+
+  /// Keeps last year's patron for another year.
+  Future<PatronResult> keepPatron() => _patron(client.patron.keep());
+
+  Future<PatronResult> _patron(Future<PatronResult> call) async {
+    final result = await call;
+    patrons = result.status;
+    notifyListeners();
+    unawaited(_persist());
+    return result;
+  }
+
   Future<void> claimPrize(int prizeId, String email) async {
     prizes = await client.livePrize.claim(prizeId, email);
     notifyListeners();
@@ -382,6 +411,7 @@ class AppState extends ChangeNotifier {
     patchNotes = null;
     duels = null;
     prizes = null;
+    patrons = null;
     pushPreferences = null;
     error = null;
     pendingStarterCards = const [];

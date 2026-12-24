@@ -49,6 +49,10 @@ import 'package:saints_nhf_server/src/generated/live/live_view.dart'
     as _ixyzc3t9;
 import 'package:saints_nhf_server/src/generated/live/my_prizes.dart'
     as _iizww8or;
+import 'package:saints_nhf_server/src/generated/patron/patron_result.dart'
+    as _i835yzht;
+import 'package:saints_nhf_server/src/generated/patron/patron_status.dart'
+    as _i8x3e97x;
 import 'package:saints_nhf_server/src/generated/protocol.dart' as _itw3ru38;
 import 'package:saints_nhf_server/src/generated/push/push_platform.dart'
     as _iexjxkxi;
@@ -260,6 +264,8 @@ class TestEndpoints {
 
   late final _LivePrizeEndpoint livePrize;
 
+  late final _PatronEndpoint patron;
+
   late final _PushEndpoint push;
 
   late final _QuizEndpoint quiz;
@@ -355,6 +361,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     livePrize = _LivePrizeEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    patron = _PatronEndpoint(
       endpoints,
       serializationManager,
     );
@@ -3350,6 +3360,107 @@ class _LivePrizeEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iizww8or.MyPrizes>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _PatronEndpoint {
+  _PatronEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i8x3e97x.PatronStatus> status(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'patron',
+            method: 'status',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'patron',
+          methodName: 'status',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8x3e97x.PatronStatus>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i835yzht.PatronResult> receive(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'patron',
+            method: 'receive',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'patron',
+          methodName: 'receive',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i835yzht.PatronResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i835yzht.PatronResult> keep(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'patron',
+            method: 'keep',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'patron',
+          methodName: 'keep',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i835yzht.PatronResult>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

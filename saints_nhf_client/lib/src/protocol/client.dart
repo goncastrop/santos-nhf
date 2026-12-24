@@ -42,6 +42,10 @@ import 'package:saints_nhf_client/src/protocol/live/live_view.dart'
     as _i5gbr5f8;
 import 'package:saints_nhf_client/src/protocol/live/my_prizes.dart'
     as _ince9c5h;
+import 'package:saints_nhf_client/src/protocol/patron/patron_result.dart'
+    as _iozk4ktw;
+import 'package:saints_nhf_client/src/protocol/patron/patron_status.dart'
+    as _i71w4s1v;
 import 'package:saints_nhf_client/src/protocol/push/push_platform.dart'
     as _iqg6xgr0;
 import 'package:saints_nhf_client/src/protocol/push/push_preferences.dart'
@@ -1222,6 +1226,40 @@ class EndpointLivePrize extends _isc.EndpointRef {
   );
 }
 
+/// The signed-in user's patron saint of the year.
+/// {@category Endpoint}
+class EndpointPatron extends _isc.EndpointRef {
+  EndpointPatron(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'patron';
+
+  /// The patrons received so far and whether one is waiting.
+  _ida.Future<_i71w4s1v.PatronStatus> status() =>
+      caller.callServerEndpoint<_i71w4s1v.PatronStatus>(
+        'patron',
+        'status',
+        {},
+      );
+
+  /// Receives a random patron. Once received it cannot be drawn again:
+  /// another call returns the same saint.
+  _ida.Future<_iozk4ktw.PatronResult> receive() =>
+      caller.callServerEndpoint<_iozk4ktw.PatronResult>(
+        'patron',
+        'receive',
+        {},
+      );
+
+  /// Keeps last year's patron for another year instead of a new one.
+  _ida.Future<_iozk4ktw.PatronResult> keep() =>
+      caller.callServerEndpoint<_iozk4ktw.PatronResult>(
+        'patron',
+        'keep',
+        {},
+      );
+}
+
 /// The player's devices and notification preferences.
 /// {@category Endpoint}
 class EndpointPush extends _isc.EndpointRef {
@@ -1492,6 +1530,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointLivePrize livePrize = EndpointLivePrize(this);
 
+  late final EndpointPatron patron = EndpointPatron(this);
+
   late final EndpointPush push = EndpointPush(this);
 
   late final EndpointQuiz quiz = EndpointQuiz(this);
@@ -1526,6 +1566,7 @@ class Client extends _isc.ServerpodClientShared {
     'adminLive': adminLive,
     'live': live,
     'livePrize': livePrize,
+    'patron': patron,
     'push': push,
     'quiz': quiz,
     'saint': saint,

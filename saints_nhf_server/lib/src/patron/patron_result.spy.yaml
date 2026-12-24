@@ -1,0 +1,8 @@
+### What receiving (or keeping) a patron saint left.
+class: PatronResult
+fields:
+  year: int
+  card: CollectedCard
+  ### Whether the card was missing from the album and came with the patron.
+  cardIsNew: bool
+  status: PatronStatus

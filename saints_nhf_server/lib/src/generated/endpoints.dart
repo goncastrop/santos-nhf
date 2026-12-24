@@ -49,6 +49,7 @@ import '../litany/litany_endpoint.dart' as _ir5yijij;
 import '../live/admin_live_endpoint.dart' as _ida435ef;
 import '../live/live_endpoint.dart' as _i4k4ewet;
 import '../live/live_prize_endpoint.dart' as _iwm8ww10;
+import '../patron/patron_endpoint.dart' as _i9hq0ygn;
 import '../push/push_endpoint.dart' as _ii21ahkp;
 import '../questions/quiz_endpoint.dart' as _i9pu1r99;
 import '../saints/saint_endpoint.dart' as _i0hn8dfu;
@@ -187,6 +188,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'livePrize',
+          null,
+        ),
+      'patron': _i9hq0ygn.PatronEndpoint()
+        ..initialize(
+          server,
+          'patron',
           null,
         ),
       'push': _ii21ahkp.PushEndpoint()
@@ -1998,6 +2005,43 @@ class Endpoints extends _is.EndpointDispatch {
                     params['prizeId'],
                     params['email'],
                   ),
+        ),
+      },
+    );
+    connectors['patron'] = _is.EndpointConnector(
+      name: 'patron',
+      endpoint: endpoints['patron']!,
+      methodConnectors: {
+        'status': _is.MethodConnector(
+          name: 'status',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['patron'] as _i9hq0ygn.PatronEndpoint)
+                  .status(session),
+        ),
+        'receive': _is.MethodConnector(
+          name: 'receive',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['patron'] as _i9hq0ygn.PatronEndpoint)
+                  .receive(session),
+        ),
+        'keep': _is.MethodConnector(
+          name: 'keep',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['patron'] as _i9hq0ygn.PatronEndpoint).keep(
+                session,
+              ),
         ),
       },
     );

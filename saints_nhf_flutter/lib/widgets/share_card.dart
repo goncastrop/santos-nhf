@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import '../credits.dart';
 import '../theme.dart';
 import '../utils/feast.dart';
+import '../utils/patron.dart';
 import 'common.dart';
 import 'saint_card.dart';
 
@@ -197,6 +198,84 @@ class AlbumCompleteShareImage extends StatelessWidget {
     );
   }
 }
+
+/// La imagen para contar qué santo acompaña este año, con el mismo fondo y el
+/// mismo marco que [ShareCardImage].
+class PatronShareImage extends StatelessWidget {
+  const PatronShareImage({
+    super.key,
+    required this.saint,
+    required this.scores,
+    required this.year,
+  });
+
+  final SaintInfo saint;
+  final SaintScores? scores;
+  final int year;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return SizedBox(
+      width: shareImageSize.width,
+      height: shareImageSize.height,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(0, -0.25),
+            radius: 1,
+            colors: [Color(0xFF241D44), Palette.ink],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(90, 64, 90, 56),
+          child: Column(
+            children: [
+              Text(
+                'MI ${patronWord(saint.name).toUpperCase()} $year',
+                style: textTheme.titleLarge?.copyWith(
+                  fontSize: 30,
+                  color: Palette.gold,
+                  letterSpacing: 8,
+                ),
+              ),
+              const SizedBox(height: 18),
+              const Ornament(width: 260),
+              const Spacer(),
+              SaintCard(saint: saint, scores: scores, width: 600),
+              const Spacer(),
+              // Hay nombres largos: el renglón se achica en vez de cortarse.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  patronInvocation(saint.name),
+                  style: textTheme.titleLarge?.copyWith(
+                    fontSize: 40,
+                    color: Palette.goldLight,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              const ProgramLogo(height: 110),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Saca la foto de [PatronShareImage] y devuelve el PNG.
+Future<Uint8List> capturePatron(
+  BuildContext context, {
+  required SaintInfo saint,
+  required SaintScores? scores,
+  required int year,
+}) => captureShareImage(
+  context,
+  image: PatronShareImage(saint: saint, scores: scores, year: year),
+  illustrations: [saint.illustrationUrl],
+);
 
 /// Saca la foto de [ShareCardImage] y devuelve el PNG.
 Future<Uint8List> captureShareCard(

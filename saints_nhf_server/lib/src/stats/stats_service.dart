@@ -33,6 +33,8 @@ class StatsService {
     UNION ALL
     SELECT "authUserId", ${_day('"seenAt"')} FROM question_seen
     UNION ALL
+    SELECT "authUserId", ${_day('"receivedAt"')} FROM year_patron
+    UNION ALL
     SELECT "authUserId", ${_day('"startedAt"')} FROM litany_run
     UNION ALL
     SELECT "challengerId", ${_day('"createdAt"')} FROM duel

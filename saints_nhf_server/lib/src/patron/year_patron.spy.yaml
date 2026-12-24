@@ -1,0 +1,15 @@
+### The saint a player received as patron for one calendar year. The rows of
+### past years stay as history, and are what keeps a saint from coming twice.
+class: YearPatron
+serverOnly: true
+table: year_patron
+fields:
+  authUserId: UuidValue
+  ### Argentina calendar year the saint accompanies the player.
+  year: int
+  saint: Saint?, relation(onDelete=Cascade)
+  receivedAt: DateTime, default=now
+indexes:
+  year_patron_unique_idx:
+    fields: authUserId, year
+    unique: true

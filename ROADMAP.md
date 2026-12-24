@@ -125,6 +125,13 @@ carta. Al cierre se muestran las dos listas por separado. Mirar no requiere cuen
 
 - [x] Álbum completo: festejo con imagen para compartir, y en Hoy el santo de la fiesta o
   uno de la colección para releer en lugar de la carta del día.
+- [x] Santo patrono del año: cada jugador recibe un santo al azar para el año calendario
+  argentino, con una oración antes. Sale de todos los publicados sin repetir los de años
+  anteriores, no se vuelve a sortear, y si faltaba su carta viene con él. En diciembre se recibe
+  el del año siguiente, y se puede seguir con el mismo. Queda en Hoy, se destaca el día de su
+  fiesta y se comparte como imagen. La costumbre está en el Diario de Santa Faustina, n. 360.
+- [ ] Del patrono, para después: aviso al teléfono el día de su fiesta, verlo en el perfil de los
+  amigos y anotar la virtud que se eligió.
 - [x] Pregunta del día: un multiple choice sobre un santo de tu colección, con racha
   (la racha cuenta días consecutivos con respuesta correcta).
 - [x] Banco de preguntas por santo, editable desde el panel admin (botón "Preguntas" en

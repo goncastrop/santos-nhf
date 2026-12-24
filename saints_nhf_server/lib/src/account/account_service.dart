@@ -37,6 +37,11 @@ class AccountService {
         where: (t) => t.authUserId.equals(authUserId),
         transaction: tx,
       );
+      await YearPatron.db.deleteWhere(
+        session,
+        where: (t) => t.authUserId.equals(authUserId),
+        transaction: tx,
+      );
       await QuestionSeen.db.deleteWhere(
         session,
         where: (t) => t.authUserId.equals(authUserId),

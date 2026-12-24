@@ -91,6 +91,11 @@ const helpChapters = <HelpChapter>[
           'cuenta los días seguidos que respondés bien. No se repite una '
           'pregunta hasta que se te terminen las nuevas.',
       'Si el programa da un código, se canjea acá.',
+      'El santo patrono del año: recibís un santo al azar para que te '
+          'acompañe hasta el 31 de diciembre. Es uno por año y no se vuelve a '
+          'sortear. Si te faltaba su carta, viene con él. En diciembre ya se '
+          'recibe el del año siguiente, y también se puede seguir con el '
+          'mismo.',
       'Con el álbum completo, en el lugar de la carta aparece el santo que '
           'la Iglesia celebra hoy o, si no hay ninguno, uno de los tuyos para '
           'releer, distinto cada día.',
@@ -206,9 +211,10 @@ const faqs = <Faq>[
   ),
   Faq(
     '¿Cómo se consiguen las tarjetas?',
-    'De cuatro maneras: las 5 que se reparten al crear la cuenta, una por '
-        'día en la pestaña Hoy, los códigos que a veces da el programa y la '
-        'trivia en vivo durante el programa. No se compran.',
+    'De cinco maneras: las 5 que se reparten al crear la cuenta, una por '
+        'día en la pestaña Hoy, la de tu santo patrono del año si te '
+        'faltaba, los códigos que a veces da el programa y la trivia en vivo '
+        'durante el programa. No se compran.',
   ),
   Faq(
     '¿Se pueden repetir?',

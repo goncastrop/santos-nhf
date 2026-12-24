@@ -238,7 +238,7 @@ class _DetailBody extends StatelessWidget {
               ],
               if (saint.prayer != null && saint.prayer!.trim().isNotEmpty) ...[
                 const SizedBox(height: 32),
-                _PrayerBlock(prayer: saint.prayer!),
+                PrayerBlock(prayer: saint.prayer!),
               ],
               if (detail.books.isNotEmpty) ...[
                 const SizedBox(height: 32),
@@ -343,8 +343,9 @@ class _MetSaintTile extends StatelessWidget {
   }
 }
 
-class _PrayerBlock extends StatelessWidget {
-  const _PrayerBlock({required this.prayer});
+/// La oración de un santo, como una hoja de pergamino.
+class PrayerBlock extends StatelessWidget {
+  const PrayerBlock({super.key, required this.prayer});
 
   final String prayer;
 

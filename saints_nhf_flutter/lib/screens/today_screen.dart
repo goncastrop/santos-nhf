@@ -15,6 +15,7 @@ import '../widgets/common.dart';
 import '../widgets/daily_quiz_card.dart';
 import '../widgets/holiness_card.dart';
 import '../widgets/patch_notes.dart';
+import '../widgets/patron_card.dart';
 import '../widgets/policy_notice.dart';
 import '../widgets/saint_card.dart';
 import '../widgets/share_card.dart';
@@ -248,6 +249,10 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
           ),
           const SizedBox(height: 20),
+          if (state.patrons case final patrons?) ...[
+            PatronSection(status: patrons, today: nowInArgentina()),
+            const SizedBox(height: 24),
+          ],
           AlbumProgress(
             owned: overview.cards.length,
             total: overview.totalPublished,
