@@ -1,5 +1,5 @@
 # Caddy pide y renueva los certificados de Let's Encrypt solo. Para que
-# funcione, los dos nombres tienen que resolver a la IP del servidor ANTES de
+# funcione, todos los nombres tienen que resolver a la IP del servidor ANTES de
 # levantar el stack: si el desafío HTTP falla, Caddy reintenta con backoff y el
 # sitio queda sin TLS mientras tanto.
 
@@ -33,6 +33,42 @@ api.santos.nhf.com.ar {
 	}
 
 	reverse_proxy server:8080
+}
+
+# La web del programa: archivos estáticos del repo nhf-web, que los publica en
+# /srv/nhf-web/current sin pasar por este repo ni reiniciar nada.
+www.nhf.com.ar {
+	encode zstd gzip
+	root * /srv/nhf-web/current
+
+	header {
+		X-Content-Type-Options nosniff
+		# El reproductor de YouTube no anda si no recibe el dominio de origen.
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	# Una regla por grupo, sin que se pisen: Caddy aplica última la más general.
+	# La portada cambia todos los días: el navegador pregunta siempre.
+	@pages not path /_astro/* /moments/* /saints/* /img/*
+	header @pages Cache-Control "no-cache"
+	# Estos llevan una huella en el nombre: si cambian, cambia la dirección.
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@images path /moments/* /saints/* /img/*
+	header @images Cache-Control "public, max-age=86400"
+
+	file_server
+
+	handle_errors {
+		header Cache-Control "no-store"
+		@missing expression {err.status_code} == 404
+		rewrite @missing /404.html
+		file_server
+	}
+}
+
+nhf.com.ar {
+	redir https://www.nhf.com.ar{uri} permanent
 }
 
 # Insights (8081) queda deliberadamente afuera: expone logs de sesiones y

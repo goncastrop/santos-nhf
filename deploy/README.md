@@ -77,6 +77,19 @@ Ojo que algunas redes wifi filtran puertos SSH no estándar: si `ssh` se queda
 colgado sin error, probar desde otra red antes de buscar el problema en el
 servidor.
 
+## La web del programa
+
+`www.nhf.com.ar` es un sitio estático del repo `nhf-web`, que comparte este
+servidor. De acá solo usa Caddy: el dominio y las cabeceras están en el
+`Caddyfile`, y el compose monta `/srv/nhf-web` de solo lectura. El sitio lo
+publica el workflow de aquel repo, con el usuario `nhf-web`, cuya clave no abre
+una consola: lo único que puede hacer es publicar. Cómo se prepara y cómo se
+vuelve a una versión anterior está en el README de `nhf-web`.
+
+Si alguna vez se cambia solo el `Caddyfile`, `docker compose up -d` no se entera,
+porque el compose sigue igual. Después de ese deploy hay que correr en el
+servidor `docker compose up -d --force-recreate caddy`.
+
 ## Dimensionamiento
 
 2 vCPU / 2 GB de RAM / **20 GB** NVMe, con la transferencia de 1 TB que ya
@@ -160,13 +173,15 @@ registros se administran ahí, no en el panel de DonWeb.
 | --- | --- | --- | --- |
 | `santos` | A | IP del servidor, **DNS only** | la app |
 | `api.santos` | A | IP del servidor, **DNS only** | la API |
+| `www` | A | IP del servidor, **DNS only** | la web del programa |
+| `@` | A | IP del servidor, **DNS only** | redirige a `www` |
 | `@` | TXT | `brevo-code:…` | verificación de dominio en Brevo |
 | `brevo1._domainkey` | CNAME | `b1.nhf-com-ar.dkim.brevo.com` | DKIM |
 | `brevo2._domainkey` | CNAME | `b2.nhf-com-ar.dkim.brevo.com` | DKIM |
 | `_dmarc` | TXT | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` | DMARC |
 | `@` | TXT | `v=spf1 include:spf.brevo.com ~all` | SPF |
 
-Los dos A tienen que estar en **DNS only** (nube gris): el proxy de Cloudflare
+Los cuatro A tienen que estar en **DNS only** (nube gris): el proxy de Cloudflare
 devolvería sus propias IPs y Caddy no podría resolver el desafío HTTP-01 contra
 el origen. Si más adelante se quiere el CDN de Cloudflare adelante —tentador,
 porque cachearía las ilustraciones en un POP argentino—, hay que poner el modo

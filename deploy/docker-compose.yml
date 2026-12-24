@@ -96,6 +96,10 @@ services:
       ACME_EMAIL: ${ACME_EMAIL:?falta ACME_EMAIL}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # La web del programa (repo nhf-web), que se publica sola en esa carpeta.
+      # Se monta la carpeta entera y no `current`: es un enlace que cambia en
+      # cada publicación, y montado directo quedaría fijo en la versión vieja.
+      - /srv/nhf-web:/srv/nhf-web:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

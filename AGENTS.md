@@ -300,7 +300,8 @@ hace `pull` + `up -d` por SSH. Los secretos van por variables de entorno
 (`SERVERPOD_PASSWORD_<clave>`, `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`) desde
 `/srv/santos-nhf/.env`, nunca en la imagen: `.dockerignore` excluye `config/passwords.yaml`, que
 el Dockerfile copiaría junto al resto de `config/`. `santos.nhf.com.ar` sirve la app y
-`api.santos.nhf.com.ar` la API; Insights (8081) no se publica. Las ilustraciones quedan en
+`api.santos.nhf.com.ar` la API; Insights (8081) no se publica. El mismo Caddy sirve la web del
+programa, `www.nhf.com.ar`, que es otro repo (`nhf-web`) y se publica sola en `/srv/nhf-web`. Las ilustraciones quedan en
 `DatabaseCloudStorage`, al que `ServerpodCloudProvider` cae solo fuera de Serverpod Cloud; si
 crecen, el camino es `serverpod_cloud_storage_s3_compat`.
 
